@@ -136,6 +136,8 @@ $ogImageUrl = !empty($productionDomain) ? rtrim($productionDomain, '/') . '/asse
   <link rel="stylesheet" href="<?= asset_url('assets/css/committee.css') ?>?v=2027.1">
   <link rel="stylesheet" href="<?= asset_url('assets/css/sponsorship.css') ?>?v=2027.1">
   <link rel="stylesheet" href="<?= asset_url('assets/css/venue.css') ?>?v=2027.1">
+  <link rel="stylesheet" href="<?= asset_url('assets/js/vendor/maplibre/maplibre-gl.css') ?>?v=6.20.0">
+  <link rel="stylesheet" href="<?= asset_url('assets/css/heritage-map.css') ?>?v=2027.2">
   <link rel="stylesheet" href="<?= asset_url('assets/css/heritage.css') ?>?v=2027.1">
 
   <!-- Favicons (All Devices) -->
