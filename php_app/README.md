@@ -37,7 +37,7 @@ php_app/
 │   │   ├── stats.php              # Floating statistics bar with animated counters
 │   │   ├── overview.php           # Scope, objectives & host institution overview
 │   │   ├── about-home.php         # Host institution highlight and campus visual
-│   │   ├── tracks.php             # 6 official conference research tracks
+│   │   ├── tracks.php             # 7 official conference research tracks (wide editorial layout)
 │   │   ├── dates-speakers.php     # Milestone dates and keynote series announcements
 │   │   ├── cfp-fees.php           # Call for papers guidelines and proposed registration fee table
 │   │   ├── committee.php          # Conference advisory and organizing committees
@@ -47,7 +47,11 @@ php_app/
 │   │   └── venue.php              # MGM University campus venue, travel directions & transit
 │   ├── pages/
 │   │   ├── home.php               # Complete homepage view
-│   │   └── about.php              # Dedicated institution-focused About page (MGM University & SOET)
+│   │   ├── about.php              # Dedicated institution-focused About page (MGM University & SOET)
+│   │   ├── abstract-submission.php # Abstract submission guidelines, 7 tracks & registration fees
+│   │   ├── sponsorship.php        # Sponsorship collaboration opportunities page
+│   │   ├── terms-and-conditions.php # Refund policy, terms & conditions, and privacy policy
+│   │   └── conference-acknowledgement.php # Official Microsoft CMT acknowledgement page
 │   └── modals/
 │       ├── registration-modal.php # Informational registration announcement modal
 │       ├── submission-modal.php   # Informational paper submission modal (Microsoft CMT workflow)
@@ -116,5 +120,5 @@ When deployed to local MAMP:
 All conference copy, milestone dates, registration fee tiers, committee directories, and venue information are maintained in centralized configuration files:
 
 - **`config/app.php`:** Conference branding (`ICAIESF 2027`), full academic title, dates, venue address, contact email (`directorsoet@mgmu.ac.in`), and Microsoft CMT URL configuration.
-- **`config/conference_data.php`:** Official 6 research tracks, milestone dates, proposed registration fee tiers, conference highlights, and venue transit summaries.
+- **`config/conference_data.php`:** Official 7 research tracks, milestone dates, proposed registration fee tiers, conference highlights, and venue transit summaries.
 - **`config/committee_members.php`:** Organizing committee directory and member profiles.

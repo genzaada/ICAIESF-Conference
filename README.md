@@ -1,7 +1,8 @@
-# SANKALP 2027 — Conference Web Application
+# ICAIESF 2027 — Conference Web Application
 
-**International Conference on Sustainable Advances in eNgineering, Knowledge Systems, AI and Intelligent Technologies for Progress**  
-*Organized by MGM University, Chhatrapati Sambhajinagar*
+**International Conference on Advancing Intelligent Engineering for a Sustainable Future**  
+*Organized by School of Engineering and Technology (SOET), MGM University, Chhatrapati Sambhajinagar*  
+*Conference Dates: April 9–10, 2027*
 
 ---
 
@@ -105,6 +106,13 @@ In previous iterations, elements such as the host venue address, organizing inst
   - **Dr. Vilas S. Sapkal** (Chief Patron, Hon'ble Vice-Chancellor): `assets/images/committee/dr_vilas_sapkal.png`
   - **Dr. Ashish Gadekar** (Co-Patron, Registrar): `assets/images/committee/dr_ashish_gadekar.jpg`
 
+
+### Latest ICAIESF 2027 Updates (November 2026)
+- **Seven Official Research Tracks (`conference_data.php`, `tracks.php`, `tracks.css`, `abstract-submission.php`, `Paper_Guidelines.html`):** Standardized all 7 tracks in exact serial order with a wide, spaced-out editorial layout, muted-teal numerals, gold accent rules, and responsive sub-theme columns.
+- **Self-Hosted 3D Hero Logo & Background (`hero.php`, `hero-cube.js`, `assets/js/vendor/three/`):** Three.js r164 is self-hosted locally using direct relative ES module imports (no external CDN or `<script type="importmap">` required for cPanel/live hosting), paired with `assets/images/hero background improved.png`.
+- **Navbar & Brand Video Logo (`navigation.php`, `style.css`, `assets/videos/`):** Cropped and keyed `MGMU LOGO2.mp4` to `1920×1080` (16:9, pure `#FFFFFF` background) at `assets/videos/mgm_logo_navbar.mp4`, placed on the left before the conference emblem inside a solid `#ffffff` navbar with `14.5px` nav links.
+- **Footer & Favicons (`footer.php`, `head.php`, `assets/images/favicon/`):** Styled the footer Col 1 brand block with a white card and side-by-side logos, removed phone/email rows from the enquiries column, and added multi-device favicons + webmanifest.
+- **Leadership & Dedicated Pages (`committee_members.php`, `committee.css`, `conference-acknowledgement.php`, `terms-and-conditions.php`, `abstract-submission.php`):** Placed `Dr. Parminder Kaur Dhingra` in `Patrons & Leadership` with a centered 3-over-2 inverted-pyramid layout, and updated the Microsoft CMT acknowledgement text.
 
 ---
 
