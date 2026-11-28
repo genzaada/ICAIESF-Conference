@@ -1,7 +1,0 @@
-# Default Directory Index
-DirectoryIndex index.php index.html
-
-# Prevent directory browsing
-<IfModule mod_autoindex.c>
-    Options -Indexes
-</IfModule>
