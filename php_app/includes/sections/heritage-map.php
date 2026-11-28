@@ -25,7 +25,7 @@ foreach ($categories as $cat) {
     <!-- Section Heading -->
     <div class="hmap-header reveal-up">
       <p class="hmap-eyebrow">Conference Location &amp; City Explorer</p>
-      <h2 class="hmap-title">Venue &amp; Chhatrapati Sambhajinagar Map</h2>
+      <h2 class="hmap-title">Chhatrapati Sambhajinagar</h2>
       <div class="hmap-divider"></div>
       <p class="hmap-subtitle">
         Navigate from the city overview down to streets, neighbourhoods, MGM University, heritage monuments, nature parks, and transit hubs across Chhatrapati Sambhajinagar.
