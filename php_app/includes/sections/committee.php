@@ -184,7 +184,7 @@ $committee = $conferenceData['committee'];
             </div>
 
           <?php elseif ($isTechnical): ?>
-            <!-- 4. Technical Committee (Collapsible Accordion / Grid View) -->
+            <!-- 4. Technical Committee (Collapsible Accordion / Dropdown Directory) -->
             <div class="tech-committee-accordion">
               <button type="button"
                       class="tech-committee-trigger"
@@ -196,12 +196,16 @@ $committee = $conferenceData['committee'];
                   <span class="tech-trigger-icon" aria-hidden="true"><?= render_icon('users') ?></span>
                   <span class="tech-trigger-text">
                     <span class="tech-trigger-label" id="techTriggerLabel">View Committee Members</span>
+                    <span class="tech-trigger-sublabel">(<?= count($members) ?> Distinguished Academic &amp; Industry Experts)</span>
                   </span>
                 </span>
-                <span class="tech-trigger-chevron" id="techTriggerChevron" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
+                <span class="tech-trigger-right">
+                  <span class="tech-trigger-badge"><?= count($members) ?> Experts</span>
+                  <span class="tech-trigger-chevron" id="techTriggerChevron" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
                 </span>
               </button>
               <div id="techCommitteeContent"
@@ -209,11 +213,34 @@ $committee = $conferenceData['committee'];
                    role="region"
                    aria-labelledby="techCommitteeTrigger"
                    hidden>
+                <div class="tech-panel-header">
+                  <p class="tech-panel-description">
+                    <svg class="tech-panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    Distinguished faculty, principal researchers, and domain specialists reviewing technical tracks and papers for ICAIESF 2027.
+                  </p>
+                </div>
                 <div class="tech-committee-grid">
-                  <?php foreach ($members as $idx => $name): ?>
-                    <div class="tech-member-item">
-                      <span class="tech-member-bullet" aria-hidden="true"></span>
-                      <span class="tech-member-name"><?= e($name) ?></span>
+                  <?php foreach ($members as $idx => $m):
+                    $name = is_array($m) ? ($m['name'] ?? '') : $m;
+                    $designation = is_array($m) ? ($m['designation'] ?? $m['role'] ?? '') : '';
+                    $org = is_array($m) ? ($m['organization'] ?? $m['org'] ?? '') : '';
+                  ?>
+                    <div class="tech-member-card">
+                      <div class="tech-card-top">
+                        <span class="tech-card-num"><?= sprintf('%02d', $idx + 1) ?></span>
+                        <h4 class="tech-card-name"><?= e($name) ?></h4>
+                      </div>
+                      <?php if (!empty($designation)): ?>
+                        <p class="tech-card-role"><?= e($designation) ?></p>
+                      <?php endif; ?>
+                      <?php if (!empty($org) && $org !== '—'): ?>
+                        <p class="tech-card-org">
+                          <svg class="tech-card-org-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 21h18M3 7v14M21 7v14M6 10h2M6 14h2M6 18h2M16 10h2M16 14h2M16 18h2M10 21V3h4v18M10 7h4M10 11h4M10 15h4"/>
+                          </svg>
+                          <span><?= e($org) ?></span>
+                        </p>
+                      <?php endif; ?>
                     </div>
                   <?php endforeach; ?>
                 </div>

@@ -140,28 +140,58 @@
   font-weight: 500;
 }
 
+.sankalp-committee .tech-trigger-right {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  flex-shrink: 0;
+}
+
+.sankalp-committee .tech-trigger-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  background: rgba(18, 124, 111, 0.08);
+  border: 1px solid rgba(18, 124, 111, 0.22);
+  color: var(--color-primary-800);
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .sankalp-committee .tech-trigger-badge {
+    display: inline-block;
+  }
+}
+
 .sankalp-committee .tech-trigger-chevron {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.125rem;
+  height: 2.125rem;
   border-radius: 50%;
-  background: var(--color-bg-light);
+  background: rgba(18, 124, 111, 0.06);
   color: var(--color-primary-700);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease;
+  border: 1px solid rgba(18, 124, 111, 0.15);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, border-color 0.2s ease;
   flex-shrink: 0;
 }
 
 .sankalp-committee .tech-trigger-chevron.rotate-180 {
   transform: rotate(180deg);
-  background: rgba(18, 124, 111, 0.12);
+  background: var(--color-primary-700);
+  color: #ffffff;
+  border-color: var(--color-primary-700);
 }
 
 .sankalp-committee .tech-committee-panel {
   border-top: 1px solid var(--color-border);
-  padding: 1.5rem 1.75rem;
-  background: var(--color-bg-light);
+  padding: 1.5rem 1.75rem 2rem 1.75rem;
+  background: #f8fafc;
   animation: techPanelSlideDown 0.25s ease-out;
 }
 
@@ -176,10 +206,33 @@
   }
 }
 
+.sankalp-committee .tech-panel-header {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.sankalp-committee .tech-panel-description {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--color-text-body);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.sankalp-committee .tech-panel-icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-primary-600);
+  flex-shrink: 0;
+}
+
 .sankalp-committee .tech-committee-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.625rem 1rem;
+  gap: 1rem;
 }
 
 @media (min-width: 640px) {
@@ -192,6 +245,83 @@
   .sankalp-committee .tech-committee-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+.sankalp-committee .tech-member-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.125rem 1.25rem;
+  background: #ffffff;
+  border: 1px solid rgba(18, 124, 111, 0.14);
+  border-left: 3.5px solid var(--color-primary-600);
+  border-radius: 0.875rem;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 6px rgba(10, 74, 71, 0.03);
+}
+
+.sankalp-committee .tech-member-card:hover {
+  border-color: var(--color-primary-500);
+  border-left: 3.5px solid var(--color-accent-amber);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(10, 74, 71, 0.09);
+}
+
+.sankalp-committee .tech-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  margin-bottom: 0.35rem;
+}
+
+.sankalp-committee .tech-card-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-primary-700);
+  background: rgba(18, 124, 111, 0.08);
+  padding: 0.15rem 0.45rem;
+  border-radius: 5px;
+  border: 1px solid rgba(18, 124, 111, 0.18);
+  flex-shrink: 0;
+  line-height: 1.3;
+}
+
+.sankalp-committee .tech-card-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--color-text-heading);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.sankalp-committee .tech-card-role {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-primary-700);
+  line-height: 1.4;
+  margin: 0 0 0.5rem 0;
+}
+
+.sankalp-committee .tech-card-org {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: #4b5563;
+  line-height: 1.4;
+  margin: 0;
+  padding-top: 0.5rem;
+  border-top: 1px dashed rgba(0, 0, 0, 0.08);
+}
+
+.sankalp-committee .tech-card-org-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--color-primary-600);
+  flex-shrink: 0;
+  margin-top: 0.15rem;
 }
 
 .sankalp-committee .tech-member-item {
