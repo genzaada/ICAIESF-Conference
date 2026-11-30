@@ -268,23 +268,30 @@ $committee = $conferenceData['committee'];
 
                   <!-- Member Info Block -->
                   <div class="member-info">
-                    <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.35rem; width: 100%;">
-                      <?php if ($isConvener): ?>
+                    <?php if ($isConvener): ?>
+                      <div style="margin-bottom: 0.35rem;">
                         <span class="convener-pill">Convener</span>
-                      <?php elseif ($isCoConvener): ?>
+                      </div>
+                    <?php elseif ($isCoConvener): ?>
+                      <div style="margin-bottom: 0.35rem;">
                         <span class="coconvener-pill">Co-Convener</span>
-                      <?php endif; ?>
-                      <?php if (!empty($m['role'])): ?>
-                        <span class="font-mono text-xs uppercase font-bold" style="font-size: 9px; padding: 0.2rem 0.5rem; border-radius: 9999px; background: rgba(18, 124, 111, 0.08); color: var(--color-primary-700);">
+                      </div>
+                    <?php endif; ?>
+
+                    <?php if (!empty($m['role'])): ?>
+                      <div style="margin-bottom: 0.35rem;">
+                        <span class="font-mono text-xs uppercase font-bold" style="font-size: 9px; padding: 0.2rem 0.55rem; border-radius: 9999px; background: rgba(18, 124, 111, 0.08); color: var(--color-primary-700); display: inline-block;">
                           <?= e($m['role']) ?>
                         </span>
-                      <?php endif; ?>
-                      <?php if (!empty($m['secondary_role'])): ?>
-                        <span class="font-mono text-xs uppercase font-bold" style="font-size: 9px; padding: 0.2rem 0.5rem; border-radius: 9999px; background: rgba(18, 124, 111, 0.16); color: var(--color-primary-800); border: 1px solid rgba(18, 124, 111, 0.25);">
+                      </div>
+                    <?php endif; ?>
+                    <?php if (!empty($m['secondary_role'])): ?>
+                      <div style="margin-bottom: 0.35rem;">
+                        <span class="font-mono text-xs uppercase font-bold" style="font-size: 9px; padding: 0.2rem 0.55rem; border-radius: 9999px; background: rgba(18, 124, 111, 0.16); color: var(--color-primary-800); border: 1px solid rgba(18, 124, 111, 0.25); display: inline-block;">
                           <?= e($m['secondary_role']) ?>
                         </span>
-                      <?php endif; ?>
-                    </div>
+                      </div>
+                    <?php endif; ?>
 
                     <h4 class="member-name"><?= e($m['name']) ?></h4>
                     <?php if (!empty($m['org'])): ?>
