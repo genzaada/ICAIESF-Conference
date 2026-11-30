@@ -160,13 +160,13 @@ $navLinks = $conferenceData['nav_links'];
 <?php require __DIR__ . '/modals/brochure-modal.php'; ?>
 
 <!-- Client Scripts -->
-<script src="<?= asset_url('assets/js/countdown.js') ?>"></script>
-<script src="<?= asset_url('assets/js/counters.js') ?>"></script>
-<script src="<?= asset_url('assets/js/navigation.js') ?>"></script>
-<script src="<?= asset_url('assets/js/modals.js') ?>"></script>
-<script src="<?= asset_url('assets/js/main.js') ?>"></script>
-<script src="<?= asset_url('assets/js/heritage-carousel.js') ?>"></script>
-<script type="module" src="<?= asset_url('assets/js/heritage-map.js') ?>"></script>
-<script type="module" src="<?= asset_url('assets/js/hero-cube.js') ?>"></script>
+<script src="<?= asset_url('assets/js/countdown.js') ?>?v=2027.3"></script>
+<script src="<?= asset_url('assets/js/counters.js') ?>?v=2027.3"></script>
+<script src="<?= asset_url('assets/js/navigation.js') ?>?v=2027.3"></script>
+<script src="<?= asset_url('assets/js/modals.js') ?>?v=2027.3"></script>
+<script src="<?= asset_url('assets/js/main.js') ?>?v=2027.3"></script>
+<script src="<?= asset_url('assets/js/heritage-carousel.js') ?>?v=2027.3"></script>
+<script type="module" src="<?= asset_url('assets/js/heritage-map.js') ?>?v=2027.3"></script>
+<script type="module" src="<?= asset_url('assets/js/hero-cube.js') ?>?v=2027.3"></script>
 </body>
 </html>

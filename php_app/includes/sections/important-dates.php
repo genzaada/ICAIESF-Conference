@@ -46,9 +46,9 @@ try {
     </div>
 
     <!-- Desktop & Tablet Circular Timeline -->
-    <div class="roadmap-stage" role="region" aria-label="<?= e($appName) ?> Circular Milestone Journey">
-      <div class="roadmap-ring-wrap">
-        <svg class="roadmap-svg" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <div class="roadmap-stage" role="region" aria-label="<?= e($appName) ?> Circular Milestone Journey" style="max-width: 100%; overflow: hidden;">
+      <div class="roadmap-ring-wrap" style="max-width: 380px; width: 100%; aspect-ratio: 1 / 1; margin: 0 auto; position: relative;">
+        <svg class="roadmap-svg" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width: 100%; height: 100%; display: block;">
           <!-- Faint base track -->
           <circle cx="260" cy="260" r="180" stroke="#e5e7eb" stroke-width="1.5" />
           <!-- Solid thin teal circular connecting line (circumference = 2 * pi * 180 ≈ 1130.97) -->
