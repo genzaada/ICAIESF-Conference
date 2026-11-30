@@ -14,7 +14,7 @@ $speakers = $conferenceData['speakers'] ?? [];
         <div style="display: flex; align-items: center; gap: 0.75rem;">
           <div style="width: 4px; height: 1.25rem; border-radius: 9999px; background: var(--color-primary-700);"></div>
           <span class="font-mono uppercase tracking-widest font-bold" style="font-size: 11px; color: var(--color-primary-700);">
-            Keynote &amp; Invited Speakers
+            Keynote Speakers
           </span>
         </div>
         <span class="font-mono uppercase font-bold" style="font-size: 10px; color: var(--color-primary-700); background: rgba(18,124,111,0.08); padding: 0.25rem 0.75rem; border-radius: 9999px; border: 1px solid rgba(18,124,111,0.2);">
@@ -43,17 +43,18 @@ $speakers = $conferenceData['speakers'] ?? [];
               </a>
             <?php endif; ?>
 
-            <div style="display: flex; flex-direction: column; align-items: center; width: 100%; flex-grow: 1;">
-              <div class="speaker-avatar">
-                <?php if ($hasPhoto): ?>
-                  <img src="<?= e($imgUrl) ?>" alt="<?= e($speaker['name']) ?>" loading="lazy" width="88" height="88">
-                <?php else: ?>
-                  <div class="speaker-monogram" title="<?= e($speaker['name']) ?>">
-                    <?= e(get_member_initials($speaker['name'])) ?>
-                  </div>
-                <?php endif; ?>
-              </div>
+            <!-- Portrait Stage -->
+            <div class="speaker-photo-frame <?= !$hasPhoto ? 'speaker-placeholder-frame' : '' ?>">
+              <?php if ($hasPhoto): ?>
+                <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($speaker['name']) ?>" class="speaker-photo" loading="lazy">
+              <?php else: ?>
+                <div class="speaker-academic-monogram" aria-hidden="true">
+                  <span><?= e(get_member_initials($speaker['name'])) ?></span>
+                </div>
+              <?php endif; ?>
+            </div>
 
+            <div class="speaker-info" style="display: flex; flex-direction: column; align-items: center; width: 100%; flex-grow: 1; text-align: center;">
               <h3 class="speaker-name"><?= e($speaker['name']) ?></h3>
               <p class="speaker-role"><?= e($speaker['designation']) ?></p>
               <p class="speaker-org"><?= e($speaker['organization']) ?></p>

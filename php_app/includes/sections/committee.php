@@ -159,13 +159,13 @@ $committee = $conferenceData['committee'];
             </div>
 
           <?php elseif ($isGuests): ?>
-            <!-- 3. Guests of Honour Grid (Preserved exactly as existing) -->
+            <!-- 3. Guests of Honour Grid -->
             <div class="guests-of-honour-grid">
               <?php foreach ($members as $m):
                 $hasPhoto = !empty($m['image']) && file_exists(__DIR__ . '/../../' . $m['image']);
                 $imgUrl = $hasPhoto ? asset_url(implode('/', array_map('rawurlencode', explode('/', $m['image'])))) : '';
               ?>
-                <div class="guest-card">
+                <div class="member-card leadership-card guest-card">
                   <?php if (!empty($m['linkedin'])): ?>
                     <a href="<?= e($m['linkedin']) ?>"
                        target="_blank"
@@ -177,20 +177,22 @@ $committee = $conferenceData['committee'];
                     </a>
                   <?php endif; ?>
 
-                  <div style="display: flex; flex-direction: column; align-items: center; width: 100%; flex-grow: 1;">
-                    <div class="guest-avatar">
-                      <?php if ($hasPhoto): ?>
-                        <img src="<?= e($imgUrl) ?>" alt="<?= e($m['name']) ?>" loading="lazy" width="88" height="88">
-                      <?php else: ?>
-                        <div class="guest-monogram" title="<?= e($m['name']) ?>">
-                          <?= e(get_member_initials($m['name'])) ?>
-                        </div>
-                      <?php endif; ?>
-                    </div>
+                  <!-- Portrait Stage -->
+                  <div class="member-photo-frame <?= !$hasPhoto ? 'member-placeholder-frame' : '' ?>">
+                    <?php if ($hasPhoto): ?>
+                      <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($m['name']) ?>" class="member-photo" loading="lazy">
+                    <?php else: ?>
+                      <div class="academic-monogram-circle" aria-hidden="true">
+                        <span><?= e(get_member_initials($m['name'])) ?></span>
+                      </div>
+                    <?php endif; ?>
+                  </div>
 
-                    <h4 class="guest-name"><?= e($m['name']) ?></h4>
-                    <p class="guest-role"><?= e($m['designation'] ?? $m['role']) ?></p>
-                    <p class="guest-org"><?= e($m['organization'] ?? $m['org']) ?></p>
+                  <!-- Member Info Block -->
+                  <div class="member-info">
+                    <h4 class="member-name"><?= e($m['name']) ?></h4>
+                    <p class="member-role"><?= e($m['designation'] ?? $m['role']) ?></p>
+                    <p class="member-org"><?= e($m['organization'] ?? $m['org']) ?></p>
                   </div>
                 </div>
               <?php endforeach; ?>
@@ -311,7 +313,7 @@ $committee = $conferenceData['committee'];
                 $designation = !empty($m['role']) ? $m['role'] : (!empty($m['designation']) ? $m['designation'] : '');
                 $org = !empty($m['org']) ? $m['org'] : (!empty($m['organization']) ? $m['organization'] : '');
               ?>
-                <div class="member-card committee-card advisory-card">
+                <div class="member-card leadership-card committee-card advisory-card">
                   <?php if (!empty($m['linkedin'])): ?>
                     <a href="<?= e($m['linkedin']) ?>"
                        target="_blank"
@@ -323,13 +325,12 @@ $committee = $conferenceData['committee'];
                     </a>
                   <?php endif; ?>
 
-                  <div style="display: flex; justify-content: center; align-items: center; margin-bottom: 0.75rem;">
+                  <!-- Portrait Stage -->
+                  <div class="member-photo-frame <?= !$hasPhoto ? 'member-placeholder-frame' : '' ?>">
                     <?php if ($hasPhoto): ?>
-                      <div class="committee-avatar-photo-wrap">
-                        <img src="<?= e($imgUrl) ?>" alt="Photo of <?= e($m['name']) ?>" class="committee-avatar-photo" loading="lazy">
-                      </div>
+                      <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($m['name']) ?>" class="member-photo" loading="lazy">
                     <?php else: ?>
-                      <div class="committee-avatar-monogram" aria-hidden="true" title="<?= e($m['name']) ?>">
+                      <div class="academic-monogram-circle" aria-hidden="true">
                         <span><?= e(get_member_initials($m['name'])) ?></span>
                       </div>
                     <?php endif; ?>
