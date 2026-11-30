@@ -1,13 +1,15 @@
 <?php
 /**
  * Conference Leadership & Committees Directory Section
- * Hierarchical presentation of verified conference leadership, guests of honour, advisory, and organizing bodies.
+ * Hierarchical presentation of verified conference leadership, guests of honour, technical, organizing, and advisory bodies.
  * 
  * Order of Sections:
- * 1. Patrons & Leadership
- * 2. Guests of Honour
- * 3. Advisory Committee
- * 4. Organising Committee
+ * 1. Patrons
+ * 2. Conference Leadership
+ * 3. Guests of Honour
+ * 4. Technical Committee
+ * 5. Organising Committee
+ * 6. Advisory Committee
  */
 $conferenceData = $conferenceData ?? require __DIR__ . '/../../config/conference_data.php';
 $committee = $conferenceData['committee'];
@@ -26,20 +28,32 @@ $committee = $conferenceData['committee'];
     <!-- Committee Tiers Container -->
     <div style="display: flex; flex-direction: column; gap: 3.5rem;">
       <?php foreach ($committee as $tierTitle => $members):
-        $isLeadership = (str_contains(strtolower($tierTitle), 'patron') || str_contains(strtolower($tierTitle), 'leadership'));
-        $isGuests = (str_contains(strtolower($tierTitle), 'guest'));
-        $isOrganising = (str_contains(strtolower($tierTitle), 'organis') || str_contains(strtolower($tierTitle), 'organiz'));
-        $isAdvisory = (str_contains(strtolower($tierTitle), 'advisor'));
+        $isPatrons = ($tierTitle === 'Patrons');
+        $isConferenceLeadership = ($tierTitle === 'Conference Leadership');
+        $isGuests = ($tierTitle === 'Guests of Honour');
+        $isTechnical = ($tierTitle === 'Technical Committee');
+        $isOrganising = ($tierTitle === 'Organising Committee');
+        $isAdvisory = ($tierTitle === 'Advisory Committee');
 
         // Assign tier anchor id
-        if ($isLeadership) {
+        if ($isPatrons) {
             $tierId = 'patrons';
+            $tierBadge = 'Eminent Patrons';
+        } elseif ($isConferenceLeadership) {
+            $tierId = 'conference-leadership';
+            $tierBadge = 'Distinguished Leaders';
         } elseif ($isGuests) {
             $tierId = 'guests-of-honour';
-        } elseif ($isAdvisory) {
-            $tierId = 'advisory-committee';
-        } else {
+            $tierBadge = 'Distinguished Dignitaries';
+        } elseif ($isTechnical) {
+            $tierId = 'technical-committee';
+            $tierBadge = 'Distinguished Members';
+        } elseif ($isOrganising) {
             $tierId = 'organising-committee';
+            $tierBadge = 'Distinguished Members';
+        } else {
+            $tierId = 'advisory-committee';
+            $tierBadge = 'Distinguished Members';
         }
       ?>
         <div id="<?= e($tierId) ?>" class="reveal-up" style="scroll-margin-top: 6rem;">
@@ -52,17 +66,18 @@ $committee = $conferenceData['committee'];
               </h3>
             </div>
             <span class="font-mono text-xs" style="font-size: 10px; color: var(--color-text-body); font-weight: 600;">
-              <?= count($members) ?> <?= $isGuests ? 'Distinguished Dignitaries' : 'Distinguished Members' ?>
+              <?= count($members) ?> <?= e($tierBadge) ?>
             </span>
           </div>
 
-          <?php if ($isLeadership): ?>
-            <!-- 1. Patrons & Leadership Tier Cards Grid -->
-            <div class="leadership-grid">
+          <?php if ($isPatrons): ?>
+            <!-- 1. Patrons Grid (3 Columns on Desktop) -->
+            <div class="patrons-grid">
               <?php foreach ($members as $m):
-                $hasImage = !empty($m['image']);
+                $hasImage = !empty($m['image']) && file_exists(__DIR__ . '/../../' . $m['image']);
+                $imgUrl = $hasImage ? asset_url(implode('/', array_map('rawurlencode', explode('/', $m['image'])))) : '';
               ?>
-                <div class="member-card leadership-card">
+                <div class="member-card leadership-card patron-card">
                   <?php if (!empty($m['linkedin'])): ?>
                     <a href="<?= e($m['linkedin']) ?>"
                        target="_blank"
@@ -74,14 +89,10 @@ $committee = $conferenceData['committee'];
                     </a>
                   <?php endif; ?>
 
-                  <!-- Portrait or Academic Monogram Stage -->
+                  <!-- Portrait Stage -->
                   <div class="member-photo-frame <?= !$hasImage ? 'member-placeholder-frame' : '' ?>">
-                    <?php if ($hasImage):
-                      $photoSrc = (str_starts_with($m['image'], 'http://') || str_starts_with($m['image'], 'https://'))
-                          ? $m['image']
-                          : asset_url($m['image']);
-                    ?>
-                      <img src="<?= e($photoSrc) ?>" alt="Portrait of <?= e($m['name']) ?>" class="member-photo" loading="lazy">
+                    <?php if ($hasImage): ?>
+                      <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($m['name']) ?>" class="member-photo" loading="lazy">
                     <?php else: ?>
                       <div class="academic-monogram-circle" aria-hidden="true">
                         <span><?= e(get_member_initials($m['name'])) ?></span>
@@ -91,16 +102,64 @@ $committee = $conferenceData['committee'];
 
                   <!-- Member Info Block -->
                   <div class="member-info">
-                    <p class="member-role"><?= e($m['role']) ?></p>
+                    <?php if (!empty($m['role'])): ?>
+                      <p class="member-role"><?= e($m['role']) ?></p>
+                    <?php endif; ?>
                     <h4 class="member-name"><?= e($m['name']) ?></h4>
-                    <p class="member-org"><?= e($m['org']) ?></p>
+                    <?php if (!empty($m['org'])): ?>
+                      <p class="member-org"><?= e($m['org']) ?></p>
+                    <?php endif; ?>
+                  </div>
+                </div>
+              <?php endforeach; ?>
+            </div>
+
+          <?php elseif ($isConferenceLeadership): ?>
+            <!-- 2. Conference Leadership Grid (4 Columns on Desktop) -->
+            <div class="conference-leadership-grid">
+              <?php foreach ($members as $m):
+                $hasImage = !empty($m['image']) && file_exists(__DIR__ . '/../../' . $m['image']);
+                $imgUrl = $hasImage ? asset_url(implode('/', array_map('rawurlencode', explode('/', $m['image'])))) : '';
+              ?>
+                <div class="member-card leadership-card conf-lead-card">
+                  <?php if (!empty($m['linkedin'])): ?>
+                    <a href="<?= e($m['linkedin']) ?>"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="card-top-linkedin-btn"
+                       aria-label="<?= e($m['name']) ?> on LinkedIn"
+                       title="View <?= e($m['name']) ?> on LinkedIn">
+                      <?= render_icon('linkedin') ?>
+                    </a>
+                  <?php endif; ?>
+
+                  <!-- Portrait Stage -->
+                  <div class="member-photo-frame <?= !$hasImage ? 'member-placeholder-frame' : '' ?>">
+                    <?php if ($hasImage): ?>
+                      <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($m['name']) ?>" class="member-photo" loading="lazy">
+                    <?php else: ?>
+                      <div class="academic-monogram-circle" aria-hidden="true">
+                        <span><?= e(get_member_initials($m['name'])) ?></span>
+                      </div>
+                    <?php endif; ?>
+                  </div>
+
+                  <!-- Member Info Block -->
+                  <div class="member-info">
+                    <?php if (!empty($m['role'])): ?>
+                      <p class="member-role"><?= e($m['role']) ?></p>
+                    <?php endif; ?>
+                    <h4 class="member-name"><?= e($m['name']) ?></h4>
+                    <?php if (!empty($m['org'])): ?>
+                      <p class="member-org"><?= e($m['org']) ?></p>
+                    <?php endif; ?>
                   </div>
                 </div>
               <?php endforeach; ?>
             </div>
 
           <?php elseif ($isGuests): ?>
-            <!-- 2. Guests of Honour Tier Cards Grid (Reuses Keynote Profile Card Component) -->
+            <!-- 3. Guests of Honour Grid (Preserved exactly as existing) -->
             <div class="guests-of-honour-grid">
               <?php foreach ($members as $m):
                 $hasPhoto = !empty($m['image']) && file_exists(__DIR__ . '/../../' . $m['image']);
@@ -137,8 +196,107 @@ $committee = $conferenceData['committee'];
               <?php endforeach; ?>
             </div>
 
-          <?php elseif ($isAdvisory): ?>
-            <!-- 3. Advisory Committee Tier Cards Grid (3 Columns on Desktop) -->
+          <?php elseif ($isTechnical): ?>
+            <!-- 4. Technical Committee (Collapsible Accordion / Grid View) -->
+            <div class="tech-committee-accordion">
+              <button type="button"
+                      class="tech-committee-trigger"
+                      id="techCommitteeTrigger"
+                      aria-expanded="false"
+                      aria-controls="techCommitteeContent"
+                      onclick="toggleTechCommittee()">
+                <span class="tech-trigger-left">
+                  <span class="tech-trigger-icon" aria-hidden="true"><?= render_icon('users') ?></span>
+                  <span class="tech-trigger-text">
+                    <span class="tech-trigger-label" id="techTriggerLabel">View Committee Members</span>
+                  </span>
+                </span>
+                <span class="tech-trigger-chevron" id="techTriggerChevron" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+              <div id="techCommitteeContent"
+                   class="tech-committee-panel"
+                   role="region"
+                   aria-labelledby="techCommitteeTrigger"
+                   hidden>
+                <div class="tech-committee-grid">
+                  <?php foreach ($members as $idx => $name): ?>
+                    <div class="tech-member-item">
+                      <span class="tech-member-bullet" aria-hidden="true"></span>
+                      <span class="tech-member-name"><?= e($name) ?></span>
+                    </div>
+                  <?php endforeach; ?>
+                </div>
+              </div>
+            </div>
+
+          <?php elseif ($isOrganising): ?>
+            <!-- 5. Organising Committee Grid (Individual Leadership Cards) -->
+            <div class="organising-grid">
+              <?php foreach ($members as $m):
+                $isConvener = !empty($m['is_convener']);
+                $isCoConvener = !empty($m['is_coconvener']);
+                $cardExtraClass = $isConvener ? 'convener-card' : ($isCoConvener ? 'coconvener-card' : '');
+                $hasPhoto = !empty($m['image']) && file_exists(__DIR__ . '/../../' . $m['image']);
+                $imgUrl = $hasPhoto ? asset_url(implode('/', array_map('rawurlencode', explode('/', $m['image'])))) : '';
+              ?>
+                <div class="member-card leadership-card organising-leadership-card <?= $cardExtraClass ?>">
+                  <?php if (!empty($m['linkedin'])): ?>
+                    <a href="<?= e($m['linkedin']) ?>"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="card-top-linkedin-btn"
+                       aria-label="<?= e($m['name']) ?> on LinkedIn"
+                       title="View <?= e($m['name']) ?> on LinkedIn">
+                      <?= render_icon('linkedin') ?>
+                    </a>
+                  <?php endif; ?>
+
+                  <!-- Portrait Stage -->
+                  <div class="member-photo-frame <?= !$hasPhoto ? 'member-placeholder-frame' : '' ?>">
+                    <?php if ($hasPhoto): ?>
+                      <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($m['name']) ?>" class="member-photo" loading="lazy">
+                    <?php else: ?>
+                      <div class="academic-monogram-circle" aria-hidden="true">
+                        <span><?= e(get_member_initials($m['name'])) ?></span>
+                      </div>
+                    <?php endif; ?>
+                  </div>
+
+                  <!-- Member Info Block -->
+                  <div class="member-info">
+                    <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.35rem;">
+                      <?php if ($isConvener): ?>
+                        <span class="convener-pill">Convener</span>
+                      <?php elseif ($isCoConvener): ?>
+                        <span class="coconvener-pill">Co-Convener</span>
+                      <?php endif; ?>
+                      <?php if (!empty($m['role'])): ?>
+                        <span class="font-mono text-xs uppercase font-bold" style="font-size: 9px; padding: 0.2rem 0.5rem; border-radius: 9999px; background: rgba(18, 124, 111, 0.08); color: var(--color-primary-700);">
+                          <?= e($m['role']) ?>
+                        </span>
+                      <?php endif; ?>
+                      <?php if (!empty($m['secondary_role'])): ?>
+                        <span class="font-mono text-xs uppercase font-bold" style="font-size: 9px; padding: 0.2rem 0.5rem; border-radius: 9999px; background: rgba(18, 124, 111, 0.16); color: var(--color-primary-800); border: 1px solid rgba(18, 124, 111, 0.25);">
+                          <?= e($m['secondary_role']) ?>
+                        </span>
+                      <?php endif; ?>
+                    </div>
+
+                    <h4 class="member-name"><?= e($m['name']) ?></h4>
+                    <?php if (!empty($m['org'])): ?>
+                      <p class="member-org"><?= e($m['org']) ?></p>
+                    <?php endif; ?>
+                  </div>
+                </div>
+              <?php endforeach; ?>
+            </div>
+
+          <?php else: ?>
+            <!-- 6. Advisory Committee Grid (Preserved exactly as existing) -->
             <div class="committee-three-grid">
               <?php foreach ($members as $m):
                 $hasPhoto = !empty($m['image']) && file_exists(__DIR__ . '/../../' . $m['image']);
@@ -178,73 +336,6 @@ $committee = $conferenceData['committee'];
                     <?php if (!empty($m['org'])): ?>
                       <p class="member-org" style="font-weight: 600; color: #374151;"><?= e($m['org']) ?></p>
                     <?php endif; ?>
-                  </div>
-                </div>
-              <?php endforeach; ?>
-            </div>
-
-          <?php else: ?>
-            <!-- 4. Organising Committee Tier Cards Grid (3 Columns on Desktop) -->
-            <div class="organising-grid">
-              <?php foreach ($members as $m):
-                $isConvener = !empty($m['is_convener']);
-                $isCoConvener = !empty($m['is_coconvener']);
-                $cardExtraClass = $isConvener ? 'convener-card' : ($isCoConvener ? 'coconvener-card' : '');
-                $hasPhoto = !empty($m['image']) && file_exists(__DIR__ . '/../../' . $m['image']);
-                $imgUrl = $hasPhoto ? asset_url(implode('/', array_map('rawurlencode', explode('/', $m['image'])))) : '';
-              ?>
-                <div class="member-card committee-card <?= $cardExtraClass ?>">
-                  <?php if (!empty($m['linkedin'])): ?>
-                    <a href="<?= e($m['linkedin']) ?>"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="card-top-linkedin-btn"
-                       aria-label="<?= e($m['name']) ?> on LinkedIn"
-                       title="View <?= e($m['name']) ?> on LinkedIn">
-                      <?= render_icon('linkedin') ?>
-                    </a>
-                  <?php endif; ?>
-
-                  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.875rem; gap: 0.5rem; <?= !empty($m['linkedin']) ? 'padding-right: 2.25rem;' : '' ?>">
-                    <?php if ($hasPhoto): ?>
-                      <div class="committee-avatar-photo-wrap">
-                        <img src="<?= e($imgUrl) ?>" alt="Photo of <?= e($m['name']) ?>" class="committee-avatar-photo" loading="lazy">
-                      </div>
-                    <?php else: ?>
-                      <div class="committee-avatar-monogram" aria-hidden="true" title="<?= e($m['name']) ?>">
-                        <span><?= e(get_member_initials($m['name'])) ?></span>
-                      </div>
-                    <?php endif; ?>
-                    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem;">
-                      <?php if ($isConvener): ?>
-                        <span class="convener-pill">
-                          Convener
-                        </span>
-                      <?php elseif ($isCoConvener): ?>
-                        <span class="coconvener-pill">
-                          Co-convener
-                        </span>
-                        <?php if (!empty($m['secondary_role'])): ?>
-                          <span class="font-mono text-xs uppercase font-bold" style="font-size: 9px; padding: 0.18rem 0.5rem; border-radius: 9999px; background: rgba(18, 124, 111, 0.08); color: var(--color-primary-700);">
-                            <?= e($m['secondary_role']) ?>
-                          </span>
-                        <?php endif; ?>
-                      <?php else: ?>
-                        <span class="font-mono text-xs uppercase font-bold" style="font-size: 9px; padding: 0.2rem 0.5rem; border-radius: 9999px; background: rgba(18, 124, 111, 0.08); color: var(--color-primary-700);">
-                          <?= e($m['role']) ?>
-                        </span>
-                        <?php if (!empty($m['secondary_role'])): ?>
-                          <span class="font-mono text-xs uppercase font-bold" style="font-size: 9px; padding: 0.2rem 0.5rem; border-radius: 9999px; background: rgba(18, 124, 111, 0.15); color: var(--color-primary-800); border: 1px solid rgba(18, 124, 111, 0.25);">
-                            <?= e($m['secondary_role']) ?>
-                          </span>
-                        <?php endif; ?>
-                      <?php endif; ?>
-                    </div>
-                  </div>
-
-                  <div class="member-info">
-                    <h4 class="member-name"><?= e($m['name']) ?></h4>
-                    <p class="member-org"><?= e($m['org']) ?></p>
                   </div>
                 </div>
               <?php endforeach; ?>

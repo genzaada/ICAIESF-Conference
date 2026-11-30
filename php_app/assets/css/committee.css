@@ -1,6 +1,232 @@
 /* ── ICAIESF 2027: Organizing Committee Stylesheet ──────────────────────── */
 /* Scoped root: .sankalp-committee */
 
+/* Patrons Grid (3 Columns on Desktop) */
+.sankalp-committee .patrons-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .sankalp-committee .patrons-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .sankalp-committee .patrons-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Conference Leadership Grid (4 Columns on Desktop, 2 on Tablet, 1 on Mobile) */
+.sankalp-committee .conference-leadership-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .sankalp-committee .conference-leadership-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .sankalp-committee .conference-leadership-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Patrons Card Accent */
+.sankalp-committee .patron-card {
+  border-top: 3px solid var(--color-accent-amber);
+  background: #ffffff;
+}
+
+/* Conference Leadership Card Accent */
+.sankalp-committee .conf-lead-card {
+  border-top: 3px solid var(--color-primary-600);
+  background: #ffffff;
+}
+
+/* Organising Leadership Card Accent */
+.sankalp-committee .organising-leadership-card {
+  border-top: 3px solid rgba(18, 124, 111, 0.4);
+  background: #ffffff;
+}
+
+/* Technical Committee Collapsible Dropdown / Accordion */
+.sankalp-committee .tech-committee-accordion {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(10, 74, 71, 0.04);
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sankalp-committee .tech-committee-accordion:hover {
+  border-color: rgba(18, 124, 111, 0.35);
+  box-shadow: 0 10px 24px rgba(10, 74, 71, 0.08);
+}
+
+.sankalp-committee .tech-committee-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.75rem;
+  background: #ffffff;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s ease;
+  gap: 1rem;
+}
+
+.sankalp-committee .tech-committee-trigger:hover {
+  background: rgba(18, 124, 111, 0.03);
+}
+
+.sankalp-committee .tech-committee-trigger:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: -2px;
+}
+
+.sankalp-committee .tech-trigger-left {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.sankalp-committee .tech-trigger-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(18, 124, 111, 0.1);
+  color: var(--color-primary-700);
+  flex-shrink: 0;
+}
+
+.sankalp-committee .tech-trigger-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.sankalp-committee .tech-trigger-text {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sankalp-committee .tech-trigger-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--color-text-heading);
+  letter-spacing: -0.01em;
+}
+
+.sankalp-committee .tech-trigger-sublabel {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-body);
+  font-weight: 500;
+}
+
+.sankalp-committee .tech-trigger-chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--color-bg-light);
+  color: var(--color-primary-700);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease;
+  flex-shrink: 0;
+}
+
+.sankalp-committee .tech-trigger-chevron.rotate-180 {
+  transform: rotate(180deg);
+  background: rgba(18, 124, 111, 0.12);
+}
+
+.sankalp-committee .tech-committee-panel {
+  border-top: 1px solid var(--color-border);
+  padding: 1.5rem 1.75rem;
+  background: var(--color-bg-light);
+  animation: techPanelSlideDown 0.25s ease-out;
+}
+
+@keyframes techPanelSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sankalp-committee .tech-committee-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.625rem 1rem;
+}
+
+@media (min-width: 640px) {
+  .sankalp-committee .tech-committee-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .sankalp-committee .tech-committee-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.sankalp-committee .tech-member-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 0.875rem;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 0.5rem;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sankalp-committee .tech-member-item:hover {
+  border-color: rgba(18, 124, 111, 0.35);
+  transform: translateX(2px);
+  box-shadow: 0 2px 8px rgba(10, 74, 71, 0.05);
+}
+
+.sankalp-committee .tech-member-bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent-amber);
+  border: 1.5px solid var(--color-primary-700);
+  flex-shrink: 0;
+}
+
+.sankalp-committee .tech-member-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-heading);
+  line-height: 1.4;
+}
+
 .sankalp-committee .leadership-grid {
   display: flex;
   flex-wrap: wrap;
@@ -294,6 +520,7 @@
   max-width: 100%;
   max-height: 190px;
   object-fit: contain;
+  border-radius: 0.75rem;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.12));
 }
 

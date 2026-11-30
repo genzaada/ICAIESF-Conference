@@ -9,7 +9,7 @@ $speakers = $conferenceData['speakers'] ?? [];
   <div class="container">
 
     <!-- Section Header -->
-    <div class="reveal-up" style="margin-bottom: 2.5rem;">
+    <div class="reveal-up" style="margin-bottom: 2rem;">
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem;">
         <div style="display: flex; align-items: center; gap: 0.75rem;">
           <div style="width: 4px; height: 1.25rem; border-radius: 9999px; background: var(--color-primary-700);"></div>
@@ -21,13 +21,6 @@ $speakers = $conferenceData['speakers'] ?? [];
           <?= count($speakers) ?> Distinguished Speakers
         </span>
       </div>
-
-      <h2 class="font-display font-bold text-2xl lg:text-3xl" style="color: var(--color-text-heading); margin-bottom: 0.625rem;">
-        Eminent Keynote &amp; Invited Speakers
-      </h2>
-      <p style="font-size: 0.9375rem; color: var(--color-text-body); max-width: 52rem; line-height: 1.6; margin: 0;">
-        Distinguished international and national academicians, researchers, and pioneering industry leaders sharing breakthrough perspectives across sustainable mobility, intelligent manufacturing, smart materials, clean energy, circular economy, and artificial intelligence.
-      </p>
     </div>
 
     <!-- Keynote Speakers Grid -->

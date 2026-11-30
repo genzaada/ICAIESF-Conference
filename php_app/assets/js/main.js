@@ -173,6 +173,34 @@ function downloadFile(filename) {
 }
 window.downloadFile = downloadFile;
 
+/**
+ * Technical Committee Collapsible Accordion Toggle
+ */
+function toggleTechCommittee() {
+  const trigger = document.getElementById('techCommitteeTrigger');
+  const panel = document.getElementById('techCommitteeContent');
+  const label = document.getElementById('techTriggerLabel');
+  const chevron = document.getElementById('techTriggerChevron');
+  if (!trigger || !panel) return;
+
+  const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+  const newExpanded = !isExpanded;
+
+  trigger.setAttribute('aria-expanded', String(newExpanded));
+  if (newExpanded) {
+    panel.hidden = false;
+    panel.classList.add('is-open');
+    if (label) label.textContent = 'Hide Committee Members';
+    if (chevron) chevron.classList.add('rotate-180');
+  } else {
+    panel.classList.remove('is-open');
+    panel.hidden = true;
+    if (label) label.textContent = 'View Committee Members';
+    if (chevron) chevron.classList.remove('rotate-180');
+  }
+}
+window.toggleTechCommittee = toggleTechCommittee;
+
 // Floating Scroll-to-Top Button
 document.addEventListener('DOMContentLoaded', () => {
   const scrollBtn = document.getElementById('scroll-to-top-btn');
