@@ -270,33 +270,38 @@
   }
 }
 
-/* Guests of Honour Responsive Grid */
-.sankalp-committee .guests-of-honour-grid {
+/* Distinguished Speakers / Guests of Honour Responsive Grid */
+.sankalp-committee .guests-of-honour-grid,
+.sankalp-committee .distinguished-speakers-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.25rem;
 }
 
 @media (min-width: 640px) {
-  .sankalp-committee .guests-of-honour-grid {
+  .sankalp-committee .guests-of-honour-grid,
+  .sankalp-committee .distinguished-speakers-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 1024px) {
-  .sankalp-committee .guests-of-honour-grid {
+  .sankalp-committee .guests-of-honour-grid,
+  .sankalp-committee .distinguished-speakers-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
 @media (min-width: 1280px) {
-  .sankalp-committee .guests-of-honour-grid {
+  .sankalp-committee .guests-of-honour-grid,
+  .sankalp-committee .distinguished-speakers-grid {
     grid-template-columns: repeat(5, 1fr);
   }
 }
 
-/* Guests of Honour Profile Card (Consistent with Leadership Cards) */
-.sankalp-committee .guest-card {
+/* Distinguished Speakers Profile Card (Consistent with Leadership Cards) */
+.sankalp-committee .guest-card,
+.sankalp-committee .distinguished-speaker-card {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -315,10 +320,67 @@
   box-shadow: 0 4px 12px rgba(10, 74, 71, 0.04);
 }
 
-.sankalp-committee .guest-card:hover {
+.sankalp-committee .guest-card:hover,
+.sankalp-committee .distinguished-speaker-card:hover {
   transform: translateY(-5px);
   border-color: rgba(18, 124, 111, 0.35);
   box-shadow: 0 16px 32px rgba(10, 74, 71, 0.1);
+}
+
+.sankalp-committee .distinguished-speaker-card .member-info,
+.sankalp-committee .guest-card .member-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+  flex-grow: 1;
+  width: 100%;
+}
+
+.sankalp-committee .distinguished-speaker-card .member-name,
+.sankalp-committee .guest-card .member-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--color-text-heading);
+  line-height: 1.35;
+  margin: 0.125rem 0 0.35rem 0;
+  text-align: center;
+  min-height: 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sankalp-committee .distinguished-speaker-card .member-role,
+.sankalp-committee .guest-card .member-role {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--color-primary-700);
+  margin-bottom: 0.35rem;
+  text-align: center;
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.35;
+}
+
+.sankalp-committee .distinguished-speaker-card .member-org,
+.sankalp-committee .guest-card .member-org {
+  font-size: 0.75rem;
+  color: var(--color-text-body);
+  line-height: 1.4;
+  margin: 0;
+  text-align: center;
+  min-height: 2.25rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
 }
 
 .sankalp-committee .guest-avatar {

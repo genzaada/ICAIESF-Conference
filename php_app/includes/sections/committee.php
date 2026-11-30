@@ -30,7 +30,7 @@ $committee = $conferenceData['committee'];
       <?php foreach ($committee as $tierTitle => $members):
         $isPatrons = ($tierTitle === 'Patrons');
         $isConferenceLeadership = ($tierTitle === 'Conference Leadership');
-        $isGuests = ($tierTitle === 'Guests of Honour');
+        $isGuests = ($tierTitle === 'Guests of Honour' || $tierTitle === 'Distinguished Speakers');
         $isTechnical = ($tierTitle === 'Technical Committee');
         $isOrganising = ($tierTitle === 'Organising Committee');
         $isAdvisory = ($tierTitle === 'Advisory Committee');
@@ -43,8 +43,8 @@ $committee = $conferenceData['committee'];
             $tierId = 'conference-leadership';
             $tierBadge = 'Distinguished Leaders';
         } elseif ($isGuests) {
-            $tierId = 'guests-of-honour';
-            $tierBadge = 'Distinguished Dignitaries';
+            $tierId = 'distinguished-speakers';
+            $tierBadge = 'Distinguished Speakers';
         } elseif ($isTechnical) {
             $tierId = 'technical-committee';
             $tierBadge = 'Distinguished Members';
@@ -149,14 +149,14 @@ $committee = $conferenceData['committee'];
             </div>
 
           <?php elseif ($isGuests): ?>
-            <!-- 3. Guests of Honour Grid -->
-            <div class="guests-of-honour-grid">
+            <!-- 3. Distinguished Speakers Grid -->
+            <div class="guests-of-honour-grid distinguished-speakers-grid">
               <?php foreach ($members as $m):
                 $hasPhoto = !empty($m['image']) && file_exists(__DIR__ . '/../../' . $m['image']);
                 $defaultPhoto = asset_url('assets/images/speakers/default%20user%20profile%20icon.jpg');
                 $imgUrl = $hasPhoto ? asset_url(implode('/', array_map('rawurlencode', explode('/', $m['image'])))) : $defaultPhoto;
               ?>
-                <div class="member-card leadership-card guest-card">
+                <div class="member-card leadership-card guest-card distinguished-speaker-card">
                   <?php if (!empty($m['linkedin'])): ?>
                     <a href="<?= e($m['linkedin']) ?>"
                        target="_blank"
