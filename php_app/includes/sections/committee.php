@@ -221,12 +221,12 @@ $committee = $conferenceData['committee'];
             </div>
 
           <?php elseif ($isOrganising): ?>
-            <!-- 5. Organising Committee Grid (Individual Leadership Cards) -->
+            <!-- 5. Organising Committee Grid (Individual Leadership Cards: 4 above, 3 below) -->
             <div class="organising-grid">
               <?php foreach ($members as $m):
-                $isConvener = !empty($m['is_convener']);
-                $isCoConvener = !empty($m['is_coconvener']);
-                $cardExtraClass = $isConvener ? 'convener-card' : ($isCoConvener ? 'coconvener-card' : '');
+                $badge = $m['badge'] ?? (!empty($m['is_convener']) ? 'Convener' : (!empty($m['is_coconvener']) ? 'Co-Convener' : null));
+                $badgeClass = $m['badge_class'] ?? ($badge === 'Conference Chair' || $badge === 'Convener' ? 'chair-pill' : ($badge === 'Administrative Coordinator' ? 'coordinator-pill' : 'cochair-pill'));
+                $cardExtraClass = ($badge === 'Conference Chair' || !empty($m['is_convener'])) ? 'chair-card' : (!empty($badge) ? 'cochair-card' : '');
                 $hasPhoto = !empty($m['image']) && file_exists(__DIR__ . '/../../' . $m['image']);
                 $defaultPhoto = asset_url('assets/images/speakers/default%20user%20profile%20icon.jpg');
                 $imgUrl = $hasPhoto ? asset_url(implode('/', array_map('rawurlencode', explode('/', $m['image'])))) : $defaultPhoto;
@@ -250,13 +250,9 @@ $committee = $conferenceData['committee'];
 
                   <!-- Member Info Block -->
                   <div class="member-info">
-                    <?php if ($isConvener): ?>
+                    <?php if (!empty($badge)): ?>
                       <div style="margin-bottom: 0.35rem;">
-                        <span class="convener-pill">Convener</span>
-                      </div>
-                    <?php elseif ($isCoConvener): ?>
-                      <div style="margin-bottom: 0.35rem;">
-                        <span class="coconvener-pill">Co-Convener</span>
+                        <span class="<?= e($badgeClass) ?>"><?= e($badge) ?></span>
                       </div>
                     <?php endif; ?>
 

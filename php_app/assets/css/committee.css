@@ -422,7 +422,7 @@
   height: 1rem;
 }
 
-/* Organising Committee Responsive Grid (2 rows x 3 cols on desktop) */
+/* Organising Committee Responsive Grid (4 above, 3 below centered on desktop) */
 .sankalp-committee .organising-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -437,22 +437,55 @@
 
 @media (min-width: 1024px) {
   .sankalp-committee .organising-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(24, 1fr);
+  }
+  /* Row 1: 4 cards spanning 6 columns each (4 x 6 = 24 cols) */
+  .sankalp-committee .organising-grid > .member-card:nth-child(1),
+  .sankalp-committee .organising-grid > .member-card:nth-child(2),
+  .sankalp-committee .organising-grid > .member-card:nth-child(3),
+  .sankalp-committee .organising-grid > .member-card:nth-child(4) {
+    grid-column: span 6;
+  }
+  /* Row 2: 3 cards spanning 6 columns each, centered with 3 offset tracks on each side (3 + 18 + 3 = 24) */
+  .sankalp-committee .organising-grid > .member-card:nth-child(5) {
+    grid-column: 4 / span 6;
+  }
+  .sankalp-committee .organising-grid > .member-card:nth-child(6),
+  .sankalp-committee .organising-grid > .member-card:nth-child(7) {
+    grid-column: span 6;
   }
 }
 
-/* Convener & Co-convener Distinction */
-.sankalp-committee .convener-card {
+.sankalp-committee .organising-leadership-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: auto;
+  align-self: stretch;
+}
+
+.sankalp-committee .organising-leadership-card .member-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+}
+
+/* Convener & Leadership Distinction Accents & Pills */
+.sankalp-committee .convener-card,
+.sankalp-committee .chair-card {
   border-top: 3px solid var(--color-accent-amber);
   background: linear-gradient(180deg, rgba(242, 183, 5, 0.04) 0%, #ffffff 30%);
 }
 
-.sankalp-committee .coconvener-card {
+.sankalp-committee .coconvener-card,
+.sankalp-committee .cochair-card {
   border-top: 3px solid var(--color-primary-600);
   background: linear-gradient(180deg, rgba(18, 124, 111, 0.04) 0%, #ffffff 30%);
 }
 
-.sankalp-committee .convener-pill {
+.sankalp-committee .convener-pill,
+.sankalp-committee .chair-pill {
   font-family: var(--font-mono);
   font-size: 9px;
   font-weight: 700;
@@ -466,7 +499,8 @@
   display: inline-block;
 }
 
-.sankalp-committee .coconvener-pill {
+.sankalp-committee .coconvener-pill,
+.sankalp-committee .cochair-pill {
   font-family: var(--font-mono);
   font-size: 9px;
   font-weight: 700;
@@ -477,6 +511,20 @@
   background: rgba(18, 124, 111, 0.12);
   border: 1px solid rgba(18, 124, 111, 0.35);
   color: var(--color-primary-800);
+  display: inline-block;
+}
+
+.sankalp-committee .coordinator-pill {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.22rem 0.65rem;
+  border-radius: 9999px;
+  background: rgba(18, 124, 111, 0.08);
+  border: 1px solid rgba(18, 124, 111, 0.25);
+  color: var(--color-primary-700);
   display: inline-block;
 }
 
