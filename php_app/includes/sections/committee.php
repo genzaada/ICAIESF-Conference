@@ -226,7 +226,6 @@ $committee = $conferenceData['committee'];
                   ?>
                     <div class="tech-member-card">
                       <div class="tech-card-top">
-                        <span class="tech-card-num"><?= sprintf('%02d', $idx + 1) ?></span>
                         <h4 class="tech-card-name"><?= e($name) ?></h4>
                       </div>
                       <?php if (!empty($designation)): ?>
@@ -316,7 +315,7 @@ $committee = $conferenceData['committee'];
                 $designation = !empty($m['role']) ? $m['role'] : (!empty($m['designation']) ? $m['designation'] : '');
                 $org = !empty($m['org']) ? $m['org'] : (!empty($m['organization']) ? $m['organization'] : '');
               ?>
-                <div class="member-card leadership-card committee-card advisory-card">
+                <div class="member-card leadership-card advisory-card">
                   <?php if (!empty($m['linkedin'])): ?>
                     <a href="<?= e($m['linkedin']) ?>"
                        target="_blank"
@@ -333,17 +332,11 @@ $committee = $conferenceData['committee'];
                     <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($m['name']) ?>" class="member-photo" loading="lazy">
                   </div>
 
+                  <!-- Member Info Block -->
                   <div class="member-info">
                     <h4 class="member-name"><?= e($m['name']) ?></h4>
-                    <?php if (!empty($designation)): ?>
-                      <span class="font-mono text-xs uppercase font-bold" style="font-size: 9px; padding: 0.2rem 0.55rem; border-radius: 9999px; background: rgba(18, 124, 111, 0.08); color: var(--color-primary-700); display: inline-block;">
-                        <?= e($designation) ?>
-                      </span>
-                    <?php elseif (!empty($org)): ?>
-                      <span class="font-mono text-xs uppercase font-bold" style="font-size: 9px; padding: 0.2rem 0.55rem; border-radius: 9999px; background: rgba(18, 124, 111, 0.08); color: var(--color-primary-700); display: inline-block;">
-                        <?= e($org) ?>
-                      </span>
-                    <?php endif; ?>
+                    <p class="member-role"><?= !empty($designation) ? e($designation) : '&nbsp;' ?></p>
+                    <p class="member-org"><?= !empty($org) ? e($org) : '&nbsp;' ?></p>
                   </div>
                 </div>
               <?php endforeach; ?>
