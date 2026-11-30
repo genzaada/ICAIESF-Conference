@@ -1,7 +1,7 @@
 /* ── ICAIESF 2027: Organizing Committee Stylesheet ──────────────────────── */
 /* Scoped root: .sankalp-committee */
 
-/* Patrons Grid (3 Columns on Desktop) */
+/* Patrons Grid (3 Cards Centered on Desktop using 24-col module to match Universal Card Width) */
 .sankalp-committee .patrons-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -16,7 +16,14 @@
 
 @media (min-width: 1024px) {
   .sankalp-committee .patrons-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(24, 1fr);
+  }
+  .sankalp-committee .patrons-grid > .member-card:nth-child(1) {
+    grid-column: 4 / span 6;
+  }
+  .sankalp-committee .patrons-grid > .member-card:nth-child(2),
+  .sankalp-committee .patrons-grid > .member-card:nth-child(3) {
+    grid-column: span 6;
   }
 }
 
@@ -43,18 +50,33 @@
 .sankalp-committee .patron-card {
   border-top: 3px solid var(--color-accent-amber);
   background: #ffffff;
+  min-height: 411px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: stretch;
 }
 
 /* Conference Leadership Card Accent */
 .sankalp-committee .conf-lead-card {
   border-top: 3px solid var(--color-primary-600);
   background: #ffffff;
+  min-height: 411px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: stretch;
 }
 
 /* Organising Leadership Card Accent */
 .sankalp-committee .organising-leadership-card {
   border-top: 3px solid rgba(18, 124, 111, 0.4);
   background: #ffffff;
+  min-height: 411px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: stretch;
 }
 
 /* Technical Committee Collapsible Dropdown / Accordion */
@@ -396,7 +418,14 @@
 
 @media (min-width: 1024px) {
   .sankalp-committee .committee-three-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(24, 1fr);
+  }
+  .sankalp-committee .committee-three-grid > .member-card:nth-child(3n+1) {
+    grid-column: 4 / span 6;
+  }
+  .sankalp-committee .committee-three-grid > .member-card:nth-child(3n+2),
+  .sankalp-committee .committee-three-grid > .member-card:nth-child(3n) {
+    grid-column: span 6;
   }
 }
 
@@ -746,6 +775,12 @@
 .sankalp-committee .advisory-card {
   border-top: 3px solid var(--color-primary-600);
   background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  min-height: 411px;
+  align-self: stretch;
 }
 
 .sankalp-committee .advisory-card .member-info {
@@ -766,7 +801,7 @@
   line-height: 1.35;
   margin: 0.125rem 0 0.35rem 0;
   text-align: center;
-  min-height: 1.35rem;
+  min-height: 1.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -793,7 +828,7 @@
   color: var(--color-text-body);
   line-height: 1.4;
   margin: 0;
-  min-height: 1.5rem;
+  min-height: 2.25rem;
   display: flex;
   align-items: flex-start;
   justify-content: center;
