@@ -29,7 +29,8 @@ $speakers = $conferenceData['speakers'] ?? [];
         <?php foreach ($speakers as $speaker): ?>
           <?php
             $hasPhoto = !empty($speaker['image']) && file_exists(__DIR__ . '/../../' . $speaker['image']);
-            $imgUrl = $hasPhoto ? asset_url(implode('/', array_map('rawurlencode', explode('/', $speaker['image'])))) : '';
+            $defaultPhoto = asset_url('assets/images/speakers/default%20user%20profile%20icon.jpg');
+            $imgUrl = $hasPhoto ? asset_url(implode('/', array_map('rawurlencode', explode('/', $speaker['image'])))) : $defaultPhoto;
           ?>
           <div class="speaker-card">
             <?php if (!empty($speaker['linkedin'])): ?>
@@ -44,14 +45,8 @@ $speakers = $conferenceData['speakers'] ?? [];
             <?php endif; ?>
 
             <!-- Portrait Stage -->
-            <div class="speaker-photo-frame <?= !$hasPhoto ? 'speaker-placeholder-frame' : '' ?>">
-              <?php if ($hasPhoto): ?>
-                <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($speaker['name']) ?>" class="speaker-photo" loading="lazy">
-              <?php else: ?>
-                <div class="speaker-academic-monogram" aria-hidden="true">
-                  <span><?= e(get_member_initials($speaker['name'])) ?></span>
-                </div>
-              <?php endif; ?>
+            <div class="speaker-photo-frame">
+              <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($speaker['name']) ?>" class="speaker-photo" loading="lazy">
             </div>
 
             <div class="speaker-info" style="display: flex; flex-direction: column; align-items: center; width: 100%; flex-grow: 1; text-align: center;">
