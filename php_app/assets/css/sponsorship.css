@@ -100,11 +100,306 @@
   color: #ffffff;
 }
 
+/* ── Supporting Professional Societies & Sponsor Cards ──────────────────── */
+
+/* 3-Column Grid for Sponsor Page & Homepage */
+.sponsor-cards-grid,
+.home-sponsors-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .sponsor-cards-grid,
+  .home-sponsors-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .sponsor-cards-grid,
+  .home-sponsors-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Individual Sponsor Card (Sponsor Page) */
+.sponsor-society-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 1rem;
+  border: 1px solid var(--color-border);
+  border-top: 3.5px solid var(--color-primary-600);
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 16px rgba(10, 74, 71, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.sponsor-society-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(18, 124, 111, 0.35);
+  box-shadow: 0 16px 36px rgba(10, 74, 71, 0.1);
+}
+
+.sponsor-society-card:nth-child(1) {
+  border-top-color: #008751;
+}
+
+.sponsor-society-card:nth-child(2) {
+  border-top-color: #005696;
+}
+
+.sponsor-society-card:nth-child(3) {
+  border-top-color: #003366;
+}
+
+/* Elevated White Logo Stage */
+.sponsor-logo-stage {
+  width: 100%;
+  height: 110px;
+  background: #fbfdfc;
+  border: 1px solid rgba(18, 124, 111, 0.12);
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.02);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.sponsor-society-card:hover .sponsor-logo-stage {
+  border-color: rgba(18, 124, 111, 0.28);
+  background: #ffffff;
+}
+
+.sponsor-logo-img {
+  max-width: 100%;
+  max-height: 85px;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+.sponsor-society-card:hover .sponsor-logo-img {
+  transform: scale(1.02);
+}
+
+/* Chapter / Division Badge */
+.sponsor-chapter-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  background: rgba(18, 124, 111, 0.08);
+  border: 1px solid rgba(18, 124, 111, 0.2);
+  color: var(--color-primary-800);
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  align-self: flex-start;
+}
+
+/* Society Names */
+.sponsor-card-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--color-text-heading);
+  margin: 0 0 0.25rem 0;
+  line-height: 1.3;
+}
+
+.sponsor-card-full-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-primary-700);
+  margin: 0 0 0.875rem 0;
+  line-height: 1.4;
+  min-height: 2.25rem;
+}
+
+/* Minimal Description */
+.sponsor-card-desc {
+  font-size: 0.8125rem;
+  color: #4b5563;
+  line-height: 1.55;
+  margin: 0 0 1rem 0;
+  flex-grow: 1;
+}
+
+/* Focus Tags */
+.sponsor-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.sponsor-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  padding: 0.18rem 0.5rem;
+  border-radius: 4px;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  color: #374151;
+}
+
+/* Visit Website Button */
+.btn-sponsor-website {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border-radius: 0.5rem;
+  background: rgba(18, 124, 111, 0.06);
+  border: 1px solid rgba(18, 124, 111, 0.25);
+  color: var(--color-primary-800);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.btn-sponsor-website:hover {
+  background: var(--color-primary-700);
+  border-color: var(--color-primary-700);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(18, 124, 111, 0.2);
+}
+
+.btn-sponsor-website svg {
+  transition: transform 0.2s ease;
+}
+
+.btn-sponsor-website:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* ── Homepage Sponsors Section Card ─────────────────────────────────────── */
+.home-sponsor-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 1rem;
+  border: 1px solid var(--color-border);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 2px 10px rgba(10, 74, 71, 0.03);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.home-sponsor-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(18, 124, 111, 0.35);
+  box-shadow: 0 12px 28px rgba(10, 74, 71, 0.08);
+}
+
+.home-sponsor-logo-box {
+  width: 100%;
+  height: 95px;
+  background: #fbfdfc;
+  border: 1px solid rgba(18, 124, 111, 0.1);
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 1.25rem;
+  margin-bottom: 1.125rem;
+}
+
+.home-sponsor-logo {
+  max-width: 100%;
+  max-height: 75px;
+  object-fit: contain;
+}
+
+.home-sponsor-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.home-sponsor-badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  background: rgba(18, 124, 111, 0.08);
+  border: 1px solid rgba(18, 124, 111, 0.18);
+  color: var(--color-primary-800);
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  align-self: flex-start;
+}
+
+.home-sponsor-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--color-text-heading);
+  margin: 0 0 0.35rem 0;
+}
+
+.home-sponsor-desc {
+  font-size: 0.8125rem;
+  color: var(--color-text-body);
+  line-height: 1.5;
+  margin: 0 0 1rem 0;
+  flex-grow: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.home-sponsor-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: var(--color-primary-700);
+  text-decoration: none;
+  transition: color 0.15s ease, gap 0.15s ease;
+  margin-top: auto;
+}
+
+.home-sponsor-link:hover {
+  color: var(--color-primary-900);
+  gap: 0.5rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .sankalp-sponsorship .sponsorship-card {
+  .sponsor-society-card,
+  .home-sponsor-card {
     transition: none;
   }
-  .sankalp-sponsorship .sponsorship-card:hover {
+  .sponsor-society-card:hover,
+  .home-sponsor-card:hover {
     transform: none;
   }
 }
+

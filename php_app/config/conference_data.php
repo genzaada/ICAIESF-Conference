@@ -185,8 +185,39 @@ return [
         ['category' => 'Accompanying Person',          'early' => '$200',   'spot' => '$225'],
     ],
 
-    // Publication Partners & Sponsors (Provisional State: Kept empty until formal agreements/approvals)
-    'sponsors' => [],
+    // Supporting Professional Societies & Sponsors
+    'sponsors' => [
+        [
+            'name'        => 'ISHRAE',
+            'full_name'   => 'Indian Society of Heating, Refrigerating and Air Conditioning Engineers',
+            'chapter'     => 'Chhatrapati Sambhajinagar Chapter',
+            'role'        => 'Supporting Professional Society',
+            'logo'        => 'assets/images/sponsors/ISHRAE CHHATRAPATI SAMBHAJI NAGAR LOGO.png',
+            'website'     => 'https://ishrae.in',
+            'description' => 'Founded in 1981, ISHRAE is India’s premier professional society dedicated to advancing HVAC&R engineering. It promotes energy conservation, indoor environmental quality, and sustainable building technologies through technical education, industry standards, and scientific research.',
+            'highlights'  => ['HVAC&R Engineering', 'Energy Conservation & IAQ', 'Sustainable Built Environment'],
+        ],
+        [
+            'name'        => 'ASHRAE',
+            'full_name'   => 'American Society of Heating, Refrigerating and Air-Conditioning Engineers',
+            'chapter'     => 'Pune Chapter',
+            'role'        => 'Supporting Professional Society',
+            'logo'        => 'assets/images/sponsors/ASHRAE PUNE CHAPTER LOGO.png',
+            'website'     => 'https://www.ashrae.org',
+            'description' => 'Founded in 1894, ASHRAE is a global society advancing human well-being through sustainable technology for the built environment. With over 50,000 members worldwide, it shapes international standards for building systems, energy efficiency, and refrigeration.',
+            'highlights'  => ['Global Building Standards', 'Energy Efficiency & IAQ', 'Sustainable Built Environment'],
+        ],
+        [
+            'name'        => 'SAEINDIA',
+            'full_name'   => 'Society of Automotive Engineers India',
+            'chapter'     => 'Chhatrapati Sambhajinagar Division',
+            'role'        => 'Supporting Professional Society',
+            'logo'        => 'assets/images/sponsors/SAE INDIA LOGO.png',
+            'website'     => 'https://www.saeindia.org',
+            'description' => 'An affiliate of SAE International, SAEINDIA is India’s premier professional society for mobility technology. It advances engineering across automotive, aerospace, and off-highway sectors while fostering innovation through student design programs.',
+            'highlights'  => ['Mobility & EV Engineering', 'Automotive Innovation', 'Aerospace & Transport Systems'],
+        ],
+    ],
 
     // Descriptive Industry Collaboration & Sponsorship Opportunities (Qualitative exploratory categories, no prices or tiers)
     'sponsorship_collaboration_areas' => [
