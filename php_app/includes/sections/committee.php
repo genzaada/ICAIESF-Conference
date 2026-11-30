@@ -196,7 +196,6 @@ $committee = $conferenceData['committee'];
                   <span class="tech-trigger-icon" aria-hidden="true"><?= render_icon('users') ?></span>
                   <span class="tech-trigger-text">
                     <span class="tech-trigger-label" id="techTriggerLabel">View Committee Members</span>
-                    <span class="tech-trigger-sublabel">(<?= count($members) ?> Distinguished Academic &amp; Industry Experts)</span>
                   </span>
                 </span>
                 <span class="tech-trigger-right">
