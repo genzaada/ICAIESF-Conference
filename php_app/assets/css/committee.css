@@ -326,23 +326,12 @@
 }
 
 .sankalp-committee .tech-card-org {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.4rem;
   font-size: 0.75rem;
   color: #4b5563;
-  line-height: 1.4;
+  line-height: 1.45;
   margin: 0;
   padding-top: 0.5rem;
   border-top: 1px dashed rgba(0, 0, 0, 0.08);
-}
-
-.sankalp-committee .tech-card-org-icon {
-  width: 0.875rem;
-  height: 0.875rem;
-  color: var(--color-primary-600);
-  flex-shrink: 0;
-  margin-top: 0.15rem;
 }
 
 .sankalp-committee .tech-member-item {

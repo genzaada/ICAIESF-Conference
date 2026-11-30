@@ -232,12 +232,7 @@ $committee = $conferenceData['committee'];
                         <p class="tech-card-role"><?= e($designation) ?></p>
                       <?php endif; ?>
                       <?php if (!empty($org) && $org !== '—'): ?>
-                        <p class="tech-card-org">
-                          <svg class="tech-card-org-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 21h18M3 7v14M21 7v14M6 10h2M6 14h2M6 18h2M16 10h2M16 14h2M16 18h2M10 21V3h4v18M10 7h4M10 11h4M10 15h4"/>
-                          </svg>
-                          <span><?= e($org) ?></span>
-                        </p>
+                        <p class="tech-card-org"><?= e($org) ?></p>
                       <?php endif; ?>
                     </div>
                   <?php endforeach; ?>
