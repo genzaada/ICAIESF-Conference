@@ -268,7 +268,7 @@ $committee = $conferenceData['committee'];
 
                   <!-- Member Info Block -->
                   <div class="member-info">
-                    <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.35rem;">
+                    <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.35rem; width: 100%;">
                       <?php if ($isConvener): ?>
                         <span class="convener-pill">Convener</span>
                       <?php elseif ($isCoConvener): ?>
@@ -296,13 +296,15 @@ $committee = $conferenceData['committee'];
             </div>
 
           <?php else: ?>
-            <!-- 6. Advisory Committee Grid (Preserved exactly as existing) -->
+            <!-- 6. Advisory Committee Grid -->
             <div class="committee-three-grid">
               <?php foreach ($members as $m):
                 $hasPhoto = !empty($m['image']) && file_exists(__DIR__ . '/../../' . $m['image']);
                 $imgUrl = $hasPhoto ? asset_url(implode('/', array_map('rawurlencode', explode('/', $m['image'])))) : '';
+                $designation = !empty($m['role']) ? $m['role'] : (!empty($m['designation']) ? $m['designation'] : '');
+                $org = !empty($m['org']) ? $m['org'] : (!empty($m['organization']) ? $m['organization'] : '');
               ?>
-                <div class="member-card committee-card">
+                <div class="member-card committee-card advisory-card">
                   <?php if (!empty($m['linkedin'])): ?>
                     <a href="<?= e($m['linkedin']) ?>"
                        target="_blank"
@@ -314,7 +316,7 @@ $committee = $conferenceData['committee'];
                     </a>
                   <?php endif; ?>
 
-                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.875rem; <?= !empty($m['linkedin']) ? 'padding-right: 2.25rem;' : '' ?>">
+                  <div style="display: flex; justify-content: center; align-items: center; margin-bottom: 0.75rem;">
                     <?php if ($hasPhoto): ?>
                       <div class="committee-avatar-photo-wrap">
                         <img src="<?= e($imgUrl) ?>" alt="Photo of <?= e($m['name']) ?>" class="committee-avatar-photo" loading="lazy">
@@ -324,17 +326,18 @@ $committee = $conferenceData['committee'];
                         <span><?= e(get_member_initials($m['name'])) ?></span>
                       </div>
                     <?php endif; ?>
-                    <?php if (!empty($m['role'])): ?>
-                      <span class="font-mono text-xs uppercase font-bold" style="font-size: 9px; padding: 0.2rem 0.5rem; border-radius: 9999px; background: rgba(18, 124, 111, 0.08); color: var(--color-primary-700);">
-                        <?= e($m['role']) ?>
-                      </span>
-                    <?php endif; ?>
                   </div>
 
                   <div class="member-info">
                     <h4 class="member-name"><?= e($m['name']) ?></h4>
-                    <?php if (!empty($m['org'])): ?>
-                      <p class="member-org" style="font-weight: 600; color: #374151;"><?= e($m['org']) ?></p>
+                    <?php if (!empty($designation)): ?>
+                      <span class="font-mono text-xs uppercase font-bold" style="font-size: 9px; padding: 0.2rem 0.55rem; border-radius: 9999px; background: rgba(18, 124, 111, 0.08); color: var(--color-primary-700); display: inline-block;">
+                        <?= e($designation) ?>
+                      </span>
+                    <?php elseif (!empty($org)): ?>
+                      <span class="font-mono text-xs uppercase font-bold" style="font-size: 9px; padding: 0.2rem 0.55rem; border-radius: 9999px; background: rgba(18, 124, 111, 0.08); color: var(--color-primary-700); display: inline-block;">
+                        <?= e($org) ?>
+                      </span>
                     <?php endif; ?>
                   </div>
                 </div>

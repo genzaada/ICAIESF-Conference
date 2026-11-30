@@ -550,23 +550,23 @@
 }
 
 .sankalp-committee .committee-avatar-monogram {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 3.5rem;
+  height: 3.5rem;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   background: rgba(18, 124, 111, 0.12);
-  border: 1px solid rgba(18, 124, 111, 0.25);
+  border: 1.5px solid rgba(18, 124, 111, 0.25);
   color: var(--color-primary-700);
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
 }
 
 .sankalp-committee .committee-avatar-photo-wrap {
-  width: 3.75rem;
-  height: 3.75rem;
+  width: 3.5rem;
+  height: 3.5rem;
   border-radius: 50%;
   overflow: hidden;
   flex-shrink: 0;
@@ -601,6 +601,10 @@
   flex-direction: column;
   gap: 0.25rem;
   flex-grow: 1;
+  text-align: center;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
 }
 
 .sankalp-committee .member-role {
@@ -611,6 +615,7 @@
   color: var(--color-primary-600);
   letter-spacing: 0.05em;
   margin: 0;
+  text-align: center;
 }
 
 .sankalp-committee .member-name {
@@ -620,6 +625,7 @@
   color: var(--color-text-heading);
   margin: 0.125rem 0 0.25rem 0;
   line-height: 1.35;
+  text-align: center;
 }
 
 .sankalp-committee .member-org {
@@ -627,6 +633,7 @@
   color: var(--color-text-body);
   line-height: 1.5;
   margin: 0;
+  text-align: center;
 }
 
 @media (prefers-reduced-motion: reduce) {
