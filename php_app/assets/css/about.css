@@ -17,23 +17,25 @@
 
 .sankalp-about .about-image-card {
   position: relative;
-  border-radius: 1.25rem;
-  overflow: hidden;
-  box-shadow: 0 20px 45px -10px rgba(10, 74, 71, 0.2);
+  overflow: visible;
   width: 100%;
-  aspect-ratio: 4/3;
-  border: 1px solid var(--color-border);
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
 }
 
 .sankalp-about .about-image-card img {
   width: 100%;
-  height: 100%;
+  height: auto;
+  display: block;
   object-fit: cover;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 14%, rgba(0, 0, 0, 0.85) 28%, #000000 42%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 14%, rgba(0, 0, 0, 0.85) 28%, #000000 42%);
   transition: transform 0.6s ease;
 }
 
 .sankalp-about .about-image-card:hover img {
-  transform: scale(1.04);
+  transform: scale(1.02);
 }
 
 /* ── Host Institution Page (.sankalp-institution-page) ─────────────────── */

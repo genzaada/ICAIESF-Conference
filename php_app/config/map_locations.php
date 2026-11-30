@@ -39,7 +39,7 @@ return [
             'distance_note' => 'Host Campus (0.0 km)',
             'images' => ['assets/images/mgm_university.jpg', 'assets/images/AdminBulding.jpeg'],
             'description' => 'Mahatma Gandhi Mission (MGM) University campus in N-6, CIDCO, Chhatrapati Sambhajinagar—an established multidisciplinary campus hosting ICAIESF 2027.',
-            'highlights' => ['Host Institution', 'CIDCO N-6 Precinct', 'April 9–10, 2027']
+            'highlights' => ['Host Institution', 'CIDCO N-6 Precinct', '9–10 April 2027']
         ],
         [
             'id' => 'soet_venue',

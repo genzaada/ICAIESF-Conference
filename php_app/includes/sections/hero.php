@@ -47,7 +47,7 @@ if (!empty($conferenceData['dates'])) {
       <h2 class="hero-theme-title font-display font-bold">
         <span class="acronym-highlight">I</span>nternational <span class="acronym-highlight">C</span>onference on<br>
         <span class="hero-theme-line"><span class="acronym-highlight">A</span>dvancing <span class="acronym-highlight">I</span>ntelligent <span class="acronym-highlight">E</span>ngineering for a <span class="acronym-highlight">S</span>ustainable <span class="acronym-highlight">F</span>uture</span><br>
-        <span class="hero-theme-date">April 9-10 2027</span>
+        <span class="hero-theme-date">9-10 April 2027</span>
       </h2>
 
       <!-- Subtitle -->

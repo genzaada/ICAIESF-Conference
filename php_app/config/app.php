@@ -13,8 +13,8 @@ return [
     
     // Conference Dates (Official Schedule)
     'dates_confirmed' => true,
-    'app_dates' => 'April 9–10, 2027',
-    'app_dates_label' => 'April 9–10, 2027',
+    'app_dates' => '9–10 April 2027',
+    'app_dates_label' => '9–10 April 2027',
     
     'app_venue' => 'School of Engineering and Technology, MGM University, Chhatrapati Sambhajinagar, Maharashtra, India',
     'app_venue_label' => 'School of Engineering and Technology, MGM University',

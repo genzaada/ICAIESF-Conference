@@ -46,13 +46,10 @@ $regFees = $conferenceData['reg_fees'];
           </tbody>
         </table>
 
-        <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--color-border); display: flex; align-items: center; justify-content: space-between;">
-          <span style="font-size: 0.875rem; color: #111827;">
-            Official registration portal and payment gateway will open upon steering committee approval.
-          </span>
-          <button type="button" onclick="openRegistrationModal()" class="btn-primary"
+        <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--color-border); display: flex; align-items: center; justify-content: flex-end;">
+          <button type="button" onclick="goToSection('terms-and-conditions', 'terms-and-conditions', 'Terms &amp; Conditions')" class="btn-primary"
             style="padding: 0.625rem 1.5rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">
-            Registration Info <?= render_icon('arrow-right') ?>
+            Terms &amp; Conditions <?= render_icon('arrow-right') ?>
           </button>
         </div>
       </div>
@@ -78,9 +75,9 @@ $regFees = $conferenceData['reg_fees'];
               </div>
             </div>
 
-            <button type="button" onclick="openRegistrationModal('<?= e($fee['category']) ?>')" class="btn-primary"
+            <button type="button" onclick="goToSection('terms-and-conditions', 'terms-and-conditions', 'Terms &amp; Conditions')" class="btn-primary"
               style="width: 100%; padding: 0.75rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; justify-content: center;">
-              Registration Info <?= render_icon('arrow-right') ?>
+              Terms &amp; Conditions <?= render_icon('arrow-right') ?>
             </button>
           </div>
         <?php endforeach; ?>

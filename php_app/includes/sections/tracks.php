@@ -26,7 +26,6 @@ $tracks = $conferenceData['tracks'] ?? [];
           $track['trackNum'] . ': ' . $track['title'],
           JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP
         );
-        $topicCount = count($track['topics'] ?? []);
         ?>
         <article class="track-row">
           <div class="track-row-index" aria-hidden="true">
@@ -39,8 +38,6 @@ $tracks = $conferenceData['tracks'] ?? [];
               <div>
                 <div class="track-row-meta font-mono">
                   <span class="track-badge"><?= e($track['trackNum']) ?></span>
-                  <span class="track-meta-sep" aria-hidden="true">&middot;</span>
-                  <span class="track-subcount"><?= (int)$topicCount ?> Sub-themes</span>
                 </div>
                 <h3 class="track-row-title font-display">
                   <?= e($track['title']) ?>

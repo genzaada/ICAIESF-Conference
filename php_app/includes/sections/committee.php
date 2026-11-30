@@ -17,14 +17,10 @@ $committee = $conferenceData['committee'];
 
     <!-- Section Main Heading -->
     <div class="reveal-up text-center" style="text-align: center; margin-bottom: 3.5rem;">
-      <p class="eyebrow" style="margin-bottom: 0.75rem;">Leadership &amp; Governance</p>
       <h2 class="font-display font-bold tracking-tight text-3xl md:text-4xl" style="font-size: clamp(1.75rem, 3vw, 2.25rem); color: var(--color-text-heading); margin-bottom: 0.75rem;">
         Conference Leadership &amp; Committees
       </h2>
-      <div style="margin: 0.5rem auto 1rem auto; width: 3.5rem; height: 4px; border-radius: 9999px; background: var(--color-primary-500);"></div>
-      <p style="font-size: 0.9375rem; color: var(--color-text-body); max-width: 46rem; margin: 0 auto; line-height: 1.6;">
-        Guided by visionary academic leadership at MGM University in partnership with esteemed national researchers, distinguished guests of honour, and institutional scholars.
-      </p>
+      <div style="margin: 0.5rem auto 0 auto; width: 3.5rem; height: 4px; border-radius: 9999px; background: var(--color-primary-500);"></div>
     </div>
 
     <!-- Committee Tiers Container -->

@@ -709,6 +709,12 @@ button {
   gap: 1.5rem;
 }
 
+.site-nav .nav-inner {
+  max-width: 100%;
+  padding-left: clamp(1rem, 2.5vw, 2.5rem);
+  padding-right: clamp(1rem, 2.5vw, 2.5rem);
+}
+
 .nav-brand {
   display: flex;
   align-items: center;
@@ -872,19 +878,25 @@ button {
 @media (min-width: 1024px) {
   .nav-desktop-links {
     display: flex;
+    flex: 1;
+    justify-content: space-evenly;
+    gap: 1.5rem;
+    max-width: 56rem;
+    margin-left: auto;
+    margin-right: clamp(0.75rem, 2vw, 2rem);
   }
 }
 
 @media (min-width: 1280px) {
   .nav-desktop-links {
-    gap: 1.25rem;
+    gap: 2rem;
   }
 }
 
 .nav-link {
   font-size: 14.5px;
-  font-weight: 500;
-  color: var(--color-text-body);
+  font-weight: 600;
+  color: #111827;
   white-space: nowrap;
   transition: color 0.2s, border-color 0.2s;
   cursor: pointer;

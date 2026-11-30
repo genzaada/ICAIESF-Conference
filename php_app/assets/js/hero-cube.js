@@ -295,7 +295,7 @@ function initHeroCube() {
   controls.minPolarAngle = Math.PI * 0.32;
   controls.maxPolarAngle = Math.PI * 0.68;
   controls.autoRotate = true;
-  controls.autoRotateSpeed = 0.75;
+  controls.autoRotateSpeed = 1.22;
 
   let isInteracting = false;
   controls.addEventListener('start', () => {

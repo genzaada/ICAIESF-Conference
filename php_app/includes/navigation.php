@@ -4,13 +4,16 @@
  */
 $config = $config ?? require __DIR__ . '/../config/app.php';
 $conferenceData = $conferenceData ?? require __DIR__ . '/../config/conference_data.php';
-$navLinks = $conferenceData['nav_links'];
+$navLinks = array_values(array_filter(
+  $conferenceData['nav_links'],
+  static fn(array $link): bool => !in_array($link['label'] ?? '', ['Speakers', 'Venue', 'Terms & Conditions', 'Terms and Condition'], true)
+));
 ?>
 <nav class="site-nav">
   <div class="container nav-inner">
 
-    <!-- Left Brand Group: MGM University Logo + Event Logo -->
-    <div style="display: flex; align-items: center; gap: 0.875rem; flex-shrink: 0;">
+    <!-- Left Brand Group: MGM University Logo + SOET + Event Logo -->
+    <div style="display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0;">
       <!-- MGM University Logo -->
       <a href="https://mgmu.ac.in" target="_blank" rel="noopener noreferrer" aria-label="MGM University" class="nav-mgm-logo-link">
         <img
@@ -18,6 +21,14 @@ $navLinks = $conferenceData['nav_links'];
           alt="MGM University"
           class="nav-mgm-logo"
           style="height: clamp(48px, 5vw, 68px); width: auto; aspect-ratio: 1913 / 1093; object-fit: contain;">
+      </a>
+
+      <!-- School of Engineering and Technology Logo -->
+      <a href="https://soet.mgmu.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="School of Engineering and Technology, MGM University" style="display: inline-flex; align-items: center; flex-shrink: 0;">
+        <img
+          src="<?= asset_url('assets/images/soet_navbar_logo.png') ?>"
+          alt="School of Engineering and Technology"
+          style="height: clamp(34px, 3.6vw, 48px); width: auto; display: block; flex-shrink: 0; object-fit: contain;">
       </a>
 
       <!-- Brand Logo -->

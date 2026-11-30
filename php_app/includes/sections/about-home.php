@@ -31,16 +31,6 @@
 
       <!-- Right Column: Campus Architectural Photo -->
       <div class="reveal-up delay-2" style="position: relative; display: flex; align-items: center; justify-content: center;">
-        <!-- Dot-grid decorative background -->
-        <div style="position: absolute; top: -1rem; right: -1rem; width: 6rem; height: 6rem; opacity: 0.25; pointer-events: none; z-index: 0;">
-          <svg style="width: 100%; height: 100%; color: #0d9488;" fill="currentColor" viewBox="0 0 100 100">
-            <pattern id="dot-grid-about" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
-              <circle cx="2" cy="2" r="2"></circle>
-            </pattern>
-            <rect width="100" height="100" fill="url(#dot-grid-about)"></rect>
-          </svg>
-        </div>
-
         <div class="about-image-card">
           <img src="<?= asset_url('assets/images/AdminBulding.jpeg') ?>" alt="Admin Building MGM University" loading="lazy">
         </div>
