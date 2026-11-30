@@ -23,7 +23,7 @@
 
 @media (min-width: 1280px) {
   .sankalp-speakers .speakers-desktop-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
   }
 }
@@ -142,6 +142,11 @@
   line-height: 1.3;
   color: var(--color-text-heading);
   margin-bottom: 0.35rem;
+  min-height: 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .sankalp-speakers .speaker-role {
@@ -149,7 +154,12 @@
   font-weight: 600;
   color: var(--color-primary-800);
   line-height: 1.35;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.35rem;
+  min-height: 2.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .sankalp-speakers .speaker-org {
@@ -158,6 +168,11 @@
   color: #4b5563;
   line-height: 1.4;
   margin-bottom: 0.75rem;
+  min-height: 2.25rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: center;
 }
 
 .sankalp-speakers .speaker-bio {
