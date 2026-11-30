@@ -17,6 +17,7 @@
 @media (min-width: 1024px) {
   .sankalp-committee .patrons-grid {
     grid-template-columns: repeat(24, 1fr);
+    grid-auto-rows: 1fr;
   }
   .sankalp-committee .patrons-grid > .member-card:nth-child(1) {
     grid-column: 4 / span 6;
@@ -43,6 +44,7 @@
 @media (min-width: 1024px) {
   .sankalp-committee .conference-leadership-grid {
     grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 1fr;
   }
 }
 
@@ -50,10 +52,9 @@
 .sankalp-committee .patron-card {
   border-top: 3px solid var(--color-accent-amber);
   background: #ffffff;
-  min-height: 411px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-self: stretch;
 }
 
@@ -61,10 +62,9 @@
 .sankalp-committee .conf-lead-card {
   border-top: 3px solid var(--color-primary-600);
   background: #ffffff;
-  min-height: 411px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-self: stretch;
 }
 
@@ -72,7 +72,6 @@
 .sankalp-committee .organising-leadership-card {
   border-top: 3px solid rgba(18, 124, 111, 0.4);
   background: #ffffff;
-  min-height: 411px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -419,6 +418,7 @@
 @media (min-width: 1024px) {
   .sankalp-committee .committee-three-grid {
     grid-template-columns: repeat(24, 1fr);
+    grid-auto-rows: 1fr;
   }
   .sankalp-committee .committee-three-grid > .member-card:nth-child(3n+1) {
     grid-column: 4 / span 6;
@@ -659,6 +659,7 @@
 @media (min-width: 1024px) {
   .sankalp-committee .organising-grid {
     grid-template-columns: repeat(24, 1fr);
+    grid-auto-rows: 1fr;
   }
   /* Row 1: 4 cards spanning 6 columns each (4 x 6 = 24 cols) */
   .sankalp-committee .organising-grid > .member-card:nth-child(1),
@@ -777,9 +778,8 @@
   background: #ffffff;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   height: 100%;
-  min-height: 411px;
   align-self: stretch;
 }
 
@@ -801,7 +801,7 @@
   line-height: 1.35;
   margin: 0.125rem 0 0.35rem 0;
   text-align: center;
-  min-height: 1.5rem;
+  min-height: 1.35rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -815,7 +815,7 @@
   letter-spacing: 0.05em;
   color: var(--color-primary-700);
   margin-bottom: 0.35rem;
-  min-height: 1.75rem;
+  min-height: 1.35rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -828,7 +828,7 @@
   color: var(--color-text-body);
   line-height: 1.4;
   margin: 0;
-  min-height: 2.25rem;
+  min-height: 1.35rem;
   display: flex;
   align-items: flex-start;
   justify-content: center;
