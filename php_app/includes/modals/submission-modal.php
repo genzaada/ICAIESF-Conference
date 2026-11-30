@@ -33,19 +33,19 @@ $cmtUrl = $config['cmt_submission_url'] ?? '';
       <p id="cmt-selected-track-name" class="font-semibold" style="font-size: 0.8125rem; color: var(--color-text-heading); margin: 0;"></p>
     </div>
 
-    <!-- Key Submission Requirements Highlights (Provisional) -->
+    <!-- Key Submission Requirements Highlights -->
     <div style="background: var(--color-bg-light); border: 1px solid var(--color-border); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; font-size: 0.8125rem;">
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
         <h4 class="font-mono uppercase tracking-wider font-bold" style="font-size: 10px; color: var(--color-primary-700); margin: 0;">
-          Submission Guidelines (Provisional)
+          Submission Guidelines
         </h4>
-        <span style="font-size: 9px; font-family: var(--font-mono); color: #92400e; background: #fffbeb; border: 1px solid #fef3c7; padding: 0.125rem 0.375rem; border-radius: 4px;">
-          Subject to Confirmation
+        <span style="font-size: 9px; font-family: var(--font-mono); color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 0.125rem 0.375rem; border-radius: 4px;">
+          Portal Active
         </span>
       </div>
       <ul style="margin: 0; padding-left: 1.25rem; color: var(--color-text-body); line-height: 1.55; display: flex; flex-direction: column; gap: 0.35rem;">
-        <li><strong>Peer Review Process (Provisional):</strong> Submissions will undergo an expert peer-review evaluation. Specific review protocols and manuscript preparation instructions will accompany the official CFP notification.</li>
-        <li><strong>Manuscript Formatting (Provisional):</strong> Standard academic two-column conference format. Official templates, specifications, and page constraints will accompany formal CFP activation.</li>
+        <li><strong>Peer Review Process:</strong> Submissions will undergo an expert peer-review evaluation managed through Microsoft CMT.</li>
+        <li><strong>Manuscript Formatting:</strong> Standard academic conference format. Initial submissions require text abstract, graphical abstract, and research highlights.</li>
         <li><strong>Originality &amp; Academic Integrity:</strong> Submissions must represent original, unpublished research adhering to academic ethics and free from plagiarism or duplicate submission.</li>
         <li><strong>Electronic Submission:</strong> Electronic manuscripts must be submitted in PDF format (.pdf) through Microsoft CMT.</li>
       </ul>

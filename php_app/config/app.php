@@ -40,8 +40,8 @@ return [
     ],
 
     // Official Microsoft CMT Paper Submission & Peer Review Portal URL
-    // Configurable: Set to official Microsoft CMT URL when activated
-    'cmt_submission_url' => getenv('CMT_SUBMISSION_URL') ?: '',
+    // Configured with the official Microsoft CMT submission portal for ICAIESF 2027
+    'cmt_submission_url' => getenv('CMT_SUBMISSION_URL') ?: 'https://cmt3.research.microsoft.com/ICAIESF2027',
     
     // Target countdown date (ISO 8601) - Inactive / pending date confirmation
     'countdown_target' => '2027-04-09T00:00:00Z',

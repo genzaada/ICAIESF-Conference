@@ -93,35 +93,35 @@ function build3DLogo() {
 
   // 1. Upper-Left Emerald Hexagonal Ribbon
   const upperLeftEmerald = [
-    [-0.04,  0.98],
-    [-0.86,  0.50],
+    [-0.04, 0.98],
+    [-0.86, 0.50],
     [-0.86, -0.14],
     [-0.64, -0.02],
-    [-0.64,  0.38],
-    [-0.04,  0.73],
+    [-0.64, 0.38],
+    [-0.04, 0.73],
   ];
   model.add(createExtrudedPiece(upperLeftEmerald, emeraldMat, { depth: 0.28, bevel: 0.04, zOffset: 0 }));
 
   // 2. Upper-Right Deep Teal Gear-Toothed Hexagonal Segment
   const upperRightGear = [
-    [ 0.04,  0.98],
-    [ 0.26,  0.85],
-    [ 0.34,  0.97],
-    [ 0.48,  0.89],
-    [ 0.40,  0.77],
-    [ 0.56,  0.68],
-    [ 0.67,  0.78],
-    [ 0.80,  0.66],
-    [ 0.70,  0.56],
-    [ 0.86,  0.46],
-    [ 0.86,  0.32],
-    [ 1.00,  0.32],
-    [ 1.00,  0.16],
-    [ 0.86,  0.16],
-    [ 0.86, -0.06],
-    [ 0.62,  0.04],
-    [ 0.62,  0.38],
-    [ 0.04,  0.73],
+    [0.04, 0.98],
+    [0.26, 0.85],
+    [0.34, 0.97],
+    [0.48, 0.89],
+    [0.40, 0.77],
+    [0.56, 0.68],
+    [0.67, 0.78],
+    [0.80, 0.66],
+    [0.70, 0.56],
+    [0.86, 0.46],
+    [0.86, 0.32],
+    [1.00, 0.32],
+    [1.00, 0.16],
+    [0.86, 0.16],
+    [0.86, -0.06],
+    [0.62, 0.04],
+    [0.62, 0.38],
+    [0.04, 0.73],
   ];
   model.add(createExtrudedPiece(upperRightGear, deepTealMat, { depth: 0.28, bevel: 0.04, zOffset: 0 }));
 
@@ -130,7 +130,7 @@ function build3DLogo() {
     [-0.86, -0.24],
     [-0.86, -0.50],
     [-0.06, -0.97],
-    [ 0.02, -0.82],
+    [0.02, -0.82],
     [-0.60, -0.46],
     [-0.36, -0.32],
     [-0.48, -0.14],
@@ -164,12 +164,12 @@ function build3DLogo() {
 
   // 5. Central Molecular Network (centered on z = 0 for cohesive front, side, rear & 3/4 views)
   const nodes = [
-    new THREE.Vector3( 0.00,  0.40, 0), // 0: top
-    new THREE.Vector3(-0.32,  0.14, 0), // 1: mid-left
-    new THREE.Vector3( 0.30,  0.14, 0), // 2: mid-right
-    new THREE.Vector3( 0.00, -0.10, 0), // 3: center-lower
-    new THREE.Vector3( 0.30, -0.16, 0), // 4: right-lower
-    new THREE.Vector3( 0.00, -0.44, 0), // 5: bottom stem
+    new THREE.Vector3(0.00, 0.40, 0), // 0: top
+    new THREE.Vector3(-0.32, 0.14, 0), // 1: mid-left
+    new THREE.Vector3(0.30, 0.14, 0), // 2: mid-right
+    new THREE.Vector3(0.00, -0.10, 0), // 3: center-lower
+    new THREE.Vector3(0.30, -0.16, 0), // 4: right-lower
+    new THREE.Vector3(0.00, -0.44, 0), // 5: bottom stem
   ];
 
   const nodeGeo = new THREE.SphereGeometry(0.104, 36, 36);

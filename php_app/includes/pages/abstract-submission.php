@@ -296,11 +296,11 @@ if (!empty($conferenceData['dates'])) {
           <ol style="list-style: none; padding: 0; margin: 0 0 1.25rem 0; display: flex; flex-direction: column; gap: 0.875rem;">
             <li style="display: flex; align-items: flex-start; gap: 0.75rem;">
               <span style="width: 1.625rem; height: 1.625rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0.1rem; background: rgba(18, 124, 111, 0.12); color: var(--color-primary-700); font-weight: 700; font-size: 0.875rem;">1</span>
-              <span style="font-size: 1rem; line-height: 1.65; color: #111827;">Log in to or register on the Microsoft CMT Portal.</span>
+              <span style="font-size: 1rem; line-height: 1.65; color: #111827;">Log in to or register on the <a href="<?= e($config['cmt_submission_url'] ?? 'https://cmt3.research.microsoft.com/ICAIESF2027') ?>" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary-700); font-weight: 700; text-decoration: underline; text-underline-offset: 3px;">Microsoft CMT Portal</a>.</span>
             </li>
             <li style="display: flex; align-items: flex-start; gap: 0.75rem;">
               <span style="width: 1.625rem; height: 1.625rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0.1rem; background: rgba(18, 124, 111, 0.12); color: var(--color-primary-700); font-weight: 700; font-size: 0.875rem;">2</span>
-              <span style="font-size: 1rem; line-height: 1.65; color: #111827;">In the &ldquo;Type to Filter&rdquo; field, enter &ldquo;ICAIESF 2027&rdquo;.</span>
+              <span style="font-size: 1rem; line-height: 1.65; color: #111827;">In the &ldquo;Type to Filter&rdquo; field, enter &ldquo;ICAIESF 2027&rdquo; (or use the direct submission portal link).</span>
             </li>
             <li style="display: flex; align-items: flex-start; gap: 0.75rem;">
               <span style="width: 1.625rem; height: 1.625rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0.1rem; background: rgba(18, 124, 111, 0.12); color: var(--color-primary-700); font-weight: 700; font-size: 0.875rem;">3</span>
@@ -311,6 +311,13 @@ if (!empty($conferenceData['dates'])) {
               <span style="font-size: 1rem; line-height: 1.65; color: #111827;">Submit the text abstract, graphical abstract, and research highlights as per the guidelines.</span>
             </li>
           </ol>
+
+          <div style="margin-top: 1.5rem; margin-bottom: 1.25rem;">
+            <a href="<?= e($config['cmt_submission_url'] ?? 'https://cmt3.research.microsoft.com/ICAIESF2027') ?>" target="_blank" rel="noopener noreferrer" class="btn-amber"
+              style="padding: 0.875rem 1.75rem; font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
+              Go to Microsoft CMT Portal <?= render_icon('arrow-right') ?>
+            </a>
+          </div>
 
           <p style="font-size: 1rem; line-height: 1.65; color: #111827; margin: 0;">
             Please ensure that all submission components comply with the prescribed requirements before submitting your work.
