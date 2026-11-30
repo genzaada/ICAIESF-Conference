@@ -32,8 +32,8 @@ return [
         ],
         [
             'name'        => 'Shri Ankushrao N. Kadam',
-            'role'        => "Hon'ble Chancellor",
-            'designation' => "Hon'ble Chancellor",
+            'role'        => 'Secretary',
+            'designation' => 'Secretary',
             'org'         => '',
             'image'       => 'assets/images/committee/Kadam Sir.png',
             'category'    => 'patrons',
