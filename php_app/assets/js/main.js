@@ -23,6 +23,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // 4. Initialize Viewport Intersection Reveal
   initViewportReveals();
 
+  // 5. Initialize Circular Milestone Journey Roadmap
+  initDatesRoadmap();
+
   // 6. Initialize Sponsor Scroller Controls
   initSponsorScroller();
 
@@ -47,6 +50,44 @@ function initViewportReveals() {
   }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
   revealElements.forEach(el => observer.observe(el));
+}
+
+/**
+ * Circular Milestone Journey scroll animation & active milestone interaction
+ */
+function initDatesRoadmap() {
+  const section = document.getElementById('important-dates-schedule');
+  if (!section) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) {
+    section.classList.add('is-animated');
+  } else {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          section.classList.add('is-animated');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+
+    observer.observe(section);
+  }
+
+  const milestones = section.querySelectorAll('.roadmap-milestone');
+  milestones.forEach(item => {
+    const setActive = () => {
+      milestones.forEach(m => m.classList.remove('is-active'));
+      item.classList.add('is-active');
+    };
+    const btn = item.querySelector('.roadmap-node');
+    if (btn) {
+      btn.addEventListener('click', setActive);
+      btn.addEventListener('focus', setActive);
+    }
+    item.addEventListener('mouseenter', setActive);
+  });
 }
 
 /**
