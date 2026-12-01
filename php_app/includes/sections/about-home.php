@@ -10,13 +10,15 @@
       <!-- Left Column -->
       <div class="reveal-up" style="text-align: left;">
         <h2 class="font-display font-bold leading-tight" style="font-size: clamp(1.75rem, 3vw, 2.25rem); color: var(--color-text-heading); margin-bottom: 1.25rem;">
-          Shaping the Future Through<br>
-          <span style="color: var(--color-primary-500);">Innovation &amp; Collaboration</span>
+          ABOUT <span style="color: var(--color-primary-500);">ICAIESF</span> 2027
         </h2>
         <span class="heading-underline" style="margin-bottom: 1.5rem;"></span>
 
-        <p style="font-size: 0.9375rem; line-height: 1.6; color: var(--color-text-body); margin-bottom: 2rem;">
-          An International Conference organized by the School of Engineering and Technology, MGM University, providing a collaborative global platform for knowledge exchange, research dissemination, and industry-academia synergy in <strong>Intelligent Engineering, Sustainable Automotive Mobility, Industry 5.0, and Clean Energy</strong>.
+        <p style="font-size: 0.9375rem; line-height: 1.65; color: var(--color-text-body); margin-bottom: 1rem;">
+          ICAIESF 2027 is an international multidisciplinary conference focused on sustainability, decarbonization, intelligent technologies, artificial intelligence, sustainable automotive mobility, electric vehicles, intelligent transportation, sustainable infrastructure, renewable energy, and climate-resilient engineering solutions.
+        </p>
+        <p style="font-size: 0.9375rem; line-height: 1.65; color: var(--color-text-body); margin-bottom: 2rem;">
+          Aligned with the United Nations Sustainable Development Goals (SDGs), India's Net Zero 2070 commitment, and the vision of Viksit Bharat 2047, the conference aims to provide a platform for sharing innovative research, emerging technologies, and engineering solutions that contribute to a sustainable and resilient future.
         </p>
 
         <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">

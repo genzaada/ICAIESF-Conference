@@ -14,15 +14,15 @@
 $conferenceData = $conferenceData ?? require __DIR__ . '/../../config/conference_data.php';
 $committee = $conferenceData['committee'];
 ?>
-<section id="committee" class="section-light sankalp-committee" style="padding-top: 6rem; padding-bottom: 6rem; scroll-margin-top: 5rem;">
+<section id="committee" class="section-light sankalp-committee" style="padding-top: 3rem; padding-bottom: 3.5rem; scroll-margin-top: 5rem;">
   <div class="container">
 
     <!-- Section Main Heading -->
-    <div class="reveal-up text-center" style="text-align: center; margin-bottom: 3.5rem;">
-      <h2 class="font-display font-bold tracking-tight text-3xl md:text-4xl" style="font-size: clamp(1.75rem, 3vw, 2.25rem); color: var(--color-text-heading); margin-bottom: 0.75rem;">
+    <div class="reveal-up text-center" style="text-align: center; margin-bottom: 2.25rem;">
+      <h2 class="font-display font-bold uppercase tracking-tight text-3xl md:text-4xl" style="font-size: clamp(1.85rem, 3.2vw, 2.4rem); letter-spacing: 0.02em; color: var(--color-text-heading); margin-bottom: 0.75rem;">
         Conference Leadership &amp; Committees
       </h2>
-      <div style="margin: 0.5rem auto 0 auto; width: 3.5rem; height: 4px; border-radius: 9999px; background: var(--color-primary-500);"></div>
+      <div style="margin: 0.5rem auto 0 auto; width: 4rem; height: 4px; border-radius: 9999px; background: linear-gradient(90deg, var(--color-primary-600) 0%, var(--color-accent-amber) 100%);"></div>
     </div>
 
     <!-- Committee Tiers Container -->
@@ -65,9 +65,6 @@ $committee = $conferenceData['committee'];
                 <?= e($tierTitle) ?>
               </h3>
             </div>
-            <span class="font-mono text-xs" style="font-size: 10px; color: var(--color-text-body); font-weight: 600;">
-              <?= count($members) ?> <?= e($tierBadge) ?>
-            </span>
           </div>
 
           <?php if ($isPatrons): ?>
@@ -97,10 +94,10 @@ $committee = $conferenceData['committee'];
 
                   <!-- Member Info Block -->
                   <div class="member-info">
+                    <h4 class="member-name"><?= e($m['name']) ?></h4>
                     <?php if (!empty($m['role'])): ?>
                       <p class="member-role"><?= e($m['role']) ?></p>
                     <?php endif; ?>
-                    <h4 class="member-name"><?= e($m['name']) ?></h4>
                     <?php if (!empty($m['org'])): ?>
                       <p class="member-org"><?= e($m['org']) ?></p>
                     <?php endif; ?>
@@ -136,10 +133,10 @@ $committee = $conferenceData['committee'];
 
                   <!-- Member Info Block -->
                   <div class="member-info">
+                    <h4 class="member-name"><?= e($m['name']) ?></h4>
                     <?php if (!empty($m['role'])): ?>
                       <p class="member-role"><?= e($m['role']) ?></p>
                     <?php endif; ?>
-                    <h4 class="member-name"><?= e($m['name']) ?></h4>
                     <?php if (!empty($m['org'])): ?>
                       <p class="member-org"><?= e($m['org']) ?></p>
                     <?php endif; ?>
@@ -270,28 +267,10 @@ $committee = $conferenceData['committee'];
 
                   <!-- Member Info Block -->
                   <div class="member-info">
-                    <?php if (!empty($badge)): ?>
-                      <div style="margin-bottom: 0.35rem;">
-                        <span class="<?= e($badgeClass) ?>"><?= e($badge) ?></span>
-                      </div>
-                    <?php endif; ?>
-
-                    <?php if (!empty($m['role'])): ?>
-                      <div style="margin-bottom: 0.35rem;">
-                        <span class="font-mono text-xs uppercase font-bold" style="font-size: 9px; padding: 0.2rem 0.55rem; border-radius: 9999px; background: rgba(18, 124, 111, 0.08); color: var(--color-primary-700); display: inline-block;">
-                          <?= e($m['role']) ?>
-                        </span>
-                      </div>
-                    <?php endif; ?>
-                    <?php if (!empty($m['secondary_role'])): ?>
-                      <div style="margin-bottom: 0.35rem;">
-                        <span class="font-mono text-xs uppercase font-bold" style="font-size: 9px; padding: 0.2rem 0.55rem; border-radius: 9999px; background: rgba(18, 124, 111, 0.16); color: var(--color-primary-800); border: 1px solid rgba(18, 124, 111, 0.25); display: inline-block;">
-                          <?= e($m['secondary_role']) ?>
-                        </span>
-                      </div>
-                    <?php endif; ?>
-
                     <h4 class="member-name"><?= e($m['name']) ?></h4>
+                    <?php if (!empty($m['designation'] ?? $m['role'])): ?>
+                      <p class="member-role"><?= nl2br(e($m['designation'] ?? $m['role'])) ?></p>
+                    <?php endif; ?>
                     <?php if (!empty($m['org'])): ?>
                       <p class="member-org"><?= e($m['org']) ?></p>
                     <?php endif; ?>
@@ -352,18 +331,16 @@ $committee = $conferenceData['committee'];
                   Keynote Speakers
                 </h3>
               </div>
-              <span class="font-mono text-xs" style="font-size: 10px; color: var(--color-text-body); font-weight: 600;">
-                <?= count($speakers) ?> Distinguished Speakers
-              </span>
             </div>
 
             <div class="speakers-desktop-grid">
               <?php foreach ($speakers as $speaker): ?>
                 <?php
                   $hasPhoto = !empty($speaker['image']) && file_exists(__DIR__ . '/../../' . $speaker['image']);
-                  $imgUrl = $hasPhoto ? asset_url(implode('/', array_map('rawurlencode', explode('/', $speaker['image'])))) : '';
+                  $defaultPhoto = asset_url('assets/images/speakers/default%20user%20profile%20icon.jpg');
+                  $imgUrl = $hasPhoto ? asset_url(implode('/', array_map('rawurlencode', explode('/', $speaker['image'])))) : $defaultPhoto;
                 ?>
-                <div class="speaker-card">
+                <div class="member-card leadership-card speaker-card">
                   <?php if (!empty($speaker['linkedin'])): ?>
                     <a href="<?= e($speaker['linkedin']) ?>"
                        target="_blank"
@@ -375,20 +352,16 @@ $committee = $conferenceData['committee'];
                     </a>
                   <?php endif; ?>
 
-                  <div style="display: flex; flex-direction: column; align-items: center; width: 100%; flex-grow: 1;">
-                    <div class="speaker-avatar">
-                      <?php if ($hasPhoto): ?>
-                        <img src="<?= e($imgUrl) ?>" alt="<?= e($speaker['name']) ?>" loading="lazy" width="88" height="88">
-                      <?php else: ?>
-                        <div class="speaker-monogram" title="<?= e($speaker['name']) ?>">
-                          <?= e(get_member_initials($speaker['name'])) ?>
-                        </div>
-                      <?php endif; ?>
-                    </div>
+                  <!-- Portrait Stage -->
+                  <div class="member-photo-frame">
+                    <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($speaker['name']) ?>" class="member-photo" loading="lazy">
+                  </div>
 
-                    <h3 class="speaker-name"><?= e($speaker['name']) ?></h3>
-                    <p class="speaker-role"><?= e($speaker['designation']) ?></p>
-                    <p class="speaker-org"><?= e($speaker['organization']) ?></p>
+                  <!-- Member Info Block -->
+                  <div class="member-info">
+                    <h4 class="member-name"><?= e($speaker['name']) ?></h4>
+                    <p class="member-role"><?= e($speaker['designation']) ?></p>
+                    <p class="member-org"><?= e($speaker['organization']) ?></p>
                   </div>
                 </div>
               <?php endforeach; ?>

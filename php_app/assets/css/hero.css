@@ -9,6 +9,12 @@
   background: linear-gradient(135deg, var(--color-primary-900) 0%, var(--color-primary-700) 55%, #0B3B3A 100%);
 }
 
+@media (min-width: 1024px) {
+  .sankalp-hero {
+    padding-top: 7.75rem;
+  }
+}
+
 .sankalp-hero .hero-wallpaper-bg {
   position: absolute;
   inset: 0;
@@ -24,8 +30,8 @@
 .sankalp-hero .hero-content {
   position: relative;
   z-index: 2;
-  padding-top: 3.5rem;
-  padding-bottom: 5.5rem;
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 2.5rem;

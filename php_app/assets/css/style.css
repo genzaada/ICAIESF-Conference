@@ -691,15 +691,27 @@ button {
   transition: all 0.3s ease;
   background: #ffffff;
   border-bottom: 1px solid var(--color-border);
-  padding-top: 0.65rem;
-  padding-bottom: 0.65rem;
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+}
+
+@media (min-width: 1024px) {
+  .site-nav {
+    padding-bottom: 0;
+  }
 }
 
 .site-nav.nav-scrolled {
   background: #ffffff;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+
+@media (min-width: 1024px) {
+  .site-nav.nav-scrolled {
+    padding-bottom: 0;
+  }
 }
 
 .nav-inner {
@@ -713,6 +725,101 @@ button {
   max-width: 100%;
   padding-left: clamp(1rem, 2.5vw, 2.5rem);
   padding-right: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+.nav-logos-viewport {
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+}
+
+.nav-logos-track {
+  display: flex;
+  align-items: center;
+}
+
+.nav-logos-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.nav-logos-clone {
+  display: none;
+}
+
+.nav-sponsor-logo-link {
+  display: none;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+  .site-nav .nav-inner {
+    justify-content: center;
+    padding-bottom: 0.55rem;
+  }
+
+  .nav-logos-viewport {
+    width: 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 4%, #000000 96%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000000 4%, #000000 96%, transparent 100%);
+  }
+
+  .nav-logos-track {
+    width: max-content;
+    animation: navLogosScroll 26s linear infinite;
+  }
+
+  .nav-logos-viewport:hover .nav-logos-track {
+    animation-play-state: paused;
+  }
+
+  .nav-logos-group {
+    gap: clamp(3rem, 5.5vw, 5.5rem);
+    padding-right: clamp(3rem, 5.5vw, 5.5rem);
+  }
+
+  .nav-logos-clone {
+    display: flex;
+  }
+
+  .nav-sponsor-logo-link {
+    display: inline-flex;
+  }
+
+  .site-nav .brand-logo-img {
+    height: clamp(52px, 5.2vw, 70px);
+  }
+}
+
+@keyframes navLogosScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-logos-track {
+    animation: none !important;
+    width: 100% !important;
+    justify-content: space-between;
+  }
+  .nav-logos-clone {
+    display: none !important;
+  }
+}
+
+.nav-sponsor-logo {
+  height: clamp(42px, 4.2vw, 58px);
+  width: auto;
+  max-width: 165px;
+  display: block;
+  object-fit: contain;
 }
 
 .nav-brand {
@@ -869,21 +976,38 @@ button {
   }
 }
 
+.nav-links-row {
+  display: none;
+  border-top: 1px solid var(--color-border);
+  background: #ffffff;
+  padding: 0.55rem 0;
+}
+
+@media (min-width: 1024px) {
+  .nav-links-row {
+    display: block;
+  }
+}
+
+.nav-links-row .container {
+  max-width: 100%;
+  padding-left: clamp(1rem, 2.5vw, 2.5rem);
+  padding-right: clamp(1rem, 2.5vw, 2.5rem);
+}
+
 .nav-desktop-links {
   display: none;
   align-items: center;
-  gap: 1.1rem;
+  gap: 1.5rem;
 }
 
 @media (min-width: 1024px) {
   .nav-desktop-links {
     display: flex;
-    flex: 1;
-    justify-content: space-evenly;
+    justify-content: space-between;
     gap: 1.5rem;
-    max-width: 56rem;
-    margin-left: auto;
-    margin-right: clamp(0.75rem, 2vw, 2rem);
+    width: 100%;
+    margin: 0;
   }
 }
 
