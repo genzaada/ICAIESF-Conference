@@ -26,7 +26,7 @@ $navLinks = array_values(array_filter(
       <!-- School of Engineering and Technology Logo -->
       <a href="https://soet.mgmu.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="School of Engineering and Technology, MGM University" style="display: inline-flex; align-items: center; flex-shrink: 0;">
         <img
-          src="<?= asset_url('assets/images/soet_navbar_logo.png') ?>"
+          src="<?= asset_url('assets/images/soet%20navbar%20logo%20v2.png') ?>"
           alt="School of Engineering and Technology"
           style="height: clamp(34px, 3.6vw, 48px); width: auto; display: block; flex-shrink: 0; object-fit: contain;">
       </a>
