@@ -9,7 +9,6 @@
   <?php require __DIR__ . '/../sections/about-home.php'; ?>
   <?php require __DIR__ . '/../sections/tracks.php'; ?>
   <?php require __DIR__ . '/../sections/committee.php'; ?>
-  <?php require __DIR__ . '/../sections/dates-speakers.php'; ?>
   <?php require __DIR__ . '/../sections/venue.php'; ?>
   <?php require __DIR__ . '/../sections/sponsors.php'; ?>
   <?php require __DIR__ . '/../sections/heritage.php'; ?>

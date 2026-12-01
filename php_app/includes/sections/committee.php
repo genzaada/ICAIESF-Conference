@@ -339,6 +339,62 @@ $committee = $conferenceData['committee'];
 
           <?php endif; ?>
         </div>
+
+        <?php if ($isGuests && !empty($conferenceData['speakers'])):
+          $speakers = $conferenceData['speakers'];
+        ?>
+          <!-- 4. Keynote Speakers (Positioned after Distinguished Speakers) -->
+          <div id="speakers" class="reveal-up sankalp-speakers" style="scroll-margin-top: 6rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); padding-bottom: 0.875rem;">
+              <div style="display: flex; align-items: center; gap: 0.625rem;">
+                <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent-amber);"></span>
+                <h3 class="font-mono uppercase tracking-wider font-bold" style="font-size: 0.875rem; color: var(--color-primary-800); margin: 0;">
+                  Keynote Speakers
+                </h3>
+              </div>
+              <span class="font-mono text-xs" style="font-size: 10px; color: var(--color-text-body); font-weight: 600;">
+                <?= count($speakers) ?> Distinguished Speakers
+              </span>
+            </div>
+
+            <div class="speakers-desktop-grid">
+              <?php foreach ($speakers as $speaker): ?>
+                <?php
+                  $hasPhoto = !empty($speaker['image']) && file_exists(__DIR__ . '/../../' . $speaker['image']);
+                  $imgUrl = $hasPhoto ? asset_url(implode('/', array_map('rawurlencode', explode('/', $speaker['image'])))) : '';
+                ?>
+                <div class="speaker-card">
+                  <?php if (!empty($speaker['linkedin'])): ?>
+                    <a href="<?= e($speaker['linkedin']) ?>"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="card-top-linkedin-btn"
+                       aria-label="<?= e($speaker['name']) ?> on LinkedIn"
+                       title="View <?= e($speaker['name']) ?> on LinkedIn">
+                      <?= render_icon('linkedin') ?>
+                    </a>
+                  <?php endif; ?>
+
+                  <div style="display: flex; flex-direction: column; align-items: center; width: 100%; flex-grow: 1;">
+                    <div class="speaker-avatar">
+                      <?php if ($hasPhoto): ?>
+                        <img src="<?= e($imgUrl) ?>" alt="<?= e($speaker['name']) ?>" loading="lazy" width="88" height="88">
+                      <?php else: ?>
+                        <div class="speaker-monogram" title="<?= e($speaker['name']) ?>">
+                          <?= e(get_member_initials($speaker['name'])) ?>
+                        </div>
+                      <?php endif; ?>
+                    </div>
+
+                    <h3 class="speaker-name"><?= e($speaker['name']) ?></h3>
+                    <p class="speaker-role"><?= e($speaker['designation']) ?></p>
+                    <p class="speaker-org"><?= e($speaker['organization']) ?></p>
+                  </div>
+                </div>
+              <?php endforeach; ?>
+            </div>
+          </div>
+        <?php endif; ?>
       <?php endforeach; ?>
     </div>
 
