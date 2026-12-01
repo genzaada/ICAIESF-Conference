@@ -736,6 +736,7 @@ button {
 .nav-logos-track {
   display: flex;
   align-items: center;
+  width: 100%;
 }
 
 .nav-logos-group {
@@ -743,10 +744,6 @@ button {
   align-items: center;
   gap: 0.75rem;
   flex-shrink: 0;
-}
-
-.nav-logos-clone {
-  display: none;
 }
 
 .nav-sponsor-logo-link {
@@ -763,26 +760,19 @@ button {
 
   .nav-logos-viewport {
     width: 100%;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 4%, #000000 96%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, #000000 4%, #000000 96%, transparent 100%);
+    overflow: visible;
   }
 
   .nav-logos-track {
-    width: max-content;
-    animation: navLogosScroll 26s linear infinite;
-  }
-
-  .nav-logos-viewport:hover .nav-logos-track {
-    animation-play-state: paused;
+    width: 100%;
+    justify-content: center;
   }
 
   .nav-logos-group {
-    gap: clamp(3rem, 5.5vw, 5.5rem);
-    padding-right: clamp(3rem, 5.5vw, 5.5rem);
-  }
-
-  .nav-logos-clone {
-    display: flex;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: clamp(1.5rem, 2.8vw, 3rem);
   }
 
   .nav-sponsor-logo-link {
@@ -790,34 +780,14 @@ button {
   }
 
   .site-nav .brand-logo-img {
-    height: clamp(52px, 5.2vw, 70px);
-  }
-}
-
-@keyframes navLogosScroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nav-logos-track {
-    animation: none !important;
-    width: 100% !important;
-    justify-content: space-between;
-  }
-  .nav-logos-clone {
-    display: none !important;
+    height: clamp(46px, 4.4vw, 62px);
   }
 }
 
 .nav-sponsor-logo {
-  height: clamp(42px, 4.2vw, 58px);
+  height: clamp(38px, 3.6vw, 52px);
   width: auto;
-  max-width: 165px;
+  max-width: 148px;
   display: block;
   object-fit: contain;
 }
