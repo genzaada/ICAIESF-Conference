@@ -33,9 +33,11 @@ function asset_url(string $path): string {
  */
 function asset_v(string $path): string {
     $cleanPath = ltrim($path, '/');
-    $fullPath = __DIR__ . '/../' . $cleanPath;
+    $decodedPath = rawurldecode($cleanPath);
+    $fullPath = __DIR__ . '/../' . $decodedPath;
     $ver = is_file($fullPath) ? (string) filemtime($fullPath) : '2027.9';
-    return asset_url($cleanPath) . '?v=' . $ver;
+    $encodedPath = implode('/', array_map('rawurlencode', explode('/', $decodedPath)));
+    return asset_url($encodedPath) . '?v=' . $ver;
 }
 
 /**

@@ -96,7 +96,7 @@
   .sankalp-hero .hero-theme-line {
     display: inline-block;
     white-space: nowrap;
-    font-size: 23px;
+    font-size: clamp(1.125rem, 1.85vw, 1.4375rem);
   }
 }
 
@@ -232,16 +232,19 @@
 }
 
 @media (max-width: 1023px) {
+  .sankalp-hero .hero-content {
+    gap: 1.75rem;
+  }
   .sankalp-hero .cube-viewer-wrapper {
-    max-width: 380px;
-    height: 340px;
+    max-width: 340px;
+    height: 260px;
   }
 }
 
 @media (max-width: 640px) {
   .sankalp-hero .cube-viewer-wrapper {
-    max-width: 320px;
-    height: 290px;
+    max-width: 280px;
+    height: 220px;
   }
 }
 

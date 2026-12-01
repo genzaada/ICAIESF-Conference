@@ -20,29 +20,28 @@ $navSponsors = $conferenceData['sponsors'] ?? [];
           <!-- MGM University Logo -->
           <a href="https://mgmu.ac.in" target="_blank" rel="noopener noreferrer" aria-label="MGM University" class="nav-mgm-logo-link">
             <img
-              src="<?= asset_url('assets/images/LogoMGM.svg') ?>"
+              src="<?= asset_v('assets/images/LogoMGM.svg') ?>"
               alt="MGM University"
-              class="nav-mgm-logo"
-              style="height: clamp(50px, 5.4vw, 72px); width: auto; aspect-ratio: 1913 / 1093; object-fit: contain;">
+              class="nav-mgm-logo">
           </a>
 
           <!-- School of Engineering and Technology Logo -->
-          <a href="https://soet.mgmu.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="School of Engineering and Technology, MGM University" style="display: inline-flex; align-items: center; flex-shrink: 0;">
+          <a href="https://soet.mgmu.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="School of Engineering and Technology, MGM University" class="nav-soet-logo-link">
             <img
-              src="<?= asset_url('assets/images/SOET%20Engineering%20Technology%20Logo.png') ?>"
+              src="<?= asset_v('assets/images/SOET Engineering Technology Logo.png') ?>"
               alt="School of Engineering and Technology"
-              style="height: clamp(48px, 5.2vw, 72px); width: auto; display: block; flex-shrink: 0; object-fit: contain;">
+              class="nav-soet-logo">
           </a>
 
           <!-- Brand Logo -->
           <div class="nav-brand" onclick="navigateTo('home')" role="button" tabindex="0" aria-label="<?= e($config['app_name']) ?> Homepage">
-            <img src="<?= asset_url('assets/images/logo%202%20.png') ?>" alt="<?= e($config['app_name']) ?>" class="brand-logo-img">
+            <img src="<?= asset_v('assets/images/logo 2 .png') ?>" alt="<?= e($config['app_name']) ?>" class="brand-logo-img">
           </div>
 
           <?php if (!empty($navSponsors)): ?>
             <?php foreach ($navSponsors as $sp):
               if (empty($sp['logo'])) continue;
-              $spLogoUrl = asset_url(implode('/', array_map('rawurlencode', explode('/', $sp['logo']))));
+              $spLogoUrl = asset_v($sp['logo']);
               $spName = $sp['name'] ?? 'Partner';
               $spUrl = $sp['website'] ?? '';
             ?>

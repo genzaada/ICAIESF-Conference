@@ -8,9 +8,21 @@
   gap: 1.25rem;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 640px) and (max-width: 767px) {
   .sankalp-committee .patrons-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .sankalp-committee .patrons-grid > .member-card:nth-child(3) {
+    grid-column: 1 / -1;
+    max-width: calc(50% - 0.625rem);
+    width: 100%;
+    justify-self: center;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sankalp-committee .patrons-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -445,23 +457,31 @@
   gap: 1.25rem;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 640px) and (max-width: 1279px) {
   .sankalp-committee .guests-of-honour-grid,
   .sankalp-committee .distinguished-speakers-grid {
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .sankalp-committee .guests-of-honour-grid > .member-card,
+  .sankalp-committee .distinguished-speakers-grid > .member-card {
+    flex: 0 1 calc(50% - 0.625rem);
+    height: auto;
   }
 }
 
-@media (min-width: 1024px) {
-  .sankalp-committee .guests-of-honour-grid,
-  .sankalp-committee .distinguished-speakers-grid {
-    grid-template-columns: repeat(3, 1fr);
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .sankalp-committee .guests-of-honour-grid > .member-card,
+  .sankalp-committee .distinguished-speakers-grid > .member-card {
+    flex: 0 1 calc(33.333% - 0.85rem);
   }
 }
 
 @media (min-width: 1280px) {
   .sankalp-committee .guests-of-honour-grid,
   .sankalp-committee .distinguished-speakers-grid {
+    display: grid;
     grid-template-columns: repeat(5, 1fr);
   }
 }
@@ -658,9 +678,15 @@
   gap: 1.25rem;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 640px) and (max-width: 1023px) {
   .sankalp-committee .organising-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .sankalp-committee .organising-grid > .member-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    max-width: calc(50% - 0.625rem);
+    width: 100%;
+    justify-self: center;
   }
 }
 

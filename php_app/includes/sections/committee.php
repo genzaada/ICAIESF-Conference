@@ -72,8 +72,8 @@ $committee = $conferenceData['committee'];
             <div class="patrons-grid">
               <?php foreach ($members as $m):
                 $hasImage = !empty($m['image']) && file_exists(__DIR__ . '/../../' . $m['image']);
-                $defaultPhoto = asset_url('assets/images/speakers/default%20user%20profile%20icon.jpg');
-                $imgUrl = $hasImage ? asset_url(implode('/', array_map('rawurlencode', explode('/', $m['image'])))) : $defaultPhoto;
+                $defaultPhoto = asset_v('assets/images/speakers/default user profile icon.jpg');
+                $imgUrl = $hasImage ? asset_v($m['image']) : $defaultPhoto;
               ?>
                 <div class="member-card leadership-card patron-card">
                   <?php if (!empty($m['linkedin'])): ?>
@@ -111,8 +111,8 @@ $committee = $conferenceData['committee'];
             <div class="conference-leadership-grid">
               <?php foreach ($members as $m):
                 $hasImage = !empty($m['image']) && file_exists(__DIR__ . '/../../' . $m['image']);
-                $defaultPhoto = asset_url('assets/images/speakers/default%20user%20profile%20icon.jpg');
-                $imgUrl = $hasImage ? asset_url(implode('/', array_map('rawurlencode', explode('/', $m['image'])))) : $defaultPhoto;
+                $defaultPhoto = asset_v('assets/images/speakers/default user profile icon.jpg');
+                $imgUrl = $hasImage ? asset_v($m['image']) : $defaultPhoto;
               ?>
                 <div class="member-card leadership-card conf-lead-card">
                   <?php if (!empty($m['linkedin'])): ?>
@@ -150,8 +150,8 @@ $committee = $conferenceData['committee'];
             <div class="guests-of-honour-grid distinguished-speakers-grid">
               <?php foreach ($members as $m):
                 $hasPhoto = !empty($m['image']) && file_exists(__DIR__ . '/../../' . $m['image']);
-                $defaultPhoto = asset_url('assets/images/speakers/default%20user%20profile%20icon.jpg');
-                $imgUrl = $hasPhoto ? asset_url(implode('/', array_map('rawurlencode', explode('/', $m['image'])))) : $defaultPhoto;
+                $defaultPhoto = asset_v('assets/images/speakers/default user profile icon.jpg');
+                $imgUrl = $hasPhoto ? asset_v($m['image']) : $defaultPhoto;
               ?>
                 <div class="member-card leadership-card guest-card distinguished-speaker-card">
                   <?php if (!empty($m['linkedin'])): ?>
@@ -245,8 +245,8 @@ $committee = $conferenceData['committee'];
                 $badgeClass = $m['badge_class'] ?? ($badge === 'Conference Chair' || $badge === 'Convener' ? 'chair-pill' : ($badge === 'Administrative Coordinator' ? 'coordinator-pill' : 'cochair-pill'));
                 $cardExtraClass = ($badge === 'Conference Chair' || !empty($m['is_convener'])) ? 'chair-card' : (!empty($badge) ? 'cochair-card' : '');
                 $hasPhoto = !empty($m['image']) && file_exists(__DIR__ . '/../../' . $m['image']);
-                $defaultPhoto = asset_url('assets/images/speakers/default%20user%20profile%20icon.jpg');
-                $imgUrl = $hasPhoto ? asset_url(implode('/', array_map('rawurlencode', explode('/', $m['image'])))) : $defaultPhoto;
+                $defaultPhoto = asset_v('assets/images/speakers/default user profile icon.jpg');
+                $imgUrl = $hasPhoto ? asset_v($m['image']) : $defaultPhoto;
               ?>
                 <div class="member-card leadership-card organising-leadership-card <?= $cardExtraClass ?>">
                   <?php if (!empty($m['linkedin'])): ?>
@@ -284,8 +284,8 @@ $committee = $conferenceData['committee'];
             <div class="committee-three-grid">
               <?php foreach ($members as $m):
                 $hasPhoto = !empty($m['image']) && file_exists(__DIR__ . '/../../' . $m['image']);
-                $defaultPhoto = asset_url('assets/images/speakers/default%20user%20profile%20icon.jpg');
-                $imgUrl = $hasPhoto ? asset_url(implode('/', array_map('rawurlencode', explode('/', $m['image'])))) : $defaultPhoto;
+                $defaultPhoto = asset_v('assets/images/speakers/default user profile icon.jpg');
+                $imgUrl = $hasPhoto ? asset_v($m['image']) : $defaultPhoto;
                 $designation = !empty($m['role']) ? $m['role'] : (!empty($m['designation']) ? $m['designation'] : '');
                 $org = !empty($m['org']) ? $m['org'] : (!empty($m['organization']) ? $m['organization'] : '');
               ?>
@@ -337,8 +337,8 @@ $committee = $conferenceData['committee'];
               <?php foreach ($speakers as $speaker): ?>
                 <?php
                   $hasPhoto = !empty($speaker['image']) && file_exists(__DIR__ . '/../../' . $speaker['image']);
-                  $defaultPhoto = asset_url('assets/images/speakers/default%20user%20profile%20icon.jpg');
-                  $imgUrl = $hasPhoto ? asset_url(implode('/', array_map('rawurlencode', explode('/', $speaker['image'])))) : $defaultPhoto;
+                  $defaultPhoto = asset_v('assets/images/speakers/default user profile icon.jpg');
+                  $imgUrl = $hasPhoto ? asset_v($speaker['image']) : $defaultPhoto;
                 ?>
                 <div class="member-card leadership-card speaker-card">
                   <?php if (!empty($speaker['linkedin'])): ?>
