@@ -389,7 +389,7 @@ return [
             'designation'  => 'HOD, Electronics and TeleCommunication Engineering',
             'org'          => 'School of Engineering and Technology, MGM University',
             'organization' => 'School of Engineering and Technology, MGM University',
-            'image'        => 'assets/images/committee/Piyush Kale.png',
+            'image'        => 'assets/images/committee/Piyush kale.jpeg',
             'category'     => 'organising_committee',
             'linkedin'     => 'https://www.linkedin.com/in/piyush-g-kale-b183a123/',
         ],
