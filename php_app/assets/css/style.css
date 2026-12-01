@@ -770,9 +770,9 @@ button {
 
   .nav-logos-group {
     width: 100%;
-    justify-content: center;
+    justify-content: space-between;
     flex-wrap: nowrap;
-    gap: clamp(1.5rem, 2.8vw, 3rem);
+    gap: 1.25rem;
   }
 
   .nav-sponsor-logo-link {
