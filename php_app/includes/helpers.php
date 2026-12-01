@@ -29,6 +29,16 @@ function asset_url(string $path): string {
 }
 
 /**
+ * Resolve asset URL with automatic filemtime cache-busting query parameter
+ */
+function asset_v(string $path): string {
+    $cleanPath = ltrim($path, '/');
+    $fullPath = __DIR__ . '/../' . $cleanPath;
+    $ver = is_file($fullPath) ? (string) filemtime($fullPath) : '2027.9';
+    return asset_url($cleanPath) . '?v=' . $ver;
+}
+
+/**
  * Generate or retrieve CSRF token from session
  */
 function csrf_token(): string {

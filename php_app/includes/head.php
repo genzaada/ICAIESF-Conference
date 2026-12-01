@@ -123,22 +123,22 @@ $ogImageUrl = !empty($productionDomain) ? rtrim($productionDomain, '/') . '/asse
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- Master Stylesheets -->
-  <link rel="stylesheet" href="<?= asset_url('assets/css/style.css') ?>?v=2027.8">
-  <link rel="stylesheet" href="<?= asset_url('assets/css/responsive.css') ?>?v=2027.8">
+  <link rel="stylesheet" href="<?= asset_v('assets/css/style.css') ?>">
+  <link rel="stylesheet" href="<?= asset_v('assets/css/responsive.css') ?>">
 
   <!-- Section-Specific Redesign Stylesheets -->
-  <link rel="stylesheet" href="<?= asset_url('assets/css/tracks.css') ?>?v=2027.8">
-  <link rel="stylesheet" href="<?= asset_url('assets/css/speakers.css') ?>?v=2027.8">
-  <link rel="stylesheet" href="<?= asset_url('assets/css/dates.css') ?>?v=2027.8">
-  <link rel="stylesheet" href="<?= asset_url('assets/css/hero.css') ?>?v=2027.8">
-  <link rel="stylesheet" href="<?= asset_url('assets/css/stats.css') ?>?v=2027.8">
-  <link rel="stylesheet" href="<?= asset_url('assets/css/about.css') ?>?v=2027.8">
-  <link rel="stylesheet" href="<?= asset_url('assets/css/committee.css') ?>?v=2027.8">
-  <link rel="stylesheet" href="<?= asset_url('assets/css/sponsorship.css') ?>?v=2027.8">
-  <link rel="stylesheet" href="<?= asset_url('assets/css/venue.css') ?>?v=2027.8">
-  <link rel="stylesheet" href="<?= asset_url('assets/js/vendor/maplibre/maplibre-gl.css') ?>?v=6.20.0">
-  <link rel="stylesheet" href="<?= asset_url('assets/css/heritage-map.css') ?>?v=2027.8">
-  <link rel="stylesheet" href="<?= asset_url('assets/css/heritage.css') ?>?v=2027.8">
+  <link rel="stylesheet" href="<?= asset_v('assets/css/tracks.css') ?>">
+  <link rel="stylesheet" href="<?= asset_v('assets/css/speakers.css') ?>">
+  <link rel="stylesheet" href="<?= asset_v('assets/css/dates.css') ?>">
+  <link rel="stylesheet" href="<?= asset_v('assets/css/hero.css') ?>">
+  <link rel="stylesheet" href="<?= asset_v('assets/css/stats.css') ?>">
+  <link rel="stylesheet" href="<?= asset_v('assets/css/about.css') ?>">
+  <link rel="stylesheet" href="<?= asset_v('assets/css/committee.css') ?>">
+  <link rel="stylesheet" href="<?= asset_v('assets/css/sponsorship.css') ?>">
+  <link rel="stylesheet" href="<?= asset_v('assets/css/venue.css') ?>">
+  <link rel="stylesheet" href="<?= asset_v('assets/js/vendor/maplibre/maplibre-gl.css') ?>">
+  <link rel="stylesheet" href="<?= asset_v('assets/css/heritage-map.css') ?>">
+  <link rel="stylesheet" href="<?= asset_v('assets/css/heritage.css') ?>">
 
   <!-- Favicons (All Devices) -->
   <link rel="apple-touch-icon" sizes="180x180" href="<?= asset_url('assets/images/favicon/apple-touch-icon.png') ?>">
