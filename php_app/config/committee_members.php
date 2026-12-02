@@ -117,7 +117,7 @@ return [
             'org'          => 'Degree Day Private Limited, Indore',
             'organization' => 'Degree Day Private Limited, Indore',
             'linkedin'     => 'https://www.linkedin.com/in/nishant-gupta-bb17478',
-            'image'        => 'assets/images/speakers/Nishant Gupta.jpeg',
+            'image'        => 'assets/images/speakers/Nishant gupta updated.jpeg',
             'category'     => 'distinguished_speakers',
         ],
         [
@@ -127,7 +127,7 @@ return [
             'org'          => 'SAE India, CSN Division & Sanjay Technoplast Pvt. Ltd.',
             'organization' => 'SAE India, CSN Division & Sanjay Technoplast Pvt. Ltd.',
             'linkedin'     => 'https://www.linkedin.com/in/prasad-kokil-8363a019',
-            'image'        => 'assets/images/speakers/default user profile icon.jpg',
+            'image'        => 'assets/images/speakers/Prasad Kokil.jpeg',
             'category'     => 'distinguished_speakers',
         ],
         [

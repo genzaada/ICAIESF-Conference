@@ -144,7 +144,7 @@ return [
             'designation' => 'Associate Professor, Mechanical Engineering',
             'organization' => 'COEP Technological University, Pune',
             'linkedin' => 'https://www.linkedin.com/in/dr-shantipal-ohol-8547b620',
-            'image' => 'assets/images/speakers/Shantipal Ohol.jpeg',
+            'image' => 'assets/images/speakers/Shantipal ohol updated.jpeg',
             'category' => 'speaker',
             'confirmed' => true,
         ],
