@@ -180,7 +180,7 @@ return [
             'designation' => 'ISHRAE CSN Chapter Past President & Director',
             'organization' => 'AEROCOOL ENGINEERS Chhatrapati Sambhajinagar',
             'linkedin' => null,
-            'image' => 'assets/images/speakers/default user profile icon.jpg',
+            'image' => 'assets/images/speakers/Rajendra Karmarkar.jpeg',
             'category' => 'speaker',
             'confirmed' => true,
         ],
