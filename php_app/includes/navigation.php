@@ -8,37 +8,52 @@ $navLinks = array_values(array_filter(
   $conferenceData['nav_links'],
   static fn(array $link): bool => !in_array($link['label'] ?? '', ['Speakers', 'Venue', 'Terms & Conditions', 'Terms and Condition'], true)
 ));
+$sponsorOrder = ['ASHRAE', 'ISHRAE', 'SAEINDIA', 'IGBC'];
 $navSponsors = $conferenceData['sponsors'] ?? [];
+usort($navSponsors, static function (array $a, array $b) use ($sponsorOrder): int {
+  $posA = array_search($a['name'] ?? '', $sponsorOrder, true);
+  $posB = array_search($b['name'] ?? '', $sponsorOrder, true);
+  $posA = $posA === false ? PHP_INT_MAX : $posA;
+  $posB = $posB === false ? PHP_INT_MAX : $posB;
+  return $posA <=> $posB;
+});
 ?>
 <nav class="site-nav">
-  <!-- Row 1: Top Logos Bar (Static Row on Desktop) -->
+  <!-- Row 1: Two-Section Institutional (Left 40%) & Conference (Right 60%) Header -->
   <div class="container nav-inner">
+    <div class="nav-header-grid">
 
-    <div class="nav-logos-viewport">
-      <div class="nav-logos-track">
-        <div class="nav-logos-group">
-          <!-- MGM University Logo -->
-          <a href="https://mgmu.ac.in" target="_blank" rel="noopener noreferrer" aria-label="MGM University" class="nav-mgm-logo-link">
-            <img
-              src="<?= asset_v('assets/images/LogoMGM.svg') ?>"
-              alt="MGM University"
-              class="nav-mgm-logo">
-          </a>
+      <!-- LEFT SECTION (~40%): MGM University Logo (Large) + SOET Logo (Medium) -->
+      <div class="nav-section nav-section-left">
+        <a href="https://mgmu.ac.in" target="_blank" rel="noopener noreferrer" aria-label="MGM University" class="nav-mgm-logo-link">
+          <img
+            src="<?= asset_v('assets/images/LogoMGM.svg') ?>"
+            alt="MGM University"
+            class="nav-mgm-logo">
+        </a>
 
-          <!-- School of Engineering and Technology Logo -->
-          <a href="https://soet.mgmu.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="School of Engineering and Technology, MGM University" class="nav-soet-logo-link">
-            <img
-              src="<?= asset_v('assets/images/SOET Engineering Technology Logo.png') ?>"
-              alt="School of Engineering and Technology"
-              class="nav-soet-logo">
-          </a>
+        <a href="https://soet.mgmu.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="School of Engineering and Technology, MGM University" class="nav-soet-logo-link">
+          <img
+            src="<?= asset_v('assets/images/SOET Engineering Technology Logo (1).png') ?>"
+            alt="School of Engineering and Technology"
+            class="nav-soet-logo">
+        </a>
+      </div>
 
-          <!-- Brand Logo -->
+      <!-- RIGHT SECTION (~60%): Conference Identity & Collaborating Organisations -->
+      <div class="nav-section nav-section-right">
+        <!-- Top Level: ICAIESF 2027 Logo + Full Conference Title Below It -->
+        <div class="nav-conf-top">
           <button type="button" class="nav-brand" onclick="navigateTo('home')" aria-label="<?= e($config['app_name']) ?> Homepage">
-            <img src="<?= asset_v('assets/images/logo 2 .png') ?>" alt="<?= e($config['app_name']) ?>" class="brand-logo-img">
+            <img src="<?= asset_v('assets/images/ICAIESF 2027 Geometric Logo.png') ?>" alt="<?= e($config['app_name']) ?>" class="brand-logo-img">
           </button>
+          <span class="nav-conf-title">International Conference on<br>Advancing Intelligent Engineering for a Sustainable Future</span>
+        </div>
 
-          <?php if (!empty($navSponsors)): ?>
+        <!-- Bottom Level: Collaborating Organisations Row -->
+        <?php if (!empty($navSponsors)): ?>
+          <div class="nav-collab-label">In collaboration with</div>
+          <div class="nav-partners-row" aria-label="Collaborating Organisations">
             <?php foreach ($navSponsors as $sp):
               if (empty($sp['logo'])) continue;
               $spLogoUrl = asset_v($sp['logo']);
@@ -55,9 +70,10 @@ $navSponsors = $conferenceData['sponsors'] ?? [];
                 </span>
               <?php endif; ?>
             <?php endforeach; ?>
-          <?php endif; ?>
-        </div>
+          </div>
+        <?php endif; ?>
       </div>
+
     </div>
 
     <!-- Mobile Hamburger Toggle -->

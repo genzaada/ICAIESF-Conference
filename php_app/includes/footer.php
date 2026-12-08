@@ -27,22 +27,6 @@ $navLinks = $conferenceData['nav_links'];
         <p style="font-size: 0.75rem; line-height: 1.6; color: #1f2937; margin: 0;">
           <?= e($config['app_full_title']) ?>. Organized by School of Engineering and Technology (SOET), MGM University.
         </p>
-
-        <!-- Social Icons (Rendered only when valid URLs are configured) -->
-        <?php
-        $socialLinks = array_filter($config['social_links'] ?? [], function($url) {
-            return !empty($url) && $url !== '#';
-        });
-        ?>
-        <?php if (!empty($socialLinks)): ?>
-          <div style="display: flex; gap: 0.625rem; padding-top: 0.25rem; flex-wrap: wrap;">
-            <?php foreach ($socialLinks as $soc => $socUrl): ?>
-              <a href="<?= e($socUrl) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= ucfirst($soc) ?>" class="footer-social-btn-light">
-                <?= render_icon($soc) ?>
-              </a>
-            <?php endforeach; ?>
-          </div>
-        <?php endif; ?>
       </div>
 
       <!-- Col 2: Quick Links (2 sub-columns) -->
