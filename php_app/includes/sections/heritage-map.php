@@ -58,9 +58,9 @@ foreach ($categories as $cat) {
           </div>
 
           <div class="hmap-filter-pills" role="tablist" aria-label="Filter by category">
-            <button type="button" class="hmap-pill is-active" data-filter="all">All (<?= count($locations) ?>)</button>
+            <button type="button" role="tab" aria-selected="true" class="hmap-pill is-active" data-filter="all">All (<?= count($locations) ?>)</button>
             <?php foreach ($categories as $cat): ?>
-              <button type="button" class="hmap-pill" data-filter="<?= e($cat['id']) ?>">
+              <button type="button" role="tab" aria-selected="false" class="hmap-pill" data-filter="<?= e($cat['id']) ?>">
                 <span class="hmap-pill-dot" style="background: <?= e($cat['color']) ?>;"></span>
                 <?= e($cat['label']) ?>
               </button>

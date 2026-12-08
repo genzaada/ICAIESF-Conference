@@ -17,7 +17,11 @@ function openModal(modalId) {
   previousActiveElement = document.activeElement;
 
   modal.classList.add('open');
-  document.body.style.overflow = 'hidden';
+  if (typeof window.lockBodyScroll === 'function') {
+    window.lockBodyScroll();
+  } else {
+    document.body.style.overflow = 'hidden';
+  }
 
   // Set focus to the first focusable element or the close button
   const focusables = modal.querySelectorAll(FOCUSABLE_SELECTORS);
@@ -35,10 +39,14 @@ function closeModal(modalId) {
 
   modal.classList.remove('open');
 
-  // Check if any other modal is still open
-  const openModals = document.querySelectorAll('.modal-overlay.open');
-  if (openModals.length === 0) {
-    document.body.style.overflow = '';
+  // Check if any other modal, drawer, or lightbox is still open
+  const hasOpenOverlay = document.querySelector('.modal-overlay.open, #mobile-drawer.open, #heritage-lightbox.open');
+  if (!hasOpenOverlay) {
+    if (typeof window.unlockBodyScroll === 'function') {
+      window.unlockBodyScroll();
+    } else {
+      document.body.style.overflow = '';
+    }
   }
 
   // Restore focus to previous triggering element

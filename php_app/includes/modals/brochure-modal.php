@@ -1,7 +1,7 @@
 <?php $config = $config ?? require __DIR__ . '/../../config/app.php'; ?>
 <!-- Conference Brochure Notice Modal Component -->
 <div id="modal-brochure" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-brochure-title">
-  <div class="modal-window" style="max-width: 520px; text-align: center; padding: 2.5rem 2rem;">
+  <div class="modal-window" style="max-width: 520px; text-align: center;">
     <button type="button" class="modal-close-btn" onclick="closeModal('modal-brochure')" aria-label="Close Brochure Dialog" title="Close Brochure Dialog">
       <?= render_icon('x') ?>
       <span class="sr-only">Close Brochure Dialog</span>

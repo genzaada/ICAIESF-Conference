@@ -37,10 +37,7 @@ $navLinks = $conferenceData['nav_links'];
         <?php if (!empty($socialLinks)): ?>
           <div style="display: flex; gap: 0.625rem; padding-top: 0.25rem; flex-wrap: wrap;">
             <?php foreach ($socialLinks as $soc => $socUrl): ?>
-              <a href="<?= e($socUrl) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= ucfirst($soc) ?>"
-                style="width: 2.75rem; height: 2.75rem; min-width: 44px; min-height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.08); color: #ffffff; transition: all 0.15s;"
-                onmouseover="this.style.color='var(--color-accent-amber)'; this.style.borderColor='var(--color-accent-amber)';"
-                onmouseout="this.style.color='#ffffff'; this.style.borderColor='rgba(255,255,255,0.35)';">
+              <a href="<?= e($socUrl) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= ucfirst($soc) ?>" class="footer-social-btn-light">
                 <?= render_icon($soc) ?>
               </a>
             <?php endforeach; ?>
@@ -50,27 +47,21 @@ $navLinks = $conferenceData['nav_links'];
 
       <!-- Col 2: Quick Links (2 sub-columns) -->
       <div>
-        <h4 class="font-mono uppercase tracking-widest font-bold" style="font-size: 10px; margin-bottom: 1rem; color: var(--color-accent-amber);">
+        <h4 class="font-mono uppercase tracking-widest font-bold" style="font-size: 0.75rem; margin-bottom: 1rem; color: var(--color-accent-amber);">
           Quick Links
         </h4>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; row-gap: 0.5rem; font-size: 0.75rem;">
+        <div class="footer-quick-links">
           <?php foreach ($navLinks as $nl): ?>
-            <button type="button" onclick="goToSection('<?= e($nl['target']) ?>', '<?= e($nl['page']) ?>', '<?= e($nl['label']) ?>')"
-              style="text-align: left; color: #ffffff; display: inline-flex; align-items: center; gap: 0.25rem; transition: color 0.15s;"
-              onmouseover="this.style.color='var(--color-accent-amber)';" onmouseout="this.style.color='#ffffff';">
+            <button type="button" onclick="goToSection('<?= e($nl['target']) ?>', '<?= e($nl['page']) ?>', '<?= e($nl['label']) ?>')" class="footer-quick-link-item">
               <span style="color: var(--color-accent-amber); font-weight: bold;">&rsaquo;</span>
               <?= e($nl['label']) ?>
             </button>
           <?php endforeach; ?>
-          <a href="index.php?page=conference-acknowledgement"
-            style="text-align: left; color: #ffffff; display: inline-flex; align-items: center; gap: 0.25rem; transition: color 0.15s; text-decoration: none;"
-            onmouseover="this.style.color='var(--color-accent-amber)';" onmouseout="this.style.color='#ffffff';">
+          <a href="index.php?page=conference-acknowledgement" class="footer-quick-link-item">
             <span style="color: var(--color-accent-amber); font-weight: bold;">&rsaquo;</span>
             Conference Acknowledgement
           </a>
-          <a href="index.php?page=terms-and-conditions"
-            style="text-align: left; color: #ffffff; display: inline-flex; align-items: center; gap: 0.25rem; transition: color 0.15s; text-decoration: none;"
-            onmouseover="this.style.color='var(--color-accent-amber)';" onmouseout="this.style.color='#ffffff';">
+          <a href="index.php?page=terms-and-conditions" class="footer-quick-link-item">
             <span style="color: var(--color-accent-amber); font-weight: bold;">&rsaquo;</span>
             Terms &amp; Conditions
           </a>
@@ -79,7 +70,7 @@ $navLinks = $conferenceData['nav_links'];
 
       <!-- Col 3: Contact Info -->
       <div>
-        <h4 class="font-mono uppercase tracking-widest font-bold" style="font-size: 10px; margin-bottom: 1rem; color: var(--color-accent-amber);">
+        <h4 class="font-mono uppercase tracking-widest font-bold" style="font-size: 0.75rem; margin-bottom: 1rem; color: var(--color-accent-amber);">
           For Conference Enquiries
         </h4>
         <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.75rem;">
@@ -91,15 +82,15 @@ $navLinks = $conferenceData['nav_links'];
             <?= e($config['enquiry_contact_dept'] ?? 'HOD Civil') ?><br>
             School of Engineering and Technology
           </div>
-          <div style="display: flex; gap: 0.625rem; color: #ffffff; align-items: center;">
+          <div style="display: flex; gap: 0.625rem; color: #ffffff; align-items: center; min-width: 0;">
             <span style="flex-shrink: 0; color: var(--color-accent-amber);"><?= render_icon('phone') ?></span>
-            <a href="tel:<?= preg_replace('/[^0-9+]/', '', $config['contact_phone'] ?? '7588091381') ?>" style="color: #ffffff; text-decoration: none;" onmouseover="this.style.color='var(--color-accent-amber)';" onmouseout="this.style.color='#ffffff';"><?= e($config['contact_phone'] ?? '7588091381') ?></a>
+            <a href="tel:<?= preg_replace('/[^0-9+]/', '', $config['contact_phone'] ?? '7588091381') ?>" class="footer-quick-link-item" style="min-width: 0;"><?= e($config['contact_phone'] ?? '7588091381') ?></a>
           </div>
-          <div style="display: flex; gap: 0.625rem; color: #ffffff; align-items: center;">
+          <div style="display: flex; gap: 0.625rem; color: #ffffff; align-items: center; min-width: 0;">
             <span style="flex-shrink: 0; color: var(--color-accent-amber);"><?= render_icon('mail') ?></span>
-            <a href="mailto:<?= e($config['contact_email'] ?? 'icaiesf@mgmu.ac.in') ?>" style="color: #ffffff; text-decoration: none;" onmouseover="this.style.color='var(--color-accent-amber)';" onmouseout="this.style.color='#ffffff';"><?= e($config['contact_email'] ?? 'icaiesf@mgmu.ac.in') ?></a>
+            <a href="mailto:<?= e($config['contact_email'] ?? 'icaiesf@mgmu.ac.in') ?>" class="footer-quick-link-item" style="min-width: 0;"><?= e($config['contact_email'] ?? 'icaiesf@mgmu.ac.in') ?></a>
           </div>
-          <div style="display: flex; gap: 0.625rem; color: #ffffff;">
+          <div style="display: flex; gap: 0.625rem; color: #ffffff; min-width: 0;">
             <span style="flex-shrink: 0; margin-top: 0.125rem; color: var(--color-accent-amber);"><?= render_icon('map-pin') ?></span>
             <span>MGM University, Chhatrapati Sambhajinagar &ndash; 431003, Maharashtra, India</span>
           </div>
@@ -108,7 +99,7 @@ $navLinks = $conferenceData['nav_links'];
 
       <!-- Col 4: Direct Inquiries -->
       <div>
-        <h4 class="font-mono uppercase tracking-widest font-bold" style="font-size: 10px; margin-bottom: 1rem; color: var(--color-accent-amber);">
+        <h4 class="font-mono uppercase tracking-widest font-bold" style="font-size: 0.75rem; margin-bottom: 1rem; color: var(--color-accent-amber);">
           Direct Enquiries
         </h4>
         <p style="font-size: 0.75rem; line-height: 1.6; color: #ffffff; margin-bottom: 1.25rem;">
@@ -121,23 +112,14 @@ $navLinks = $conferenceData['nav_links'];
         </a>
 
         <!-- Social & Location Icons -->
-        <div style="display: flex; align-items: center; gap: 0.75rem; margin-top: 1.25rem;">
-          <a href="<?= e(!empty($config['social_links']['instagram']) ? $config['social_links']['instagram'] : '#') ?>" <?= !empty($config['social_links']['instagram']) ? 'target="_blank" rel="noopener noreferrer"' : '' ?> aria-label="Instagram"
-            style="width: 2.5rem; height: 2.5rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.06); color: #ffffff; transition: all 0.15s;"
-            onmouseover="this.style.color='var(--color-accent-amber)'; this.style.borderColor='var(--color-accent-amber)';"
-            onmouseout="this.style.color='#ffffff'; this.style.borderColor='rgba(255,255,255,0.45)';">
+        <div style="display: flex; align-items: center; gap: 0.75rem; margin-top: 1.25rem; flex-wrap: wrap;">
+          <a href="<?= e(!empty($config['social_links']['instagram']) ? $config['social_links']['instagram'] : '#') ?>" <?= !empty($config['social_links']['instagram']) ? 'target="_blank" rel="noopener noreferrer"' : '' ?> aria-label="Instagram" class="footer-social-btn-dark">
             <?= render_icon('instagram') ?>
           </a>
-          <a href="<?= e(!empty($config['social_links']['linkedin']) ? $config['social_links']['linkedin'] : '#') ?>" <?= !empty($config['social_links']['linkedin']) ? 'target="_blank" rel="noopener noreferrer"' : '' ?> aria-label="LinkedIn"
-            style="width: 2.5rem; height: 2.5rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.06); color: #ffffff; transition: all 0.15s;"
-            onmouseover="this.style.color='var(--color-accent-amber)'; this.style.borderColor='var(--color-accent-amber)';"
-            onmouseout="this.style.color='#ffffff'; this.style.borderColor='rgba(255,255,255,0.45)';">
+          <a href="<?= e(!empty($config['social_links']['linkedin']) ? $config['social_links']['linkedin'] : '#') ?>" <?= !empty($config['social_links']['linkedin']) ? 'target="_blank" rel="noopener noreferrer"' : '' ?> aria-label="LinkedIn" class="footer-social-btn-dark">
             <?= render_icon('linkedin') ?>
           </a>
-          <a href="https://maps.google.com/?q=<?= urlencode($config['app_venue']) ?>" target="_blank" rel="noopener noreferrer" aria-label="Location on Google Maps"
-            style="width: 2.5rem; height: 2.5rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.06); color: #ffffff; transition: all 0.15s;"
-            onmouseover="this.style.color='var(--color-accent-amber)'; this.style.borderColor='var(--color-accent-amber)';"
-            onmouseout="this.style.color='#ffffff'; this.style.borderColor='rgba(255,255,255,0.45)';">
+          <a href="https://maps.google.com/?q=<?= urlencode($config['app_venue']) ?>" target="_blank" rel="noopener noreferrer" aria-label="Location on Google Maps" class="footer-social-btn-dark">
             <?= render_icon('map-pin') ?>
           </a>
         </div>

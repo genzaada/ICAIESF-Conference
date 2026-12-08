@@ -247,6 +247,7 @@ function initHeroCube() {
     renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
   } catch (err) {
     console.warn('WebGL is not supported or failed to initialize:', err);
+    container.innerHTML = '<img src="assets/images/logo%202%20.png" alt="ICAIESF 2027" style="max-width: 72%; max-height: 72%; object-fit: contain; margin: auto; display: block;">';
     return;
   }
 
@@ -292,9 +293,10 @@ function initHeroCube() {
   controls.enablePan = false;
   controls.enableZoom = false;
   controls.rotateSpeed = 0.68;
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   controls.minPolarAngle = Math.PI * 0.32;
   controls.maxPolarAngle = Math.PI * 0.68;
-  controls.autoRotate = true;
+  controls.autoRotate = !prefersReducedMotion;
   controls.autoRotateSpeed = 1.22;
 
   let isInteracting = false;
@@ -304,7 +306,7 @@ function initHeroCube() {
   });
   controls.addEventListener('end', () => {
     isInteracting = false;
-    controls.autoRotate = true;
+    controls.autoRotate = !prefersReducedMotion;
   });
 
   function resize() {
@@ -325,12 +327,11 @@ function initHeroCube() {
   window.addEventListener('orientationchange', () => {
     setTimeout(resize, 100);
   }, { passive: true });
-  window.addEventListener('resize', resize, { passive: true });
 
   const clock = new THREE.Clock();
   renderer.setAnimationLoop(() => {
     const elapsed = clock.getElapsedTime();
-    if (!isInteracting) {
+    if (!isInteracting && !prefersReducedMotion) {
       logoPivot.position.y = Math.sin(elapsed * 1.35) * 0.06;
     }
     controls.update();

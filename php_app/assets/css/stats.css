@@ -10,17 +10,30 @@
 
 .sankalp-stats .float-card {
   border-radius: 1.25rem;
-  padding: 1.5rem 2rem;
+  padding: 1.25rem 1rem;
   background: #ffffff;
   border: 1px solid rgba(229, 231, 235, 0.8);
   box-shadow: 0 16px 40px -8px rgba(10, 74, 71, 0.12);
 }
 
+@media (min-width: 640px) {
+  .sankalp-stats .float-card {
+    padding: 1.5rem 2rem;
+  }
+}
+
 .sankalp-stats .stats-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: 1fr;
+  gap: 1rem;
   align-items: center;
+}
+
+@media (min-width: 376px) {
+  .sankalp-stats .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
 }
 
 @media (min-width: 640px) {

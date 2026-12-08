@@ -34,27 +34,45 @@ function getNavbarHeight() {
   return navbar ? navbar.offsetHeight : NAVBAR_HEIGHT_DEFAULT;
 }
 
+function getScrollBehavior() {
+  return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+}
+
 /**
- * Background body scroll lock to prevent underlying page scroll while mobile drawer is open (DEF-003)
+ * Background body scroll lock (iOS Safari compatible) while drawer/modal/lightbox is open
  */
 function lockBodyScroll() {
   if (isBodyScrollLocked) return;
   savedBodyScrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
   isBodyScrollLocked = true;
+  document.body.style.position = 'fixed';
+  document.body.style.top = `-${savedBodyScrollY}px`;
+  document.body.style.left = '0';
+  document.body.style.right = '0';
+  document.body.style.width = '100%';
   document.body.style.overflow = 'hidden';
-  document.documentElement.style.overflow = 'hidden';
 }
 
 /**
- * Restore background body scroll and preserve exact scroll position without jumps
+ * Restore background body scroll without smooth-scroll jump
  */
 function unlockBodyScroll() {
   if (!isBodyScrollLocked) return;
   isBodyScrollLocked = false;
+  document.body.style.position = '';
+  document.body.style.top = '';
+  document.body.style.left = '';
+  document.body.style.right = '';
+  document.body.style.width = '';
   document.body.style.overflow = '';
-  document.documentElement.style.overflow = '';
+  const prevBehavior = document.documentElement.style.scrollBehavior;
+  document.documentElement.style.scrollBehavior = 'auto';
   window.scrollTo(0, savedBodyScrollY);
+  document.documentElement.style.scrollBehavior = prevBehavior;
 }
+
+window.lockBodyScroll = lockBodyScroll;
+window.unlockBodyScroll = unlockBodyScroll;
 
 /**
  * Open mobile navigation drawer with background lock and accessibility state
@@ -82,6 +100,12 @@ function openMobileMenu() {
     }
   }
   lockBodyScroll();
+  if (mobileDrawer) {
+    const firstLink = mobileDrawer.querySelector('.mobile-nav-link');
+    if (firstLink) {
+      setTimeout(() => firstLink.focus(), 50);
+    }
+  }
 }
 
 /**
@@ -326,7 +350,7 @@ function scrollToTarget(targetId) {
     const offsetPosition = Math.max(0, Math.round(elementPosition - navHeight));
     window.scrollTo({
       top: offsetPosition,
-      behavior: 'smooth'
+      behavior: getScrollBehavior()
     });
     return true;
   }
@@ -345,12 +369,12 @@ function navigateTo(page) {
       window.location.href = 'index.php?page=home';
     } else {
       lockNavScroll('Home');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: getScrollBehavior() });
     }
   } else if (page === 'about') {
     if (isAboutPage) {
       lockNavScroll('About');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: getScrollBehavior() });
     } else {
       goToSection('about', 'home', 'About');
     }
@@ -371,8 +395,9 @@ function goToSection(targetId, targetPage, navLabel) {
   const label = navLabel || TARGET_LABEL_MAP[targetId];
 
   if (targetPage && targetPage !== 'home') {
-    const isDefaultAbstract = targetPage === 'abstract-submission' && !window.location.search.includes('page=');
-    if ((window.location.search.includes('page=' + targetPage) || isDefaultAbstract) && targetId && document.getElementById(targetId)) {
+    const isDefaultSubmission = (targetPage === 'abstract-submission' || targetPage === 'paper-submission') && !window.location.search.includes('page=');
+    const matchesSubmission = (targetPage === 'abstract-submission' || targetPage === 'paper-submission') && (window.location.search.includes('page=abstract-submission') || window.location.search.includes('page=paper-submission'));
+    if ((window.location.search.includes('page=' + targetPage) || isDefaultSubmission || matchesSubmission) && targetId && document.getElementById(targetId)) {
       if (label) lockNavScroll(label);
       scrollToTarget(targetId);
       return;
@@ -398,7 +423,7 @@ function goToSection(targetId, targetPage, navLabel) {
   }
 
   if (targetId === 'top') {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: getScrollBehavior() });
   } else {
     scrollToTarget(targetId);
   }
@@ -457,9 +482,9 @@ function initScrollSpy() {
     const navHeight = getNavbarHeight();
     const readLine = Math.max(navHeight + 45, Math.min(window.innerHeight * 0.35, navHeight + 160));
 
-    if (currentPageParam === 'abstract-submission') {
+    if (currentPageParam === 'abstract-submission' || currentPageParam === 'paper-submission') {
       if (window.scrollY < 200) {
-        setActiveNav('Abstract Submission');
+        setActiveNav('Paper Submission');
         return;
       }
       const feesEl = document.getElementById('fees');
@@ -470,7 +495,7 @@ function initScrollSpy() {
           return;
         }
       }
-      setActiveNav('Abstract Submission');
+      setActiveNav('Paper Submission');
       return;
     }
 

@@ -168,11 +168,14 @@
         }
       });
 
+      let touchEndY = 0;
       // Touch & Swipe gestures
       wrapper.addEventListener('touchstart', (e) => {
         if (e.touches.length === 1) {
           touchStartX = e.touches[0].clientX;
           touchStartY = e.touches[0].clientY;
+          touchEndX = touchStartX;
+          touchEndY = touchStartY;
           isSwiping = true;
           stopAutoplay();
         }
@@ -181,13 +184,15 @@
       wrapper.addEventListener('touchmove', (e) => {
         if (!isSwiping || e.touches.length !== 1) return;
         touchEndX = e.touches[0].clientX;
+        touchEndY = e.touches[0].clientY;
       }, { passive: true });
 
       wrapper.addEventListener('touchend', () => {
         if (!isSwiping) return;
         isSwiping = false;
         const deltaX = touchStartX - touchEndX;
-        if (Math.abs(deltaX) > 45 && touchEndX !== 0) {
+        const deltaY = touchStartY - touchEndY;
+        if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY)) {
           if (deltaX > 0) {
             updateCarousel(currentIdx + 1);
           } else {
@@ -195,7 +200,9 @@
           }
         }
         touchStartX = 0;
+        touchStartY = 0;
         touchEndX = 0;
+        touchEndY = 0;
         startAutoplay();
       });
     }
@@ -215,18 +222,25 @@
   }
 
   // Lightbox Implementation
+  let previousLightboxTrigger = null;
+
   window.openHeritageLightbox = function (idx) {
     const lightbox = document.getElementById('heritage-lightbox');
     const slides = document.querySelectorAll('.heritage-slide');
     if (!lightbox || !slides || !slides[idx]) return;
 
+    previousLightboxTrigger = document.activeElement;
     lightboxCurrentIdx = idx;
     isLightboxOpen = true;
 
     populateLightboxData(lightboxCurrentIdx);
     lightbox.classList.add('is-open');
     lightbox.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
+    if (typeof window.lockBodyScroll === 'function') {
+      window.lockBodyScroll();
+    } else {
+      document.body.style.overflow = 'hidden';
+    }
 
     // Focus close button
     const closeBtn = lightbox.querySelector('.heritage-lightbox-close');
@@ -241,8 +255,21 @@
 
     lightbox.classList.remove('is-open');
     lightbox.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
     isLightboxOpen = false;
+    const hasOpenOverlay = document.querySelector('.modal-overlay.open, #mobile-drawer.open');
+    if (!hasOpenOverlay) {
+      if (typeof window.unlockBodyScroll === 'function') {
+        window.unlockBodyScroll();
+      } else {
+        document.body.style.overflow = '';
+      }
+    }
+    if (previousLightboxTrigger && typeof previousLightboxTrigger.focus === 'function') {
+      setTimeout(() => {
+        previousLightboxTrigger.focus();
+        previousLightboxTrigger = null;
+      }, 50);
+    }
   };
 
   window.stepHeritageLightbox = function (step) {
@@ -287,7 +314,7 @@
     if (desc) desc.textContent = slide.dataset.details || slide.dataset.caption || '';
   }
 
-  // Keyboard navigation for Lightbox
+  // Keyboard navigation & focus trap for Lightbox
   document.addEventListener('keydown', (e) => {
     if (!isLightboxOpen) return;
 
@@ -300,6 +327,20 @@
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
       stepHeritageLightbox(1);
+    } else if (e.key === 'Tab') {
+      const lightbox = document.getElementById('heritage-lightbox');
+      if (!lightbox) return;
+      const focusables = lightbox.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])');
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 

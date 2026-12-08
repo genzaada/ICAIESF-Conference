@@ -41,7 +41,7 @@ $config = $config ?? require __DIR__ . '/../../config/app.php';
           <!-- Right Column: Campus Photograph -->
           <div class="inst-media-col">
             <div class="inst-photo-frame">
-              <img src="<?= asset_url('assets/images/mgm_university.png') ?>" alt="MGM University Campus — Host Institution">
+              <img src="<?= asset_url('assets/images/mgm_university.png') ?>" alt="MGM University Campus — Host Institution" width="1200" height="750" decoding="async">
             </div>
           </div>
         </div>

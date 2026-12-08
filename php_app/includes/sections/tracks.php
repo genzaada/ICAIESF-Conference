@@ -65,10 +65,10 @@ $tracks = $conferenceData['tracks'] ?? [];
       <?php endforeach; ?>
     </div>
 
-    <!-- Bottom Abstract Submission CTA -->
+    <!-- Bottom Paper Submission CTA -->
     <div class="reveal-up tracks-bottom-cta" style="text-align: center;">
-      <button type="button" onclick="goToSection('abstract-submission', 'abstract-submission', 'Abstract Submission')" class="btn-primary" style="padding: 1rem 2rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">
-        View Abstract Submission &amp; Guidelines <?= render_icon('arrow-right') ?>
+      <button type="button" onclick="goToSection('abstract-submission', 'abstract-submission', 'Paper Submission')" class="btn-primary" style="padding: 1rem 2rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">
+        View Paper Submission &amp; Guidelines <?= render_icon('arrow-right') ?>
       </button>
     </div>
 

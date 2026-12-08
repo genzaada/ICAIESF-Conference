@@ -121,7 +121,7 @@ $heritageSites = [
                aria-roledescription="slide"
                aria-label="<?= e($numStr . ' of ' . $totalStr . ': ' . $site['title']) ?>">
             
-            <div class="heritage-card" onclick="openHeritageLightbox(<?= $idx ?>)" role="button" tabindex="0" aria-label="View <?= e($site['title']) ?> in fullscreen lightbox">
+            <div class="heritage-card" onclick="openHeritageLightbox(<?= $idx ?>)" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openHeritageLightbox(<?= $idx ?>); }" role="button" tabindex="0" aria-label="View <?= e($site['title']) ?> in fullscreen lightbox">
               <div class="heritage-image-frame">
                 <img src="<?= asset_url($site['image']) ?>"
                      alt="<?= e($site['alt']) ?>"
@@ -134,17 +134,17 @@ $heritageSites = [
               <div class="heritage-card-top">
                 <span class="heritage-number font-mono"><?= $numStr ?> / <?= $totalStr ?></span>
                 <span class="heritage-badge font-mono"><?= e($site['badge']) ?></span>
-                <button type="button" class="heritage-expand-btn" aria-label="Open Fullscreen View" title="Expand photograph">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <span class="heritage-expand-btn" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
                   </svg>
-                </button>
+                </span>
               </div>
 
               <!-- Bottom Content Overlay -->
               <div class="heritage-card-bottom">
                 <div class="heritage-location-tag font-mono">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
                   </svg>
                   <span><?= e($site['location']) ?> &bull; <?= e($site['era']) ?></span>

@@ -34,9 +34,9 @@ $navSponsors = $conferenceData['sponsors'] ?? [];
           </a>
 
           <!-- Brand Logo -->
-          <div class="nav-brand" onclick="navigateTo('home')" role="button" tabindex="0" aria-label="<?= e($config['app_name']) ?> Homepage">
+          <button type="button" class="nav-brand" onclick="navigateTo('home')" aria-label="<?= e($config['app_name']) ?> Homepage">
             <img src="<?= asset_v('assets/images/logo 2 .png') ?>" alt="<?= e($config['app_name']) ?>" class="brand-logo-img">
-          </div>
+          </button>
 
           <?php if (!empty($navSponsors)): ?>
             <?php foreach ($navSponsors as $sp):
@@ -65,7 +65,6 @@ $navSponsors = $conferenceData['sponsors'] ?? [];
       aria-label="Toggle Navigation Menu"
       aria-expanded="false"
       aria-controls="mobile-drawer"
-      style="padding: 0.5rem; border: 1px solid var(--color-border); border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; color: var(--color-text-heading);"
       class="lg:hidden">
       <span class="icon-menu"><?= render_icon('menu') ?></span>
       <span class="icon-x" style="display: none;"><?= render_icon('x') ?></span>
@@ -78,7 +77,7 @@ $navSponsors = $conferenceData['sponsors'] ?? [];
     <div class="container">
       <div class="nav-desktop-links">
         <?php foreach ($navLinks as $link): ?>
-          <?php $isActive = (($currentPage ?? 'home') === 'sponsor' && $link['label'] === 'Sponsor') || (($currentPage ?? 'home') === 'terms-and-conditions' && ($link['label'] === 'Terms & Conditions' || $link['label'] === 'Terms and Condition')) || (($currentPage ?? 'home') === 'abstract-submission' && $link['label'] === 'Abstract Submission') || (($currentPage ?? 'home') === 'about' && $link['label'] === 'About') || (($currentPage ?? 'home') === 'home' && $link['label'] === 'Home'); ?>
+          <?php $isActive = (($currentPage ?? 'home') === 'sponsor' && $link['label'] === 'Sponsor') || (($currentPage ?? 'home') === 'terms-and-conditions' && ($link['label'] === 'Terms & Conditions' || $link['label'] === 'Terms and Condition')) || (in_array(($currentPage ?? 'home'), ['abstract-submission', 'paper-submission'], true) && $link['label'] === 'Paper Submission') || (($currentPage ?? 'home') === 'about' && $link['label'] === 'About') || (($currentPage ?? 'home') === 'home' && $link['label'] === 'Home'); ?>
           <button type="button" class="nav-link <?= $isActive ? 'active' : '' ?>"
             data-nav="<?= e($link['label']) ?>"
             onclick="goToSection('<?= e($link['target']) ?>', '<?= e($link['page']) ?>', '<?= e($link['label']) ?>')">
@@ -93,7 +92,7 @@ $navSponsors = $conferenceData['sponsors'] ?? [];
   <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true" aria-label="Mobile Navigation">
     <div class="mobile-nav-grid">
       <?php foreach ($navLinks as $link): ?>
-        <?php $isActive = (($currentPage ?? 'home') === 'sponsor' && $link['label'] === 'Sponsor') || (($currentPage ?? 'home') === 'terms-and-conditions' && ($link['label'] === 'Terms & Conditions' || $link['label'] === 'Terms and Condition')) || (($currentPage ?? 'home') === 'abstract-submission' && $link['label'] === 'Abstract Submission') || (($currentPage ?? 'home') === 'about' && $link['label'] === 'About') || (($currentPage ?? 'home') === 'home' && $link['label'] === 'Home'); ?>
+        <?php $isActive = (($currentPage ?? 'home') === 'sponsor' && $link['label'] === 'Sponsor') || (($currentPage ?? 'home') === 'terms-and-conditions' && ($link['label'] === 'Terms & Conditions' || $link['label'] === 'Terms and Condition')) || (in_array(($currentPage ?? 'home'), ['abstract-submission', 'paper-submission'], true) && $link['label'] === 'Paper Submission') || (($currentPage ?? 'home') === 'about' && $link['label'] === 'About') || (($currentPage ?? 'home') === 'home' && $link['label'] === 'Home'); ?>
         <button type="button" class="mobile-nav-link <?= $isActive ? 'active' : '' ?>"
           data-nav="<?= e($link['label']) ?>"
           onclick="goToSection('<?= e($link['target']) ?>', '<?= e($link['page']) ?>', '<?= e($link['label']) ?>')">

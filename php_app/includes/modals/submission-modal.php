@@ -6,7 +6,7 @@ $cmtUrl = $config['cmt_submission_url'] ?? '';
 ?>
 <!-- Official Microsoft CMT Submission Information & Redirection Modal -->
 <div id="modal-submission" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-submission-title">
-  <div class="modal-window" style="max-width: 580px; padding: 2.25rem 2rem;">
+  <div class="modal-window" style="max-width: 580px;">
     <button type="button" class="modal-close-btn" onclick="closeModal('modal-submission')" aria-label="Close Submission Dialog" title="Close Submission Dialog">
       <?= render_icon('x') ?>
       <span class="sr-only">Close Submission Dialog</span>
@@ -44,10 +44,10 @@ $cmtUrl = $config['cmt_submission_url'] ?? '';
         </span>
       </div>
       <ul style="margin: 0; padding-left: 1.25rem; color: var(--color-text-body); line-height: 1.55; display: flex; flex-direction: column; gap: 0.35rem;">
-        <li><strong>Peer Review Process:</strong> Submissions will undergo an expert peer-review evaluation managed through Microsoft CMT.</li>
-        <li><strong>Manuscript Formatting:</strong> Standard academic conference format. Initial submissions require text abstract, graphical abstract, and research highlights.</li>
-        <li><strong>Originality &amp; Academic Integrity:</strong> Submissions must represent original, unpublished research adhering to academic ethics and free from plagiarism or duplicate submission.</li>
-        <li><strong>Electronic Submission:</strong> Electronic manuscripts must be submitted in PDF format (.pdf) through Microsoft CMT.</li>
+        <li><strong>Prescribed Template:</strong> Authors must strictly follow the <a href="https://authstaging.wpengine.com/wp-content/uploads/2020/12/TF_Template_Word_Windows_2016.zip" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary-700); font-weight: 600; text-decoration: underline;">official Word submission template</a>. Papers not following the template shall be desk rejected.</li>
+        <li><strong>Format &amp; Length:</strong> Manuscripts must be submitted in <strong>Microsoft Word</strong> (200–250 word abstract, optional graphical abstract, up to 5 keywords, and maximum 9,000 words including text, tables, captions, and references).</li>
+        <li><strong>Double-Blind Peer Review:</strong> Do not include author name(s), affiliation(s), or acknowledgements in the initial submission; these are added only in the Camera Ready Copy (CRC) after acceptance.</li>
+        <li><strong>Originality &amp; Ethics:</strong> Submissions must represent original, unpublished research adhering to COPE and conference ethical standards.</li>
       </ul>
     </div>
 
@@ -76,7 +76,7 @@ $cmtUrl = $config['cmt_submission_url'] ?? '';
         </button>
       <?php endif; ?>
 
-      <div style="display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 0.5rem;">
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: flex-end; margin-top: 0.5rem;">
         <button type="button" onclick="downloadFile('Paper_Guidelines.pdf')" class="btn-outline-teal"
           style="padding: 0.625rem 1.25rem; font-size: 0.75rem; font-weight: 600;">
           <?= render_icon('download') ?> Download Guidelines (PDF)

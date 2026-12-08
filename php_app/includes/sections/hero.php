@@ -30,7 +30,7 @@ if (!empty($conferenceData['dates'])) {
   <img src="<?= asset_url('assets/images/hero%20background%20improved.png') ?>" alt="" aria-hidden="true" class="hero-wallpaper-bg">
 
   <!-- Subtle ambient glow background -->
-  <div class="ambient-glow" style="position: absolute; right: 0; top: 0; width: 450px; max-width: 100vw; height: 450px; border-radius: 50%; pointer-events: none; background: rgba(18, 124, 111, 0.18); filter: blur(100px); overflow: hidden; z-index: 1;"></div>
+  <div class="ambient-glow" style="position: absolute; right: 0; top: 0; width: min(450px, 100vw); aspect-ratio: 1 / 1; height: auto; border-radius: 50%; pointer-events: none; background: rgba(18, 124, 111, 0.18); filter: blur(100px); overflow: hidden; z-index: 1;"></div>
 
   <div class="container hero-content">
 
@@ -56,7 +56,7 @@ if (!empty($conferenceData['dates'])) {
         School of Engineering and Technology, MGM University, Chhatrapati Sambhajinagar, Maharashtra, India
       </p>
 
-      <!-- Meta Row (Abstract Submission Deadline & CTA) -->
+      <!-- Meta Row (Paper Submission Deadline & CTA) -->
       <div class="hero-meta-grid">
         <div class="hero-meta-item" style="border-color: rgba(242, 183, 5, 0.4); background: rgba(255, 255, 255, 0.11); box-shadow: 0 4px 18px rgba(242, 183, 5, 0.12);">
           <?= render_icon('clock') ?>
@@ -67,7 +67,7 @@ if (!empty($conferenceData['dates'])) {
         </div>
 
         <button type="button" onclick="openSubmissionModal()" class="btn-amber hero-submit-btn">
-          Submit Abstract <?= render_icon('arrow-right') ?>
+          Submit Paper <?= render_icon('arrow-right') ?>
         </button>
       </div>
 
@@ -82,7 +82,7 @@ if (!empty($conferenceData['dates'])) {
         <div id="cube-viewer"></div>
       </div>
 
-      <?php if (($currentPage ?? 'home') !== 'abstract-submission'): ?>
+      <?php if (!in_array(($currentPage ?? 'home'), ['abstract-submission', 'paper-submission'], true)): ?>
         <!-- Live Countdown Widget Card -->
         <div id="countdown-widget" class="float-card" data-target="<?= e($countdownTarget) ?>" style="width: 100%; max-width: 24rem; padding: 1.5rem;">
           <p class="font-mono text-center uppercase tracking-widest font-semibold" style="font-size: 10px; color: var(--color-primary-500); margin-bottom: 1rem;">

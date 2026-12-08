@@ -89,7 +89,7 @@ $committee = $conferenceData['committee'];
 
                   <!-- Portrait Stage -->
                   <div class="member-photo-frame">
-                    <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($m['name']) ?>" class="member-photo" loading="lazy">
+                    <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($m['name']) ?>" class="member-photo" width="152" height="190" loading="lazy" decoding="async">
                   </div>
 
                   <!-- Member Info Block -->
@@ -128,7 +128,7 @@ $committee = $conferenceData['committee'];
 
                   <!-- Portrait Stage -->
                   <div class="member-photo-frame">
-                    <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($m['name']) ?>" class="member-photo" loading="lazy">
+                    <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($m['name']) ?>" class="member-photo" width="152" height="190" loading="lazy" decoding="async">
                   </div>
 
                   <!-- Member Info Block -->
@@ -167,7 +167,7 @@ $committee = $conferenceData['committee'];
 
                   <!-- Portrait Stage -->
                   <div class="member-photo-frame">
-                    <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($m['name']) ?>" class="member-photo" loading="lazy">
+                    <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($m['name']) ?>" class="member-photo" width="152" height="190" loading="lazy" decoding="async">
                   </div>
 
                   <!-- Member Info Block -->
@@ -211,7 +211,7 @@ $committee = $conferenceData['committee'];
                    hidden>
                 <div class="tech-panel-header">
                   <p class="tech-panel-description">
-                    <svg class="tech-panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    <svg class="tech-panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                     Distinguished faculty, principal researchers, and domain specialists reviewing technical tracks and papers for ICAIESF 2027.
                   </p>
                 </div>
@@ -262,7 +262,7 @@ $committee = $conferenceData['committee'];
 
                   <!-- Portrait Stage -->
                   <div class="member-photo-frame">
-                    <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($m['name']) ?>" class="member-photo" loading="lazy">
+                    <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($m['name']) ?>" class="member-photo" width="152" height="190" loading="lazy" decoding="async">
                   </div>
 
                   <!-- Member Info Block -->
@@ -303,7 +303,7 @@ $committee = $conferenceData['committee'];
 
                   <!-- Portrait Stage -->
                   <div class="member-photo-frame">
-                    <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($m['name']) ?>" class="member-photo" loading="lazy">
+                    <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($m['name']) ?>" class="member-photo" width="152" height="190" loading="lazy" decoding="async">
                   </div>
 
                   <!-- Member Info Block -->
@@ -319,8 +319,12 @@ $committee = $conferenceData['committee'];
           <?php endif; ?>
         </div>
 
-        <?php if ($isGuests && !empty($conferenceData['speakers'])):
-          $speakers = $conferenceData['speakers'];
+        <?php
+        $speakers = array_values(array_filter(
+          $conferenceData['speakers'] ?? [],
+          static fn(array $s): bool => ($s['confirmed'] ?? true) !== false
+        ));
+        if ($isGuests && !empty($speakers)):
         ?>
           <!-- 4. Keynote Speakers (Positioned after Distinguished Speakers) -->
           <div id="speakers" class="reveal-up sankalp-speakers" style="scroll-margin-top: 6rem;">
@@ -354,7 +358,7 @@ $committee = $conferenceData['committee'];
 
                   <!-- Portrait Stage -->
                   <div class="member-photo-frame">
-                    <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($speaker['name']) ?>" class="member-photo" loading="lazy">
+                    <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($speaker['name']) ?>" class="member-photo" width="152" height="190" loading="lazy" decoding="async">
                   </div>
 
                   <!-- Member Info Block -->

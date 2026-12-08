@@ -20,7 +20,7 @@ $contactEmail = $config['contact_email'] ?? 'directorsoet@mgmu.ac.in';
           Institutional Support &amp; Sponsorship
         </span>
       </div>
-      <h1 class="font-display font-bold uppercase reveal-up" style="font-size: clamp(1.85rem, 4vw, 2.75rem); letter-spacing: 0.03em; color: #ffffff; margin: 0 0 1rem 0;">
+      <h1 class="font-display font-bold uppercase reveal-up" style="font-size: clamp(1.45rem, 4vw, 2.75rem); letter-spacing: 0.02em; color: #ffffff; margin: 0 0 1rem 0; overflow-wrap: break-word;">
         PARTNERSHIP &amp; COLLABORATION
       </h1>
       <p class="reveal-up delay-2" style="font-size: 0.9375rem; max-width: 42rem; margin: 0; color: rgba(255, 255, 255, 0.85); line-height: 1.6;">
@@ -94,7 +94,7 @@ $contactEmail = $config['contact_email'] ?? 'directorsoet@mgmu.ac.in';
             <div>
               <a href="<?= e($s['website']) ?>" target="_blank" rel="noopener noreferrer" class="btn-sponsor-website" aria-label="Visit <?= e($s['name']) ?> official website">
                 <span>Visit Official Website</span>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
               </a>
             </div>
           </div>

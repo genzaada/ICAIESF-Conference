@@ -163,6 +163,12 @@
   outline: none;
 }
 
+@media (pointer: coarse), (max-width: 767px) {
+  .hmap-search-input {
+    font-size: max(1rem, 16px);
+  }
+}
+
 .hmap-search-input:focus {
   border-color: var(--color-primary-700);
   box-shadow: 0 0 0 2px rgba(14, 90, 86, 0.12);
@@ -586,13 +592,26 @@
   color: #4b5563;
 }
 
+@media (pointer: coarse) {
+  .hmap-pill {
+    min-height: 44px;
+    padding: 0.4rem 0.75rem;
+  }
+
+  .hmap-ctrl-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
 @media (max-width: 1023px) {
   .hmap-viewport {
-    height: 460px;
+    height: clamp(280px, 55dvh, 460px);
+    min-height: 280px;
   }
 
   .hmap-sidebar-scroll {
-    max-height: 460px;
+    max-height: clamp(280px, 55dvh, 460px);
   }
 }
 
@@ -602,6 +621,7 @@
   }
 
   .hmap-style-bar {
-    max-width: calc(100% - 3.5rem);
+    max-width: calc(100% - 4rem);
+    flex-wrap: wrap;
   }
 }

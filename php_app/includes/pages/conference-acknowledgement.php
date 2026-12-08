@@ -50,7 +50,7 @@ $config = $config ?? require __DIR__ . '/../../config/app.php';
 
           <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
             <a href="index.php?page=abstract-submission" class="btn-amber" style="padding: 0.875rem 1.5rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
-              Abstract Submission <?= render_icon('arrow-right') ?>
+              Paper Submission <?= render_icon('arrow-right') ?>
             </a>
             <a href="index.php?page=home" class="btn-outline-primary" style="padding: 0.875rem 1.5rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; text-decoration: none; border-radius: 9999px; display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid var(--color-primary-700); color: var(--color-primary-700);">
               Back to Home <?= render_icon('arrow-right') ?>

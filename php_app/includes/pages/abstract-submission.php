@@ -1,7 +1,7 @@
 <?php
 /**
- * Abstract Submission Page View Template
- * ICAIESF 2027 — Abstract & Paper Submission Guidelines
+ * Paper Submission Page View Template
+ * ICAIESF 2027 — Paper Submission Guidelines & Author Instructions
  */
 $config = $config ?? require __DIR__ . '/../../config/app.php';
 $conferenceData = $conferenceData ?? require __DIR__ . '/../../config/conference_data.php';
@@ -16,7 +16,7 @@ if (!empty($conferenceData['dates'])) {
     }
 }
 ?>
-<main id="main-content" tabindex="-1" class="page-view" style="<?= ($currentPage ?? 'home') === 'abstract-submission' ? 'display:block;' : 'display:none;' ?> min-height: 80vh; outline:none; scroll-margin-top: 5.5rem;">
+<main id="main-content" tabindex="-1" class="page-view" style="<?= in_array(($currentPage ?? 'home'), ['abstract-submission', 'paper-submission'], true) ? 'display:block;' : 'display:none;' ?> min-height: 80vh; outline:none; scroll-margin-top: 5.5rem;">
 
   <?php require __DIR__ . '/../sections/hero.php'; ?>
 
@@ -46,10 +46,10 @@ if (!empty($conferenceData['dates'])) {
             <table style="width: 100%; border-collapse: separate; border-spacing: 0;">
               <thead>
                 <tr style="border-bottom: 2px solid var(--color-border); text-align: left;">
-                  <th style="padding: 0.875rem 1rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-primary-700); font-family: var(--font-mono);">
+                  <th scope="col" style="padding: 0.875rem 1rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-primary-700); font-family: var(--font-mono);">
                     Conference Milestone
                   </th>
-                  <th style="padding: 0.875rem 1rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-primary-700); font-family: var(--font-mono); width: 220px; text-align: right;">
+                  <th scope="col" style="padding: 0.875rem 1rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-primary-700); font-family: var(--font-mono); width: 220px; text-align: right;">
                     Official Date
                   </th>
                 </tr>
@@ -95,7 +95,7 @@ if (!empty($conferenceData['dates'])) {
                 $isEvent = ($d['type'] ?? '') === 'event';
                 $cardBg = $isDeadline ? 'background: #fff1f2; border: 1px solid #ffe4e6;' : ($isEvent ? 'background: rgba(18,124,111,0.06); border: 1px solid #ccfbf1;' : 'border: 1px solid var(--color-border); background: var(--color-bg-light);');
                 ?>
-                <div style="padding: 1rem; border-radius: 0.75rem; <?= $cardBg ?> display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;">
+                <div style="padding: 1rem; border-radius: 0.75rem; <?= $cardBg ?> display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 0.75rem;">
                   <span style="font-size: 0.875rem; font-weight: 700; color: <?= $isDeadline ? '#be123c' : '#111827' ?>;">
                     <?= e($d['label']) ?>
                   </span>
@@ -216,75 +216,204 @@ if (!empty($conferenceData['dates'])) {
     </div>
   </section>
 
-  <!-- Abstract Submission Guidelines, Procedure & Publication Opportunities -->
+  <!-- Paper Submission Guidelines, Procedure & Publication Opportunities -->
   <section class="section-white" style="padding-top: 3rem; padding-bottom: 3.5rem;">
     <div class="container">
       <div class="reveal-up" style="text-align: left; display: flex; flex-direction: column; gap: 3rem;">
 
-        <!-- 1. Abstract Submission Guidelines -->
+        <!-- 1. Submission Guidelines for the Authors -->
         <div>
           <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
             <div style="width: 4px; height: 1.25rem; border-radius: 9999px; background: var(--color-primary-700); flex-shrink: 0;"></div>
             <h2 class="font-display font-bold uppercase" style="font-size: 1.375rem; color: #111827; margin: 0;">
-              Abstract Submission Guidelines
+              Submission Guidelines for the Authors
             </h2>
           </div>
 
-          <p style="font-size: 1rem; line-height: 1.65; color: #111827; margin: 0 0 1.5rem 0;">
-            Initial submissions must be made through the Microsoft CMT Portal. Authors are required to submit the following three components:
-          </p>
+          <!-- Prescribed Template Highlight Card -->
+          <div style="background: rgba(18, 124, 111, 0.06); border: 1px solid rgba(18, 124, 111, 0.22); border-radius: 1rem; padding: 1.25rem 1.5rem; margin-bottom: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+            <div style="max-width: 44rem;">
+              <p style="font-size: 0.9375rem; font-weight: 700; color: var(--color-primary-800); margin: 0 0 0.35rem 0;">
+                Prescribed Conference Paper Template (Mandatory)
+              </p>
+              <p style="font-size: 0.9375rem; line-height: 1.6; color: #111827; margin: 0;">
+                The author(s) shall strictly follow the template meant for submission. Any paper which does not follow the prescribed template shall be <strong>desk rejected</strong>.
+              </p>
+            </div>
+            <a href="https://authstaging.wpengine.com/wp-content/uploads/2020/12/TF_Template_Word_Windows_2016.zip"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn-amber"
+               style="padding: 0.75rem 1.35rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; flex-shrink: 0;">
+              <?= render_icon('download') ?> Download Word Template (.zip)
+            </a>
+          </div>
 
-          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-            <!-- Component 1 -->
+          <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <!-- Requirement 1: Manuscript Format & Template -->
             <div style="display: flex; align-items: flex-start; gap: 0.875rem;">
               <span style="width: 1.625rem; height: 1.625rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0.15rem; background: rgba(18, 124, 111, 0.12); color: var(--color-primary-700); font-weight: 700; font-size: 0.875rem;">1</span>
-              <div>
-                <h3 class="font-display font-bold" style="font-size: 1.0625rem; color: #111827; margin: 0 0 0.4rem 0;">Text Abstract</h3>
-                <ul style="margin: 0; padding-left: 1.25rem; font-size: 1rem; line-height: 1.65; color: #111827; display: flex; flex-direction: column; gap: 0.25rem;">
-                  <li>Enter or paste the abstract directly into the Microsoft CMT submission form.</li>
-                  <li>Maximum length: 2,000 characters, including spaces.</li>
+              <div style="min-width: 0;">
+                <h3 class="font-display font-bold" style="font-size: 1.0625rem; color: #111827; margin: 0 0 0.35rem 0;">Manuscript Format &amp; Template Compliance</h3>
+                <ul style="margin: 0; padding-left: 1.25rem; font-size: 1rem; line-height: 1.65; color: #111827; display: flex; flex-direction: column; gap: 0.3rem;">
+                  <li>Manuscripts are to be submitted in <strong>Microsoft Word</strong>.</li>
+                  <li>The submission template for this conference is available at: <a href="https://authstaging.wpengine.com/wp-content/uploads/2020/12/TF_Template_Word_Windows_2016.zip" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary-700); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; word-break: break-all;">TF_Template_Word_Windows_2016.zip</a>.</li>
+                  <li>Any paper which does not follow the template given above shall be <strong>desk rejected</strong>.</li>
                 </ul>
               </div>
             </div>
 
-            <!-- Component 2 -->
+            <!-- Requirement 2: Abstract, Graphical Abstract, Keywords & Word Limit -->
             <div style="display: flex; align-items: flex-start; gap: 0.875rem;">
               <span style="width: 1.625rem; height: 1.625rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0.15rem; background: rgba(18, 124, 111, 0.12); color: var(--color-primary-700); font-weight: 700; font-size: 0.875rem;">2</span>
-              <div>
-                <h3 class="font-display font-bold" style="font-size: 1.0625rem; color: #111827; margin: 0 0 0.4rem 0;">Graphical Abstract</h3>
-                <ul style="margin: 0 0 0.6rem 0; padding-left: 1.25rem; font-size: 1rem; line-height: 1.65; color: #111827; display: flex; flex-direction: column; gap: 0.25rem;">
-                  <li>Orientation: Landscape</li>
-                  <li>Length: Exactly one page</li>
-                  <li>Format: PDF only</li>
-                  <li>Maximum file size: 1 MB</li>
+              <div style="min-width: 0;">
+                <h3 class="font-display font-bold" style="font-size: 1.0625rem; color: #111827; margin: 0 0 0.35rem 0;">Abstract, Keywords &amp; Word Limit</h3>
+                <ul style="margin: 0 0 0.6rem 0; padding-left: 1.25rem; font-size: 1rem; line-height: 1.65; color: #111827; display: flex; flex-direction: column; gap: 0.3rem;">
+                  <li><strong>Length of abstract:</strong> 200&ndash;250 words. The author may choose to add a graphical abstract.</li>
+                  <li><strong>Keywords:</strong> The authors shall add up to 5 keywords in the paper.</li>
+                  <li><strong>Word limit:</strong> The word limit for each paper is <strong>9,000 words</strong>, including text, tables, captions, and references.</li>
                 </ul>
-                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; font-size: 0.9375rem; font-weight: 600;">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; font-size: 0.875rem; font-weight: 600;">
                   <a href="<?= asset_url('assets/images/graphical%20abstract/Graphical%20Abstract%20Template.pptx') ?>" download="Graphical_Abstract_Template.pptx" style="color: var(--color-primary-700); text-decoration: underline; text-underline-offset: 3px;">
-                    Download Graphical Abstract Template
+                    Optional Graphical Abstract Template (.pptx)
                   </a>
                   <span style="color: #6B7280;">|</span>
                   <a href="<?= asset_url('assets/images/graphical%20abstract/view%20sample.jpg') ?>" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary-700); text-decoration: underline; text-underline-offset: 3px;">
-                    View Sample
+                    View Graphical Abstract Sample
                   </a>
                 </div>
               </div>
             </div>
 
-            <!-- Component 3 -->
+            <!-- Requirement 3: Bibliography Format & Zotero -->
             <div style="display: flex; align-items: flex-start; gap: 0.875rem;">
               <span style="width: 1.625rem; height: 1.625rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0.15rem; background: rgba(18, 124, 111, 0.12); color: var(--color-primary-700); font-weight: 700; font-size: 0.875rem;">3</span>
-              <div>
-                <h3 class="font-display font-bold" style="font-size: 1.0625rem; color: #111827; margin: 0 0 0.4rem 0;">Research Highlights</h3>
-                <ul style="margin: 0; padding-left: 1.25rem; font-size: 1rem; line-height: 1.65; color: #111827; display: flex; flex-direction: column; gap: 0.25rem;">
-                  <li>Provide exactly four bullet points summarizing the core findings.</li>
-                  <li>Maximum length: 85 characters per bullet point, including spaces.</li>
-                </ul>
+              <div style="min-width: 0;">
+                <h3 class="font-display font-bold" style="font-size: 1.0625rem; color: #111827; margin: 0 0 0.35rem 0;">Bibliography Format</h3>
+                <p style="margin: 0; font-size: 1rem; line-height: 1.65; color: #111827;">
+                  The author shall strictly follow the bibliography format for the journal &ldquo;<strong>Science and Technology for the Built Environment</strong>&rdquo;. The formatting of the bibliography can be done using the support of <a href="https://www.zotero.org/" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary-700); font-weight: 600; text-decoration: underline; text-underline-offset: 3px;">Zotero (www.zotero.org)</a> software, its browser extension, and the corresponding Word Plugin.
+                </p>
+              </div>
+            </div>
+
+            <!-- Requirement 4: Double-Blind Peer Review & Camera Ready Copy -->
+            <div style="display: flex; align-items: flex-start; gap: 0.875rem;">
+              <span style="width: 1.625rem; height: 1.625rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0.15rem; background: rgba(18, 124, 111, 0.12); color: var(--color-primary-700); font-weight: 700; font-size: 0.875rem;">4</span>
+              <div style="min-width: 0;">
+                <h3 class="font-display font-bold" style="font-size: 1.0625rem; color: #111827; margin: 0 0 0.35rem 0;">Double-Blind Peer Review &amp; Camera Ready Copy (CRC)</h3>
+                <p style="margin: 0; font-size: 1rem; line-height: 1.65; color: #111827;">
+                  The peer review of the paper submitted by the author(s) will be <strong>double blind</strong>. Therefore, in the first phase, the author(s) shall <strong>not</strong> include any name(s), affiliation(s), or acknowledgement(s) in the submitted paper. After the process of peer-review, the decision by the review committee, and selection by the organising committee, the author shall be asked to submit a &ldquo;<strong>camera ready copy</strong>&rdquo; (CRC), wherein the names of the author(s), affiliation(s), and acknowledgement(s) can be mentioned, while adhering to the 9,000-word limit given above.
+                </p>
+              </div>
+            </div>
+
+            <!-- Requirement 5: Indemnification -->
+            <div style="display: flex; align-items: flex-start; gap: 0.875rem;">
+              <span style="width: 1.625rem; height: 1.625rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0.15rem; background: rgba(18, 124, 111, 0.12); color: var(--color-primary-700); font-weight: 700; font-size: 0.875rem;">5</span>
+              <div style="min-width: 0;">
+                <h3 class="font-display font-bold" style="font-size: 1.0625rem; color: #111827; margin: 0 0 0.35rem 0;">Indemnification</h3>
+                <p style="margin: 0; font-size: 1rem; line-height: 1.65; color: #111827;">
+                  The decision of the review committee, the organising committee, and the publisher (while publishing the paper) is final. The author must agree with this clause.
+                </p>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 2. Submission Procedure -->
+        <!-- 2. Ethical Considerations -->
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
+            <div style="width: 4px; height: 1.25rem; border-radius: 9999px; background: var(--color-primary-700); flex-shrink: 0;"></div>
+            <h2 class="font-display font-bold uppercase" style="font-size: 1.375rem; color: #111827; margin: 0;">
+              Ethical Considerations
+            </h2>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <div>
+              <h3 class="font-display font-bold" style="font-size: 1.0625rem; color: #111827; margin: 0 0 0.35rem 0;">Authorship</h3>
+              <p style="margin: 0; font-size: 1rem; line-height: 1.65; color: #111827;">
+                Authors must give credit through references or notes to the original author of any idea or concept presented, including direct quotations and paraphrases.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="font-display font-bold" style="font-size: 1.0625rem; color: #111827; margin: 0 0 0.35rem 0;">Publication or Presentation History</h3>
+              <p style="margin: 0; font-size: 1rem; line-height: 1.65; color: #111827;">
+                If material in your presentation has been published, presented, or accepted for publication or presentation, this must be disclosed and may make your submission ineligible. The decision of the review committee and the organising committee will be final in such matters.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="font-display font-bold" style="font-size: 1.0625rem; color: #111827; margin: 0 0 0.35rem 0;">Self-Plagiarism (Duplicate Publications)</h3>
+              <p style="margin: 0 0 0.6rem 0; font-size: 1rem; line-height: 1.65; color: #111827;">
+                Self-plagiarism involves presenting earlier published material as original. It must be transparent and limited. Covert self-plagiarism is a serious ethical transgression. Types include:
+              </p>
+              <ul style="margin: 0; padding-left: 1.25rem; font-size: 1rem; line-height: 1.65; color: #111827; display: flex; flex-direction: column; gap: 0.35rem;">
+                <li><strong>Covert duplicate publication/presentation:</strong> Submitting a previously published paper to a journal or conference.</li>
+                <li><strong>Covert redundant publication:</strong> Reusing previously published data in a new publication without disclosure.</li>
+                <li><strong>Covert text recycling:</strong> Reusing portions of previously published text without referencing the original.</li>
+                <li><strong>Covert fragmented publication (salami strategy):</strong> Breaking a complex study into multiple components and publishing each separately.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. A Note About Generative AI -->
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
+            <div style="width: 4px; height: 1.25rem; border-radius: 9999px; background: var(--color-primary-700); flex-shrink: 0;"></div>
+            <h2 class="font-display font-bold uppercase" style="font-size: 1.375rem; color: #111827; margin: 0;">
+              A Note About Generative AI
+            </h2>
+          </div>
+
+          <p style="margin: 0 0 1rem 0; font-size: 1rem; line-height: 1.65; color: #111827;">
+            The Publications Committee recommends the following policies:
+          </p>
+
+          <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <div>
+              <h3 class="font-display font-bold" style="font-size: 1.0625rem; color: #111827; margin: 0 0 0.35rem 0;">AI and Authorship</h3>
+              <p style="margin: 0; font-size: 1rem; line-height: 1.65; color: #111827;">
+                AI software (e.g., ChatGPT) must not be listed as an author. As per COPE guidelines, AI cannot take responsibility for submitted work, assert conflicts of interest, or manage copyright agreements.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="font-display font-bold" style="font-size: 1.0625rem; color: #111827; margin: 0 0 0.35rem 0;">AI Use Within an Article</h3>
+              <p style="margin: 0 0 0.75rem 0; font-size: 1rem; line-height: 1.65; color: #111827;">
+                When AI tools are used in the research workflow, this must be noted in the Methods section (or Acknowledgments if no Methods section exists). APA style recommends the following format:
+              </p>
+              <div style="background: #F9FAFB; border: 1px solid var(--color-border); border-left: 4px solid var(--color-primary-700); border-radius: 0.75rem; padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9375rem; line-height: 1.6; color: #111827;">
+                <p style="margin: 0;"><strong>In-text example:</strong> &ldquo;When prompted with &lsquo;Is the left-brain right brain divide real or a metaphor?&rsquo; the ChatGPT-generated text indicated... (OpenAI, 2023).&rdquo;</p>
+                <p style="margin: 0; overflow-wrap: anywhere;"><strong>Reference:</strong> OpenAI (2023). ChatGPT (Mar 14 version) [Large language model]. <a href="https://chat.openai.com/chat" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary-700); text-decoration: underline;">https://chat.openai.com/chat</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Formatting of Citations and References -->
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
+            <div style="width: 4px; height: 1.25rem; border-radius: 9999px; background: var(--color-primary-700); flex-shrink: 0;"></div>
+            <h2 class="font-display font-bold uppercase" style="font-size: 1.375rem; color: #111827; margin: 0;">
+              Formatting of Citations and References
+            </h2>
+          </div>
+
+          <p style="margin: 0 0 1rem 0; font-size: 1rem; line-height: 1.65; color: #111827;">
+            The author(s) shall follow the <strong>author-year citation format</strong>. A paper written by a single author shall be cited as <code>(Pakhale 2023)</code>, for two authors as <code>(Topsakal and Akinci 2023)</code>, and for three and more authors as <code>(Wang et al. 2023)</code>. Furthermore, the bibliographic section for such citations can be formatted as shown below:
+          </p>
+
+          <div style="background: #F9FAFB; border: 1px solid var(--color-border); border-radius: 0.75rem; padding: 1.15rem 1.35rem; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.9375rem; line-height: 1.6; color: #111827;">
+            <p style="margin: 0;">Pakhale, K. 2023. Large Language Models and Information Retrieval. SSRN Scholarly Paper, Rochester, NY: Social Science Research Network.</p>
+            <p style="margin: 0;">Topsakal, O., and T. C. Akinci. 2023. Creating Large Language Model Applications Utilizing LangChain: A Primer on Developing LLM Apps Fast. <em>International Conference on Applied Engineering and Natural Sciences</em>, 1(1):1050&ndash;1056.</p>
+            <p style="margin: 0;">Wang, L., C. Lyu, T. Ji, Z. Zhang, D. Yu, S. Shi, and Z. Tu. 2023. Document-Level Machine Translation with Large Language Models. arXiv.</p>
+          </div>
+        </div>
+
+        <!-- 5. Submission Procedure -->
         <div>
           <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
             <div style="width: 4px; height: 1.25rem; border-radius: 9999px; background: var(--color-primary-700); flex-shrink: 0;"></div>
@@ -308,14 +437,18 @@ if (!empty($conferenceData['dates'])) {
             </li>
             <li style="display: flex; align-items: flex-start; gap: 0.75rem;">
               <span style="width: 1.625rem; height: 1.625rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0.1rem; background: rgba(18, 124, 111, 0.12); color: var(--color-primary-700); font-weight: 700; font-size: 0.875rem;">4</span>
-              <span style="font-size: 1rem; line-height: 1.65; color: #111827;">Submit the text abstract, graphical abstract, and research highlights as per the guidelines.</span>
+              <span style="font-size: 1rem; line-height: 1.65; color: #111827;">Submit your anonymized Microsoft Word manuscript (with 200&ndash;250 word abstract, up to 5 keywords, optional graphical abstract, and strict adherence to the prescribed template and 9,000-word limit).</span>
             </li>
           </ol>
 
-          <div style="margin-top: 1.5rem; margin-bottom: 1.25rem;">
+          <div style="margin-top: 1.5rem; margin-bottom: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
             <a href="<?= e($config['cmt_submission_url'] ?? 'https://cmt3.research.microsoft.com/ICAIESF2027') ?>" target="_blank" rel="noopener noreferrer" class="btn-amber"
               style="padding: 0.875rem 1.75rem; font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
               Go to Microsoft CMT Portal <?= render_icon('arrow-right') ?>
+            </a>
+            <a href="https://authstaging.wpengine.com/wp-content/uploads/2020/12/TF_Template_Word_Windows_2016.zip" target="_blank" rel="noopener noreferrer" class="btn-outline-teal"
+              style="padding: 0.875rem 1.5rem; font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
+              <?= render_icon('download') ?> Download Paper Template
             </a>
           </div>
 
@@ -324,7 +457,7 @@ if (!empty($conferenceData['dates'])) {
           </p>
         </div>
 
-        <!-- 3. Publication Opportunities -->
+        <!-- 6. Publication Opportunities -->
         <div>
           <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
             <div style="width: 4px; height: 1.25rem; border-radius: 9999px; background: var(--color-primary-700); flex-shrink: 0;"></div>
@@ -335,10 +468,7 @@ if (!empty($conferenceData['dates'])) {
 
           <div style="display: flex; flex-direction: column; gap: 1rem; font-size: 1rem; line-height: 1.65; color: #111827;">
             <p style="margin: 0;">
-              An abstract booklet will be published featuring all accepted abstracts presented at the conference.
-            </p>
-            <p style="margin: 0;">
-              Participating authors will also have the opportunity to submit their full-length articles directly to special issues of selected journals, subject to the respective journal&rsquo;s peer-review and publication policies.
+              Participating authors will have the opportunity to submit their full-length articles to special issues of selected journals, subject to the respective journal&rsquo;s peer-review and publication policies.
             </p>
             <p style="margin: 0;">
               The following journal has been identified for the publication opportunity:

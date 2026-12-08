@@ -518,6 +518,7 @@ import * as maplibregl from './vendor/maplibre/maplibre-gl.mjs';
         minZoom: 8,
         maxZoom: 18,
         maxBounds: [[74.95, 19.65], [75.90, 20.72]],
+        cooperativeGestures: true,
         attributionControl: false
       });
     } catch (err) {
@@ -576,8 +577,12 @@ import * as maplibregl from './vendor/maplibre/maplibre-gl.mjs';
 
   filterPills.forEach(pill => {
     pill.addEventListener('click', () => {
-      filterPills.forEach(p => p.classList.remove('is-active'));
+      filterPills.forEach(p => {
+        p.classList.remove('is-active');
+        p.setAttribute('aria-selected', 'false');
+      });
       pill.classList.add('is-active');
+      pill.setAttribute('aria-selected', 'true');
       activeFilter = pill.dataset.filter;
       applySidebarFilter();
     });

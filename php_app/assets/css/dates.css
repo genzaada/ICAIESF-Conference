@@ -12,8 +12,10 @@
 
 .sankalp-dates .date-row {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 0.5rem;
   padding: 0.875rem 1rem;
   border-radius: 0.75rem;
   transition: transform 0.15s ease;

@@ -20,7 +20,7 @@
         Delegate registration, fee categories, and payment workflows are currently not open and remain in administrative review pending institutional approval by MGM University. Official registration schedules and portal access will be announced following steering committee approval.
       </p>
 
-      <div style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.25rem; border-radius: 9999px; background: rgba(18, 124, 111, 0.08); border: 1px solid rgba(18, 124, 111, 0.2); font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 600; color: var(--color-primary-700); margin-bottom: 2rem;">
+      <div style="display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 1rem; background: rgba(18, 124, 111, 0.08); border: 1px solid rgba(18, 124, 111, 0.2); font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 600; color: var(--color-primary-700); margin-bottom: 2rem; max-width: 100%;">
         <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent-amber);"></span>
         Status: Registration Not Yet Open &bull; Official Deadline: 20 February 2027
       </div>

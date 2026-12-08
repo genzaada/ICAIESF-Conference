@@ -123,13 +123,9 @@
   overflow: visible;
   outline: none;
   margin-bottom: 2rem;
-  cursor: grab;
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
-}
-
-.heritage-carousel-wrapper:active {
-  cursor: grabbing;
 }
 
 /* Sliding Track */
@@ -157,10 +153,11 @@
 .heritage-card {
   position: relative;
   width: 100%;
-  height: 480px;
+  height: clamp(320px, 60vw, 480px);
   border-radius: 1.25rem;
   overflow: hidden;
   background: #083331;
+  cursor: pointer;
   box-shadow: 0 16px 36px rgba(8, 51, 49, 0.16);
   transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
@@ -238,10 +235,12 @@
   background: rgba(8, 51, 49, 0.7);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  padding: 0.35rem 0.85rem;
+  padding: 0.35rem 0.75rem;
   border-radius: 9999px;
   border: 1px solid rgba(242, 183, 5, 0.35);
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
 }
 
 .heritage-expand-btn {
@@ -384,6 +383,7 @@
   position: fixed;
   inset: 0;
   z-index: 10000;
+  overscroll-behavior: contain;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -411,6 +411,7 @@
   width: 92vw;
   max-width: 1100px;
   max-height: 90vh;
+  max-height: 90dvh;
   background: #ffffff;
   border-radius: 1.5rem;
   overflow: hidden;
@@ -488,6 +489,7 @@
   display: grid;
   grid-template-columns: 1.45fr 1fr;
   max-height: 90vh;
+  max-height: 90dvh;
   overflow: hidden;
 }
 
@@ -514,6 +516,7 @@
   flex-direction: column;
   background: #ffffff;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .heritage-lightbox-meta {
@@ -574,10 +577,6 @@
 
 /* Responsive Media Queries */
 @media (max-width: 1024px) {
-  .heritage-card {
-    height: 420px;
-  }
-
   .heritage-lightbox-dialog {
     max-width: 95vw;
   }
@@ -585,7 +584,9 @@
   .heritage-lightbox-content {
     grid-template-columns: 1fr;
     max-height: 85vh;
+    max-height: 85dvh;
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .heritage-lightbox-img-wrap {
@@ -621,7 +622,6 @@
   }
 
   .heritage-card {
-    height: 380px;
     border-radius: 1rem;
   }
 

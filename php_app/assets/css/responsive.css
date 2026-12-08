@@ -8,8 +8,8 @@
   }
   .countdown-num { font-size: 1.35rem; }
   .countdown-sep { font-size: 1.15rem; margin-top: -0.15rem; }
-  .hero-meta-item { padding: 0.5rem 0.75rem; }
-  .stats-grid { grid-template-columns: 1fr; }
+  .sankalp-hero .hero-meta-item { padding: 0.5rem 0.75rem; }
+  .sankalp-stats .stats-grid { grid-template-columns: 1fr; }
   .mobile-nav-grid { grid-template-columns: 1fr; }
 }
 
