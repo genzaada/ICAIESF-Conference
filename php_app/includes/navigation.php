@@ -52,24 +52,26 @@ usort($navSponsors, static function (array $a, array $b) use ($sponsorOrder): in
 
         <!-- Bottom Level: Collaborating Organisations Row -->
         <?php if (!empty($navSponsors)): ?>
-          <div class="nav-collab-label">In collaboration with</div>
-          <div class="nav-partners-row" aria-label="Collaborating Organisations">
-            <?php foreach ($navSponsors as $sp):
-              if (empty($sp['logo'])) continue;
-              $spLogoUrl = asset_v($sp['logo']);
-              $spName = $sp['name'] ?? 'Partner';
-              $spUrl = $sp['website'] ?? '';
-            ?>
-              <?php if (!empty($spUrl)): ?>
-                <a href="<?= e($spUrl) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= e($spName) ?>" class="nav-sponsor-logo-link">
-                  <img src="<?= e($spLogoUrl) ?>" alt="<?= e($spName) ?>" class="nav-sponsor-logo">
-                </a>
-              <?php else: ?>
-                <span class="nav-sponsor-logo-link">
-                  <img src="<?= e($spLogoUrl) ?>" alt="<?= e($spName) ?>" class="nav-sponsor-logo">
-                </span>
-              <?php endif; ?>
-            <?php endforeach; ?>
+          <div class="nav-partners-block">
+            <div class="nav-collab-label">In collaboration with</div>
+            <div class="nav-partners-row" aria-label="Collaborating Organisations">
+              <?php foreach ($navSponsors as $sp):
+                if (empty($sp['logo'])) continue;
+                $spLogoUrl = asset_v($sp['logo']);
+                $spName = $sp['name'] ?? 'Partner';
+                $spUrl = $sp['website'] ?? '';
+              ?>
+                <?php if (!empty($spUrl)): ?>
+                  <a href="<?= e($spUrl) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= e($spName) ?>" class="nav-sponsor-logo-link">
+                    <img src="<?= e($spLogoUrl) ?>" alt="<?= e($spName) ?>" class="nav-sponsor-logo">
+                  </a>
+                <?php else: ?>
+                  <span class="nav-sponsor-logo-link">
+                    <img src="<?= e($spLogoUrl) ?>" alt="<?= e($spName) ?>" class="nav-sponsor-logo">
+                  </span>
+                <?php endif; ?>
+              <?php endforeach; ?>
+            </div>
           </div>
         <?php endif; ?>
       </div>
