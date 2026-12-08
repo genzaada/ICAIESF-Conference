@@ -114,6 +114,16 @@ In previous iterations, elements such as the host venue address, organizing inst
 - **Footer & Favicons (`footer.php`, `head.php`, `assets/images/favicon/`):** Styled the footer Col 1 brand block with a white card and side-by-side logos, removed phone/email rows from the enquiries column, and added multi-device favicons + webmanifest.
 - **Leadership & Dedicated Pages (`committee_members.php`, `committee.css`, `conference-acknowledgement.php`, `terms-and-conditions.php`, `abstract-submission.php`):** Placed `Dr. Parminder Kaur Dhingra` in `Patrons & Leadership` with a centered 3-over-2 inverted-pyramid layout, and updated the Microsoft CMT acknowledgement text.
 
+### Header, Navbar, Hero & Footer Refinements (December 2026)
+- **Desktop Header Grid (`navigation.php`, `style.css`):** Reorganized Row 1 (`>= 1024px`) into a compact three-column CSS Grid:
+  - **Column 1 (Left):** MGM University logo (`assets/images/LogoMGM.svg`, `clamp(68px, 6.3vw, 87px)`), vertically centered across both rows.
+  - **Column 2 (Centre-Left):** SOET logo (`assets/images/SOET Engineering Technology Logo (1).png`, `clamp(47px, 4.23vw, 58px)`) on Row 1, with the ICAIESF 2027 logo (`assets/images/ICAIESF 2027 Geometric Logo.png`, `clamp(43px, 4.23vw, 60px)`, blended via `mix-blend-mode: multiply`) directly below it on Row 2.
+  - **Column 3 (Right):** Centered two-line full conference title (`clamp(0.9rem, 1.15vw, 1.18rem)`) on Row 1, above a `#00403B` `"IN COLLABORATION WITH"` divider and the four partner logos ordered **ASHRAE Pune Chapter**, **ISHRAE**, **SAEINDIA**, and **IGBC** (`clamp(30px, 2.74vw, 38px)`) uniformly distributed via `space-evenly`.
+- **Desktop Navigation Row (`style.css`):** Full-width white second row (`padding: 0.38rem 0`) with centered links spaced evenly (`clamp(3.5rem, 5.5vw, 5.5rem)`, `clamp(4.5rem, 6.5vw, 6.25rem)` at `>= 1280px`), preserving existing routes, active teal underline, and sticky behaviour.
+- **Responsive Mobile Header (`style.css <= 639px`):** Compact two-column grid stacking MGM (`34–47px`) above SOET (`22–29px`) on the left, and ICAIESF 2027 (`29–40px`) above the compact `#00403B` collaboration divider and 4 partner logos (`14–21px`) on the right beside `#mobile-menu-btn`.
+- **Hero Clearance (`hero.css`):** Tuned `.sankalp-hero` `padding-top` (`5.75rem` mobile/tablet, `9.75rem` desktop) and top-aligned `.hero-content` (`align-items: start`) for improved above-the-fold visibility at `1366×768` and `1920×1080`.
+- **Footer Cleanup (`footer.php`):** Removed the light circular social icons from the white brand card in Column 1.
+
 ---
 
 ## Technology Stack
