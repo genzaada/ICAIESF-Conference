@@ -865,11 +865,11 @@ button {
   }
 
   .site-nav .nav-mgm-logo {
-    height: 37px;
+    height: 31px;
   }
 
   .nav-soet-logo {
-    height: 33px;
+    height: 28px;
   }
 }
 
@@ -893,14 +893,13 @@ button {
     grid-template-columns: auto auto 1fr;
     grid-template-rows: auto auto;
     align-items: center;
-    column-gap: clamp(1.25rem, 2.5vw, 2.75rem);
-    row-gap: 0.1rem;
+    column-gap: clamp(0.7rem, 1.3vw, 1.4rem);
+    row-gap: 0;
     width: 100%;
   }
 
   .nav-section-left,
-  .nav-section-right,
-  .nav-conf-top {
+  .nav-section-right {
     display: contents;
   }
 
@@ -913,34 +912,44 @@ button {
 
   .nav-soet-logo-link {
     grid-column: 2;
-    grid-row: 1;
-    align-self: end;
+    grid-row: 1 / span 2;
+    align-self: center;
     justify-self: center;
     flex-shrink: 0;
     margin: 0;
+    padding: 0.15rem clamp(0.7rem, 1.3vw, 1.4rem);
+    border-left: 1px solid #00403B;
+    border-right: 1px solid #00403B;
   }
 
-  .site-nav .nav-brand {
-    grid-column: 2;
-    grid-row: 2;
-    align-self: start;
-    justify-self: center;
-  }
-
-  .nav-conf-title {
+  .nav-conf-top {
     grid-column: 3;
     grid-row: 1;
     align-self: center;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.75rem, 1.4vw, 1.35rem);
+    width: 100%;
+  }
+
+  .site-nav .nav-brand {
+    flex-shrink: 0;
+  }
+
+  .nav-conf-title {
     display: block;
     position: relative;
     z-index: 2;
-    font-size: clamp(0.9rem, 1.15vw, 1.18rem);
-    line-height: 1.22;
+    font-size: clamp(0.72rem, 0.9vw, 0.92rem);
+    line-height: 1.2;
     margin-top: 0;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0;
     max-width: none;
-    width: 100%;
-    text-align: center;
+    flex: 0 1 auto;
+    min-width: 0;
+    text-align: left;
   }
 
   .nav-partners-block {
@@ -948,17 +957,19 @@ button {
     grid-row: 2;
     align-self: start;
     align-items: stretch;
-    gap: 0.15rem;
+    position: relative;
+    z-index: 2;
+    gap: 0.12rem;
     width: 100%;
   }
 
   .nav-collab-label {
-    gap: 0.65rem;
-    font-size: clamp(0.58rem, 0.66vw, 0.65rem);
+    gap: 0.55rem;
+    font-size: clamp(0.5rem, 0.56vw, 0.56rem);
     letter-spacing: 0.08em;
     text-align: center;
-    margin-top: 0.2rem;
-    margin-bottom: 0.15rem;
+    margin-top: -0.75rem;
+    margin-bottom: 0.1rem;
   }
 
   .nav-partners-row {
@@ -966,26 +977,26 @@ button {
     justify-content: space-evenly;
     align-items: center;
     flex-wrap: nowrap;
-    gap: clamp(0.95rem, 1.95vw, 2.1rem);
+    gap: clamp(0.8rem, 1.65vw, 1.8rem);
   }
 
   .site-nav .nav-mgm-logo {
-    height: clamp(68px, 6.3vw, 87px);
+    height: clamp(58px, 5.35vw, 74px);
     width: auto;
     object-fit: contain;
   }
 
   .site-nav .nav-soet-logo {
-    height: clamp(47px, 4.23vw, 58px);
+    height: clamp(40px, 3.6vw, 49px);
     width: auto;
     max-width: 100%;
     object-fit: contain;
   }
 
   .site-nav .brand-logo-img {
-    height: clamp(43px, 4.23vw, 60px);
+    height: clamp(52px, 4.5vw, 66px);
     width: auto;
-    margin-top: -0.25rem;
+    margin-top: 0;
     object-fit: contain;
     mix-blend-mode: multiply;
     filter: brightness(1.05) contrast(1.06);
@@ -993,25 +1004,25 @@ button {
 }
 
 .nav-sponsor-logo {
-  height: 15px;
+  height: 13px;
   width: auto;
-  max-width: 70px;
+  max-width: 60px;
   display: block;
   object-fit: contain;
 }
 
 @media (min-width: 640px) {
   .nav-sponsor-logo {
-    height: 19px;
-    max-width: 81px;
+    height: 16px;
+    max-width: 69px;
   }
 }
 
 @media (min-width: 1024px) {
   .site-nav .nav-sponsor-logo {
-    height: clamp(30px, 2.74vw, 38px);
+    height: clamp(26px, 2.33vw, 32px);
     width: auto;
-    max-width: 133px;
+    max-width: 113px;
     object-fit: contain;
   }
 }
@@ -1060,6 +1071,7 @@ button {
 }
 
 .nav-mgm-logo-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
@@ -1070,6 +1082,53 @@ button {
   aspect-ratio: 1913 / 1093;
   display: block;
   object-fit: contain;
+}
+
+.nav-mgm-logo-default {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.nav-mgm-logo-scrolled {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) scale(0.94);
+  opacity: 0;
+  pointer-events: none;
+  display: block;
+  object-fit: contain;
+  aspect-ratio: 214.4 / 52.9;
+  height: clamp(17px, 4.25vw, 24px);
+  width: auto;
+  max-width: 145px;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+@media (min-width: 640px) {
+  .site-nav .nav-mgm-logo-scrolled {
+    height: 22px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-nav .nav-mgm-logo-scrolled {
+    height: clamp(26px, 2.55vw, 34px);
+    max-width: 157px;
+  }
+}
+
+.site-nav.nav-past-hero .nav-mgm-logo-default {
+  opacity: 0;
+  transform: scale(0.92);
+  pointer-events: none;
+}
+
+.site-nav.nav-past-hero .nav-mgm-logo-scrolled {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+  pointer-events: auto;
 }
 
 .brand-text-block {
@@ -1159,24 +1218,24 @@ button {
   }
 
   .site-nav .brand-logo-img {
-    height: clamp(29px, 7.35vw, 40px);
+    height: clamp(25px, 6.25vw, 34px);
     mix-blend-mode: multiply;
     filter: brightness(1.05) contrast(1.06);
   }
 
   .site-nav .nav-mgm-logo {
-    height: clamp(34px, 8.55vw, 47px);
+    height: clamp(29px, 7.25vw, 40px);
   }
 
   .site-nav .nav-soet-logo {
-    height: clamp(22px, 5.25vw, 29px);
+    height: clamp(19px, 4.45vw, 25px);
   }
 
   .site-nav .nav-section-right {
     flex-direction: column;
     align-items: flex-end;
     justify-content: center;
-    gap: 0.3rem;
+    gap: 0.25rem;
     min-width: 0;
   }
 
@@ -1186,22 +1245,22 @@ button {
   }
 
   .site-nav .nav-collab-label {
-    font-size: 0.46rem;
+    font-size: 0.4rem;
     letter-spacing: 0.04em;
-    gap: 0.3rem;
-    max-width: 185px;
+    gap: 0.25rem;
+    max-width: 160px;
     margin-left: auto;
   }
 
   .site-nav .nav-partners-row {
     justify-content: flex-end;
     flex-wrap: nowrap;
-    gap: clamp(0.24rem, 1.05vw, 0.46rem);
+    gap: clamp(0.2rem, 0.9vw, 0.4rem);
   }
 
   .site-nav .nav-sponsor-logo {
-    height: clamp(14px, 3.75vw, 21px);
-    max-width: clamp(41px, 10.1vw, 59px);
+    height: clamp(12px, 3.2vw, 18px);
+    max-width: clamp(35px, 8.6vw, 50px);
   }
 
   .brand-title {
@@ -1218,7 +1277,7 @@ button {
   display: none;
   border-top: 1px solid var(--color-border);
   background: #ffffff;
-  padding: 0.38rem 0;
+  padding: 0.5rem 0;
 }
 
 @media (min-width: 1024px) {
@@ -1231,6 +1290,72 @@ button {
   max-width: min(100%, 1440px);
   padding-left: clamp(1rem, 2.5vw, 2.5rem);
   padding-right: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+.nav-links-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+}
+
+.nav-scrolled-mgm-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  margin-right: -1.25rem;
+  transition: max-width 0.55s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.45s ease, margin-right 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.nav-scrolled-mgm-logo {
+  height: clamp(24px, 2.2vw, 32px);
+  width: auto;
+  aspect-ratio: 214.4 / 52.9;
+  display: block;
+  object-fit: contain;
+}
+
+@media (min-width: 1024px) {
+  .site-nav .nav-inner {
+    overflow: hidden;
+    max-height: 155px;
+    opacity: 1;
+    transform: translateY(0);
+    transition: max-height 0.75s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.6s ease, transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1), padding 0.65s ease;
+  }
+
+  .site-nav.nav-past-hero .nav-inner {
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-8px);
+    padding-top: 0;
+    padding-bottom: 0;
+    pointer-events: none;
+  }
+
+  .site-nav .nav-links-row {
+    transition: border-color 0.55s ease, padding 0.55s ease;
+  }
+
+  .site-nav.nav-past-hero .nav-links-row {
+    border-top-color: transparent;
+    padding: 0.65rem 0;
+  }
+
+  .site-nav.nav-past-hero .nav-scrolled-mgm-link {
+    max-width: 180px;
+    opacity: 1;
+    margin-right: 0;
+    pointer-events: auto;
+  }
+
+  .site-nav.nav-past-hero .nav-desktop-links {
+    flex: 1;
+    min-width: 0;
+  }
 }
 
 .nav-desktop-links {
@@ -1259,13 +1384,13 @@ button {
 .nav-link {
   display: inline-flex;
   align-items: center;
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 600;
   color: #111827;
   white-space: nowrap;
   transition: color 0.2s, border-color 0.2s;
   cursor: pointer;
-  padding: 0.12rem 0;
+  padding: 0.15rem 0;
   border-bottom: 2px solid transparent;
 }
 

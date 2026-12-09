@@ -262,14 +262,12 @@ function initNavigation() {
   const mobileDrawer = document.getElementById('mobile-drawer');
   const backdrop = document.getElementById('mobile-drawer-backdrop');
 
-  // Sticky nav shadow toggle on scroll
+  // Sticky nav shadow toggle and immediate MGM logo transition on scroll
   function handleNavScroll() {
     if (!navbar) return;
-    if (window.scrollY > 30) {
-      navbar.classList.add('nav-scrolled');
-    } else {
-      navbar.classList.remove('nav-scrolled');
-    }
+    const isScrolled = window.scrollY > 10;
+    navbar.classList.toggle('nav-scrolled', window.scrollY > 30);
+    navbar.classList.toggle('nav-past-hero', isScrolled);
   }
   window.addEventListener('scroll', handleNavScroll, { passive: true });
   handleNavScroll();

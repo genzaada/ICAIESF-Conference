@@ -359,13 +359,8 @@ $committee = $conferenceData['committee'];
                   <!-- Portrait Stage -->
                   <div class="member-photo-frame">
                     <img src="<?= e($imgUrl) ?>" alt="Portrait of <?= e($speaker['name']) ?>" class="member-photo" width="152" height="190" loading="lazy" decoding="async">
-                  </div>
 
-                  <!-- Member Info Block -->
-                  <div class="member-info">
-                    <h4 class="member-name"><?= e($speaker['name']) ?></h4>
-                    <p class="member-role"><?= e($speaker['designation']) ?></p>
-                    <p class="member-org"><?= e($speaker['organization']) ?></p>
+                    
                   </div>
                 </div>
               <?php endforeach; ?>

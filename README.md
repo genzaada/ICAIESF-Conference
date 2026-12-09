@@ -116,12 +116,14 @@ In previous iterations, elements such as the host venue address, organizing inst
 
 ### Header, Navbar, Hero & Footer Refinements (December 2026)
 - **Desktop Header Grid (`navigation.php`, `style.css`):** Reorganized Row 1 (`>= 1024px`) into a compact three-column CSS Grid:
-  - **Column 1 (Left):** MGM University logo (`assets/images/LogoMGM.svg`, `clamp(68px, 6.3vw, 87px)`), vertically centered across both rows.
-  - **Column 2 (Centre-Left):** SOET logo (`assets/images/SOET Engineering Technology Logo (1).png`, `clamp(47px, 4.23vw, 58px)`) on Row 1, with the ICAIESF 2027 logo (`assets/images/ICAIESF 2027 Geometric Logo.png`, `clamp(43px, 4.23vw, 60px)`, blended via `mix-blend-mode: multiply`) directly below it on Row 2.
-  - **Column 3 (Right):** Centered two-line full conference title (`clamp(0.9rem, 1.15vw, 1.18rem)`) on Row 1, above a `#00403B` `"IN COLLABORATION WITH"` divider and the four partner logos ordered **ASHRAE Pune Chapter**, **ISHRAE**, **SAEINDIA**, and **IGBC** (`clamp(30px, 2.74vw, 38px)`) uniformly distributed via `space-evenly`.
-- **Desktop Navigation Row (`style.css`):** Full-width white second row (`padding: 0.38rem 0`) with centered links spaced evenly (`clamp(3.5rem, 5.5vw, 5.5rem)`, `clamp(4.5rem, 6.5vw, 6.25rem)` at `>= 1280px`), preserving existing routes, active teal underline, and sticky behaviour.
-- **Responsive Mobile Header (`style.css <= 639px`):** Compact two-column grid stacking MGM (`34–47px`) above SOET (`22–29px`) on the left, and ICAIESF 2027 (`29–40px`) above the compact `#00403B` collaboration divider and 4 partner logos (`14–21px`) on the right beside `#mobile-menu-btn`.
-- **Hero Clearance (`hero.css`):** Tuned `.sankalp-hero` `padding-top` (`5.75rem` mobile/tablet, `9.75rem` desktop) and top-aligned `.hero-content` (`align-items: start`) for improved above-the-fold visibility at `1366×768` and `1920×1080`.
+  - **Column 1 (Left):** MGM University logo (`assets/images/LogoMGM.svg`, `clamp(58px, 5.35vw, 74px)`), vertically centered across both rows.
+  - **Column 2 (Centre-Left):** Standalone SOET logo (`assets/images/SOET Engineering Technology Logo (1).png`, `clamp(40px, 3.6vw, 49px)`), vertically centered with `1px solid #00403B` vertical divider lines on both sides.
+  - **Column 3 (Right):** Centered side-by-side ICAIESF 2027 logo (`assets/images/ICAIESF 2027 Geometric Logo.png`, `clamp(52px, 4.5vw, 66px)`, blended via `mix-blend-mode: multiply` to match the two-line title height) and two-line full conference title (`clamp(0.72rem, 0.9vw, 0.92rem)`) on Row 1, above a `#00403B` `"IN COLLABORATION WITH"` divider (`margin-top: -0.75rem`) and the four partner logos ordered **ASHRAE Pune Chapter**, **ISHRAE**, **SAEINDIA**, and **IGBC** (`clamp(26px, 2.33vw, 32px)`) uniformly distributed via `space-evenly`.
+- **Desktop Navigation Row & Scroll Transition (`navigation.php`, `navigation.js`, `style.css`):**
+  - Unscrolled (`window.scrollY <= 10`): Full-width white second row (`padding: 0.5rem 0`) with centered links spaced evenly (`clamp(3.5rem, 5.5vw, 5.5rem)`, `clamp(4.5rem, 6.5vw, 6.25rem)` at `>= 1280px`).
+  - Scrolled (`window.scrollY > 10` → `.nav-past-hero`): Smoothly collapses `.nav-inner` (`0.75s cubic-bezier(0.25, 0.8, 0.25, 1)`) and transitions `assets/images/mgm text logo.svg` (`clamp(24px, 2.2vw, 32px)`) onto the left side of the navigation row beside the 7 links, then glides smoothly back to the full header when scrolled to the top.
+- **Responsive Mobile Header (`style.css <= 639px`):** Compact two-column grid stacking MGM (`29–40px`, transitioning to `mgm text logo.svg` at `17–24px` on scroll) above SOET (`19–25px`) on the left, and ICAIESF 2027 (`25–34px`) above the compact `#00403B` collaboration divider and 4 partner logos (`12–18px`) on the right beside `#mobile-menu-btn`.
+- **Hero Clearance (`hero.css`):** Tuned `.sankalp-hero` `padding-top` (`4.9rem` mobile/tablet, `8.35rem` desktop) and top-aligned `.hero-content` (`align-items: start`) for improved above-the-fold visibility at `1366×768` and `1920×1080`.
 - **Footer Cleanup (`footer.php`):** Removed the light circular social icons from the white brand card in Column 1.
 
 ---

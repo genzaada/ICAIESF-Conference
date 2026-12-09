@@ -29,7 +29,11 @@ usort($navSponsors, static function (array $a, array $b) use ($sponsorOrder): in
           <img
             src="<?= asset_v('assets/images/LogoMGM.svg') ?>"
             alt="MGM University"
-            class="nav-mgm-logo">
+            class="nav-mgm-logo nav-mgm-logo-default">
+          <img
+            src="<?= asset_v('assets/images/mgm text logo.svg') ?>"
+            alt="MGM University"
+            class="nav-mgm-logo-scrolled">
         </a>
 
         <a href="https://soet.mgmu.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="School of Engineering and Technology, MGM University" class="nav-soet-logo-link">
@@ -92,7 +96,13 @@ usort($navSponsors, static function (array $a, array $b) use ($sponsorOrder): in
 
   <!-- Row 2: Desktop Navigation Links Bar (Below Logos) -->
   <div class="nav-links-row">
-    <div class="container">
+    <div class="container nav-links-bar-inner">
+      <a href="https://mgmu.ac.in" target="_blank" rel="noopener noreferrer" aria-label="MGM University" class="nav-scrolled-mgm-link">
+        <img
+          src="<?= asset_v('assets/images/mgm text logo.svg') ?>"
+          alt="MGM University"
+          class="nav-scrolled-mgm-logo">
+      </a>
       <div class="nav-desktop-links">
         <?php foreach ($navLinks as $link): ?>
           <?php $isActive = (($currentPage ?? 'home') === 'sponsor' && $link['label'] === 'Sponsor') || (($currentPage ?? 'home') === 'terms-and-conditions' && ($link['label'] === 'Terms & Conditions' || $link['label'] === 'Terms and Condition')) || (in_array(($currentPage ?? 'home'), ['abstract-submission', 'paper-submission'], true) && $link['label'] === 'Paper Submission') || (($currentPage ?? 'home') === 'about' && $link['label'] === 'About') || (($currentPage ?? 'home') === 'home' && $link['label'] === 'Home'); ?>
